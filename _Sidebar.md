@@ -1,4 +1,4 @@
-# OWASP Nettacker's Manuals
+# OWASP Nettacker's Wiki
 
 [[Home]] - OWASP Nettacker introduction and links
 
