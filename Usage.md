@@ -197,7 +197,7 @@ examples:
 192.168.1.1.1-192.255.255.255
 192.168.1.1/24
 owasp.org
-htts://owasp.org
+https://owasp.org
 ```
 
 Targets could be read from a list by using `-l` or `--target-list` command line. or also you can split them with `,` if you don't want to use a text list.
