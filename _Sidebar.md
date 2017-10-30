@@ -2,7 +2,7 @@
 
 [[Home]]
 
-[[Introduction]]]
+[[Introduction]]
 
 [[Installation]]
 
