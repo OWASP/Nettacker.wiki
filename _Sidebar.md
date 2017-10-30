@@ -1,7 +1,7 @@
 # OWASP Nettacker's Manuals
 
-[[Home]]
+[[Home]] - OWASP Nettacker introduction and links
 
-[[Installation]]
+[[Installation]] - Installation guide for users
 
-[[Usage]]
+[[Usage]] - User manual and usage examples
