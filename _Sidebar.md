@@ -2,8 +2,6 @@
 
 [[Home]]
 
-[[Introduction]]
-
 [[Installation]]
 
 [[Usage]]
