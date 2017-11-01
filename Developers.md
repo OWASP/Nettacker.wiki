@@ -1,12 +1,12 @@
-If anyone interested to contribute OWASP Nettacker Project, we gladly support and appricate that!
+If anyone interested to contribute OWASP Nettacker Project, we gladly support and appreciate that!
 
 
 How to add new modules
 ======================
 
-Modules seperate to two categories for now, `brute` or `scan`.
+Modules separate to two categories for now, `brute` or `scan`.
 
-if you want to add a scan type module, you may go to `lib/scan` and create a new folder and name it as your module name. for example if your module name is `dir_scan` you must name the folder as `dir`, the next step you may create the `__init__.py` and `engine.py` files.
+if you want to add a scan type module, you may go to `lib/scan` and create a new folder and name it as your module name. for example, if your module name is `dir_scan` you must name the folder as `dir`, the next step you may create the `__init__.py` and `engine.py` files.
 
 **engine structure for scan type modules**
 
@@ -17,7 +17,7 @@ def start(target, users, passwds, ports, timeout_sec, thread_number, num, total,
           methods_args):  # Main function
 ```
 
-You may also add extra requirements for adding user extra inputs in `dict/json` type. your input name may also starts with your module name and then your input name, Please use arrays to import the ports, username or passwords and anything user may need them in multiple values. 
+You may also add extra requirements for adding user extra inputs in `dict/json` type. your input name may also start with your module name and then your input name, Please use arrays to import the ports, username or passwords and anything user may need them in multiple values. 
 
 ```python
 def extra_requirements_dict():
