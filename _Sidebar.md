@@ -5,3 +5,5 @@
 [[Installation]] - Installation guide for users
 
 [[Usage]] - User manual and usage examples
+
+[[Developers]] - Developers manual

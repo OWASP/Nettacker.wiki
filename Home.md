@@ -13,7 +13,7 @@ This project is compatible with Python 2.x and 3.x which right now is tested on 
 
 
 **Links**
-* OWASP Page: https://github.com/viraintel/OWASP-Nettacker
-* Home: http://nettacker.z3r0d4y.com/
-* Github: https://github.com/viraintel/OWASP-Nettacker
-* Mailing List: https://groups.google.com/forum/#!forum/owasp-nettacker
+* [OWASP Page](https://github.com/viraintel/OWASP-Nettacker)
+* [Home](http://nettacker.z3r0d4y.com/)
+* [Github](https://github.com/viraintel/OWASP-Nettacker)
+* [Mailing List](https://groups.google.com/forum/#!forum/owasp-nettacker)
