@@ -220,6 +220,7 @@ examples:
 192.168.1.1.1-192.255.255.255
 192.168.1.1/24
 owasp.org
+http://owasp.org
 https://owasp.org
 ```
 
