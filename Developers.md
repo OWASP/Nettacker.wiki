@@ -85,7 +85,7 @@ save.write(json.dumps({'HOST': target_to_host(target), 'USERNAME': '', 'PASSWORD
 save.close()
 ```
 
-Multi-threaded Module
+* **Multi-threaded Module**
 
 * Some of the modules does not need to be multi-threaded (e.g. `viewdns_reverse_ip_tool_scan`) but often it needs to be! you can see an example of a multi-threaded module in `dir_scan` or other modules, and use their pattern.
 ```python
@@ -314,3 +314,6 @@ def start...
                     socket.getaddrinfo = getaddrinfo
             warn(messages(language, 100).format(target, 'heartbleed_vuln'))
 ```
+
+
+* Notice: It's bests to check one of the modules and see the structure, edit them and create a new module. recommended modules: `smtp_brute`, `ssh_brute`, `tcp_connect_port_scan`, `subdomain_scan`, `dir_scan`, `ftp_brute`, `viewdns_reverse_ip_scan`, `subdomain_scan`, `heartbleed_vuln`
