@@ -56,6 +56,20 @@ def start(target, users, passwds, ports, timeout_sec, thread_number, num, total,
           scan_cmd):  # Main function
 ```
 
+* After calling the `start` function, it's depended on your module what your module would do with them. but you **MUST** get us your result by saving them in the `log_in_file` with the **defined structure**. 
+* Structure for `log_in_file` is JSON with
+```json
+{"USERNAME": "", "CATEGORY": "scan", "HOST": "z3r0d4y.com", "SCAN_ID": "000882204a189bf07d95b3e941c9e848", "DESCRIPTION": "http://z3r0d4y.com:80/robots.txt found! (200:OK)", "SCAN_CMD": "nettacker.py -i z3r0d4y.com -m dir_scan -o f.json", "TIME": "2018-01-15 14:02:50", "PASSWORD": "", "TYPE": "dir_scan", "PORT": 80}
+```
+* Python example
+```python
+save = open(log_in_file, 'a')
+save.write(json.dumps({'HOST': target_to_host(target), 'USERNAME': '', 'PASSWORD': '',
+                       'PORT': int(target.rsplit(':')[2].rsplit('/')[0]), 'TYPE': 'dir_scan',
+                       'DESCRIPTION': messages(language, 38).format(target, r.status_code, r.reason),
+                       'TIME': now(), 'CATEGORY': "scan", 'SCAN_ID': scan_id, 'SCAN_CMD': scan_cmd}) + '\n')
+save.close()
+```
 
 
 Considerations
