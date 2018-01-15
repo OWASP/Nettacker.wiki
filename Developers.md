@@ -85,6 +85,73 @@ save.write(json.dumps({'HOST': target_to_host(target), 'USERNAME': '', 'PASSWORD
 save.close()
 ```
 
+Multi-threaded Module
+
+* Some of the modules does not need to be multi-threaded (e.g. `viewdns_reverse_ip_tool_scan`) but often it needs to be! you can see an example of a multi-threaded module in `dir_scan` or other modules, and use their pattern.
+```python
+        for port in ports:
+            port = int(port)
+            if target_type(target) == 'SINGLE_IPv4' or target_type(target) == 'DOMAIN':
+                url = 'http://{0}:{1}/'.format(target, str(port))
+            else:
+                if target.count(':') > 1:
+                    error(messages(language, 105))
+                    from core.color import finish
+                    finish()
+                    sys.exit(1)
+                http = target.rsplit('://')[0]
+                host = target_to_host(target)
+                path = "/".join(target.replace('http://', '').replace('https://', '').rsplit('/')[1:])
+                url = http + '://' + host + ':' + str(port) + '/' + path
+            if test(url, retries, timeout_sec, user_agent, extra_requirements["dir_scan_http_method"][0],
+                    socks_proxy, verbose_level, trying, total_req, total, num, port, language) is 0:
+                for idir in extra_requirements["dir_scan_list"]:
+                    # check target type
+                    if target_type(target) == 'SINGLE_IPv4' or target_type(target) == 'DOMAIN':
+                        url = 'http://{0}:{1}/{2}'.format(target, str(port), idir)
+                    else:
+                        http = target.rsplit('://')[0]
+                        host = target_to_host(target)
+                        path = "/".join(target.replace('http://', '').replace('https://', '').rsplit('/')[1:])
+                        url = http + '://' + host + ':' + str(port) + '/' + path + '/' + idir
+
+                    if random_agent_flag is True:
+                        user_agent = {'User-agent': random.choice(user_agent_list)}
+                    t = threading.Thread(target=check,
+                                         args=(url, user_agent, timeout_sec, log_in_file, language, time_sleep,
+                                               thread_tmp_filename, retries,
+                                               extra_requirements["dir_scan_http_method"][0], socks_proxy, scan_id,
+                                               scan_cmd))
+                    threads.append(t)
+                    t.start()
+                    trying += 1
+                    if verbose_level is not 0:
+                        info(messages(language, 72).format(trying, total_req, num, total, target_to_host(target), port,
+                                                           'dir_scan'))
+                    while 1:
+                        try:
+                            if threading.activeCount() >= max:
+                                time.sleep(0.01)
+                            else:
+                                break
+                        except KeyboardInterrupt:
+                            break
+                            break
+            else:
+                warn(messages(language, 109).format(url))
+
+        # wait for threads
+        kill_switch = 0
+        kill_time = int(timeout_sec / 0.1) if int(timeout_sec / 0.1) is not 0 else 1
+        while 1:
+            time.sleep(0.1)
+            kill_switch += 1
+            try:
+                if threading.activeCount() is 1 or kill_switch is kill_time:
+                    break
+            except KeyboardInterrupt:
+                break
+```
 
 
 Considerations
@@ -129,7 +196,7 @@ output: `anything your write!`
 
 * **Messages** 
 
-`messages` (`core/alert.py`), you may use it to call for a message in the selected language. you cannot just print your message directly through the alerts function. messages must be saved in [language.py](https://github.com/viraintel/OWASP-Nettacker/blob/master/core/languages.py), if `message` function could not find your message in the selected language it will automatically print in `en` (English).
+`messages` (`core/alert.py`), you may use it to call for a message in the selected language. you cannot just print your message directly through the alerts function. messages must be saved in [message_[language].py](https://github.com/viraintel/OWASP-Nettacker/blob/master/lib/language/messages_en.py), if `messages` function could not find your message in the selected language it will automatically print in `en` (English).
 
 ```python
 from core.alert import info
@@ -187,6 +254,36 @@ Now you can use start to use inputs and values. but it's best to check if they a
 
 Please consider that you may NOT interrupt user scan, so if inputs were invalid, just replace the valid default value and warn the user.
 
+* **Use socks proxy for outgoing connections**
+* you can use this code, right before the connections to use the socks proxy (if enabled) for your connections.
+
+```python
+import socket
+import socks
+from lib.socks_resolver.engine import getaddrinfo
+codes...
+
+            if socks_proxy is not None:
+                socks_version = socks.SOCKS5 if socks_proxy.startswith('socks5://') else socks.SOCKS4
+                socks_proxy = socks_proxy.rsplit('://')[1]
+                if '@' in socks_proxy:
+                    socks_username = socks_proxy.rsplit(':')[0]
+                    socks_password = socks_proxy.rsplit(':')[1].rsplit('@')[0]
+                    socks.set_default_proxy(socks_version, str(socks_proxy.rsplit('@')[1].rsplit(':')[0]),
+                                            int(socks_proxy.rsplit(':')[-1]), username=socks_username,
+                                            password=socks_password)
+                    socket.socket = socks.socksocket
+                    socket.getaddrinfo = getaddrinfo
+                else:
+                    socks.set_default_proxy(socks_version, str(socks_proxy.rsplit(':')[0]),
+                                            int(socks_proxy.rsplit(':')[1]))
+                    socket.socket = socks.socksocket
+                    socket.getaddrinfo = getaddrinfo
+codes ...
+```
+
+
+
 * **Ping before scan**
 
 Please attention to user input flag that's called (`ping_flag`) which if it's `True`, you must scan ping hosts before start the progress.
@@ -198,7 +295,22 @@ codes
 ...
 
 def start...
-        if ping_flag and do_one_ping(target_to_host(target), timeout_sec, 8) is None:
-            warn(messages(language, 100).format(target_to_host(target), 'dir_scan'))
-            return None
+        if ping_flag:
+            if socks_proxy is not None:
+                socks_version = socks.SOCKS5 if socks_proxy.startswith('socks5://') else socks.SOCKS4
+                socks_proxy = socks_proxy.rsplit('://')[1]
+                if '@' in socks_proxy:
+                    socks_username = socks_proxy.rsplit(':')[0]
+                    socks_password = socks_proxy.rsplit(':')[1].rsplit('@')[0]
+                    socks.set_default_proxy(socks_version, str(socks_proxy.rsplit('@')[1].rsplit(':')[0]),
+                                            int(socks_proxy.rsplit(':')[-1]), username=socks_username,
+                                            password=socks_password)
+                    socket.socket = socks.socksocket
+                    socket.getaddrinfo = getaddrinfo
+                else:
+                    socks.set_default_proxy(socks_version, str(socks_proxy.rsplit(':')[0]),
+                                            int(socks_proxy.rsplit(':')[1]))
+                    socket.socket = socks.socksocket
+                    socket.getaddrinfo = getaddrinfo
+            warn(messages(language, 100).format(target, 'heartbleed_vuln'))
 ```
