@@ -317,4 +317,4 @@ def start...
 
 * Notice: You don't need to update `readme.md` or `setup.py` for your new module, these files will update after a release or daily.
 * Notice: It's bests to check one of the modules and see the structure, edit them and create a new module. recommended modules: `smtp_brute`, `ssh_brute`, `tcp_connect_port_scan`, `subdomain_scan`, `dir_scan`, `ftp_brute`, `viewdns_reverse_ip_scan`, `subdomain_scan`, `heartbleed_vuln`
-* Please test your codes on Python `2` and `3` before push it. Don't forget to apply PEP8 style.
+* Please test your codes on Python `2` and `3` before pushing it. Don't forget to apply the PEP8 style.
