@@ -61,8 +61,22 @@ def start(target, users, passwds, ports, timeout_sec, thread_number, num, total,
 ```json
 {"USERNAME": "", "CATEGORY": "scan", "HOST": "z3r0d4y.com", "SCAN_ID": "000882204a189bf07d95b3e941c9e848", "DESCRIPTION": "http://z3r0d4y.com:80/robots.txt found! (200:OK)", "SCAN_CMD": "nettacker.py -i z3r0d4y.com -m dir_scan -o f.json", "TIME": "2018-01-15 14:02:50", "PASSWORD": "", "TYPE": "dir_scan", "PORT": 80}
 ```
+* `HOST` is the target, but if `target_type` is `HTTP`, you must turn it to `DOMAIN` or `IP` type by using `target_to_host` function.
+* `USERNAME` in non-brute module is `None` so leave it empty. `'USERNAME': ''`, and same for the `PASSWORD`
+* `PORT` type must be integer, or if you it's really not matters (like `viewdns_reverse_ip_scan` module, leave it empty `'PORT': ''`.
+* `TYPE` is your module_name
+* `DESCRIPTION` must contain a description of the event. (for example file found, or port is open).
+* `TIME` is the time of event happens. you can use `now` function in module.
+* `CATEGORY` is the category of your module
+* `SCAN_ID` and `SCAN_CMD` are passed to use in `start` function! use their varible (`scan_id`, `scan_cmd`).
+* DO NOT FORGET TO PUT `\n` (new line) at the end of event!
+* if `verbose_level` is not equal to `0` and you didn't have any results/event, at the end you may write a single event to say didn't find anything! (in the description) and leave the port empty.
 * Python example
 ```python
+from core.alert import *
+from core.targets import target_type
+from core.targets import target_to_host
+from core._time import now
 save = open(log_in_file, 'a')
 save.write(json.dumps({'HOST': target_to_host(target), 'USERNAME': '', 'PASSWORD': '',
                        'PORT': int(target.rsplit(':')[2].rsplit('/')[0]), 'TYPE': 'dir_scan',
@@ -70,6 +84,7 @@ save.write(json.dumps({'HOST': target_to_host(target), 'USERNAME': '', 'PASSWORD
                        'TIME': now(), 'CATEGORY': "scan", 'SCAN_ID': scan_id, 'SCAN_CMD': scan_cmd}) + '\n')
 save.close()
 ```
+
 
 
 Considerations
