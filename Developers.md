@@ -4,61 +4,23 @@ If anyone interested to contribute OWASP Nettacker Project, we gladly support an
 How to add new modules
 ======================
 
-Modules separate into two categories for now, `brute` or `scan`.
+Modules separate into 4 categories for now, [brute](https://github.com/viraintel/OWASP-Nettacker/tree/master/lib/brute), [scan](https://github.com/viraintel/OWASP-Nettacker/tree/master/lib/scan), [vuln](https://github.com/viraintel/OWASP-Nettacker/tree/master/lib/vuln) and `graph` which you don't need to do anything with graph modules at the time.
 
-if you intending to add a scan type module, you may go to `lib/scan` and create a new directory and name it as your module name would be. e.g. if your module name is `dir_scan` you must name the directory as `dir`, the next step you may create the `__init__.py` and `engine.py` files. `_scan` will add at the end of your module name automatically.
+Let's start with analyzing a scan module [dir_scan](https://github.com/viraintel/OWASP-Nettacker/tree/master/lib/scan/dir) to see if you intending to add a scan type module, what you have to do?
 
-**engine structure modules**
+* First, you may go to `lib/scan` and create a new directory and name it as your module name would be. e.g. if your module name is `dir_scan` you must name the directory as `dir`, the next step you may create the `__init__.py` and `engine.py` files. `_scan` will add at the end of your module name automatically.
 
-All modules **MUST** have `start`  function which all inputs will handover to you from there and it's your main function to start the module.
+Engine structure modules
+========================
+* All of modules with any type (`vuln`, `scan` or `brute`) must have the `start` and `extra_requirements_dict` functions. the `start` function is the main function for the modules and `extra_requirements_dict` defines the module inputs for users through the command line.
 
-```python
-# scan type modules
-def start(target, users, passwds, ports, timeout_sec, thread_number, num, total, log_in_file, time_sleep,
-          language, verbose_level, show_version, check_update, proxies, retries, ping_flag,
-          methods_args):
+* `extra_requirements_dict` function, it must return a JSON, (even empty JSON if your module does not have any options).
+* The `keys` name in JSON must be started with your module name, so if your module name is `dir_scan` your key names should be `dir_scan_keys`. 
+* All keys must have `array` values even they have one value.
 
-# brute type modules
-def start(target, users, passwds, ports, timeout_sec, thread_number, num, total, log_in_file, time_sleep,
-          language, verbose_level, show_version, check_update, proxies, retries, ping_flag,
-          methods_args):
-```
-
-You may also add extra requirements for adding user extra inputs in `dict/json` type. your input name may also start with your module name and then your input name, Please use arrays to import the ports, username or passwords and anything user may need them in multiple values. 
+* See an example
 
 ```python
-def extra_requirements_dict():
-    return {
-        "dir_scan_key": ["value"],
-    }
-```
-
-By doing these steps, your module will automatically add in OWASP Nettacker, Now you can do whatever you want with information passed to you. A simple example we can look up [dir_scan](https://github.com/viraintel/OWASP-Nettacker/blob/master/lib/scan/dir/engine.py) module.
-
-At the beginning, it just imports the libraries which will need in the module.
-```python
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-
-import socket
-import time
-import json
-import threading
-import string
-import random
-import os
-from core.alert import *
-from core.targets import target_type
-from core.targets import target_to_host
-from lib.icmp.engine import do_one as do_one_ping
-import requests
-import random
-```
-
-Now it's time to define the function of the requirement, which you must also set default requirements value.
-
-```python
-
 def extra_requirements_dict():
     return {
         "dir_scan_ports": ["80"],
@@ -78,7 +40,22 @@ def extra_requirements_dict():
                           "php.ini~", "php.ini", "php.log", "robots.txt", "security", "webdav", "1"]
     }
 ```
-and after that, we can look into the `start` function for the progress. but there are some rules!
+* A module with no options would be like this
+
+```python
+def extra_requirements_dict():
+    return {}
+```
+
+* Let's go to check the `start` function. This function is the first (and last) function that the core framework would call it (with passing information to it) which I'll explain how to use them.
+* Notice: `users`, `passwds` will pass to the module in `array or `None` type!
+
+```python
+def start(target, users, passwds, ports, timeout_sec, thread_number, num, total, log_in_file, time_sleep, language,
+          verbose_level, show_version, check_update, socks_proxy, retries, ping_flag, methods_args, scan_id,
+          scan_cmd):  # Main function
+```
+
 
 
 Considerations
