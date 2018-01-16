@@ -379,7 +379,8 @@ python nettacker.py --method-args-list
 
 ```
 python nettacker.py -i 127.0.0.1 -m tcp_connect_port_scan,dir_scan --method-args "dir_scan_ports=443"
-python nettacker.py -i 127.0.0.1 -m subdomain_scan --method-args "subdomain_scan_use_ptrarchive=False&subdomain_scan_use_netcraft=False"
+python nettacker.py -i 127.0.0.1 -m tcp_connect_port_scan,dir_scan --method-args "dir_scan_list=read_from_file:/tmp/list.txt"
+python nettacker.py -i 127.0.0.1 -m subdomain_scan,dir_scan --method-args "subdomain_scan_use_ptrarchive=False&subdomain_scan_use_netcraft=False&dir_scan_http_method=HEAD"
 ```
 * Some more command line examples:
 
