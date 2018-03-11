@@ -161,7 +161,7 @@ Considerations
 if you want to print something, you have to use `core/alert.py`, it has several options.
 `info`, you may use this to print information. 
 ```python
-from core.aler import info
+from core.alert import info
 info('your information')
 ```
 output:`[+] your information`
@@ -171,7 +171,7 @@ keep in mind, it automatically adds `\n` to end of your information.
 
 `warn`, you may use it for warning messages
 ```python
-from core.aler import warn
+from core.alert import warn
 warn('your information')
 ```
 output:`[!] your warning message`
@@ -180,7 +180,7 @@ keep in mind, it automatically adds `\n` to end of your information.
 
 `error`, you may use it for error messages.
 ```python
-from core.aler import error
+from core.alert import error
 error('your information')
 ```
 output: `[X] your error message`
@@ -189,7 +189,7 @@ keep in mind, it automatically adds `\n` to end of your information.
 
 `write`, you may use it for any kind of message you want to `sys.stdout.write`
 ```python
-from core.aler import write
+from core.alert import write
 write('your information')
 ```
 output: `anything your write!`
