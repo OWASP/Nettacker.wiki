@@ -254,7 +254,7 @@ Now you can use `start` function to use inputs and values, but it's best to chec
             random_agent_flag = False
 ```
 
-Please consider that you should NOT interrupt user scan, so if inputs were invalid, just replace it wiith the corresponding valid default value and warn the user.
+Please consider that you should NOT interrupt user scan, so if inputs were invalid, just replace it with the corresponding valid default value and warn the user.
 
 * **Use socks proxy for outgoing connections**
 * You can use this code, right before the connections to use the socks proxy (if enabled) for your connections.
