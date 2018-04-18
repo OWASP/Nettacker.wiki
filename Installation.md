@@ -1,8 +1,8 @@
 You can install OWASP Nettacker by using 
 
 * Use PyPI `pip install OWASP-Nettacker` (Not available until the first release!)
-* Install from GitHub using git `git clone https://github.com/viraintel/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`.
-* Download the [source code](https://github.com/viraintel/OWASP-Nettacker/archive/master.zip), uncompress the file and go to the extracted directory and run `pip install -r requirements.txt && python setup.py install`
+* Install from GitHub using git `git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`.
+* Download the [source code](https://github.com/zdresearch/OWASP-Nettacker/archive/master.zip), uncompress the file and go to the extracted directory and run `pip install -r requirements.txt && python setup.py install`
 * use `nettacker` command to run OWASP Nettacker in your command line interface after installation.
 
 
@@ -55,7 +55,7 @@ Removing intermediate container 846e6dec136b
 Step 3/7 : WORKDIR /usr/src/app
  ---> 167b8ff3d928
 Removing intermediate container 7bf345637827
-Step 4/7 : RUN git clone https://github.com/viraintel/OWASP-Nettacker.git .
+Step 4/7 : RUN git clone https://github.com/zdresearch/OWASP-Nettacker.git .
  ---> Running in 8779d17d6fcf
 Cloning into '.'...
  ---> cd4265d42e5f
@@ -246,4 +246,4 @@ LICENSE                   nettacker.py              setup.py
 ```
 
 
-If you want any help or question, feel free to contact us through our mailing list or create an [issue](https://github.com/viraintel/OWASP-Nettacker/issues/new).
+If you want any help or question, feel free to contact us through our mailing list or create an [issue](https://github.com/zdresearch/OWASP-Nettacker/issues/new).
