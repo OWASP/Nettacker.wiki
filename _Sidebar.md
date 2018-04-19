@@ -6,4 +6,6 @@
 
 [[Usage]] - User manual and usage examples
 
+[[Media]] - Tutorials
+
 [[Developers]] - Developers manual
