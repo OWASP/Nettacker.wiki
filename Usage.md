@@ -34,6 +34,12 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                  [-r] [-s] [-t THREAD_NUMBER] [-M THREAD_NUMBER_HOST]
                  [-R SOCKS_PROXY] [--retries RETRIES] [--ping-before-scan]
                  [--method-args METHODS_ARGS] [--method-args-list]
+                 [--start-api] [--api-host API_HOST] [--api-port API_PORT]
+                 [--api-debug-mode] [--api-access-key API_ACCESS_KEY]
+                 [--api-client-white-list]
+                 [--api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS]
+                 [--api-access-log]
+                 [--api-access-log-filename API_ACCESS_LOG_FILENAME]
 
 Engine:
   Engine input options
@@ -55,8 +61,8 @@ Engine:
                         'jit_circle_v1_graph']
   -h, --help            Show Nettacker Help Menu
   -W, --wizard          start wizard mode
-  --profile PROFILE     select profile ['vulnerabilities',
-                        'information_gathering', 'all']
+  --profile PROFILE     select profile ['info', 'scan', 'vulnerability',
+                        'brute', 'vuln', 'information_gathering', 'all']
 
 Target:
   Target input options
@@ -70,16 +76,73 @@ Method:
   Scan method options
 
   -m SCAN_METHOD, --method SCAN_METHOD
-                        choose scan method ['ftp_brute', 'smtp_brute',
-                        'ssh_brute', 'dir_scan', 'subdomain_scan',
-                        'tcp_connect_port_scan',
-                        'viewdns_reverse_ip_lookup_scan', 'heartbleed_vuln',
-                        'all']
+                        choose scan method ['ftp_brute',
+                        'http_basic_auth_brute', 'http_form_brute',
+                        'http_ntlm_brute', 'smtp_brute', 'ssh_brute',
+                        'telnet_brute', 'wp_xmlrpc_brute', 'admin_scan',
+                        'cms_detection_scan', 'dir_scan', 'icmp_scan',
+                        'joomla_template_scan', 'joomla_version_scan',
+                        'pma_scan', 'port_scan', 'sender_policy_scan',
+                        'subdomain_scan', 'viewdns_reverse_ip_lookup_scan',
+                        'wappalyzer_scan', 'wordpress_version_scan',
+                        'wp_plugin_scan', 'wp_theme_scan',
+                        'wp_timthumbs_scan', 'wp_user_enum_scan',
+                        'apache_struts_vuln', 'Bftpd_double_free_vuln',
+                        'Bftpd_memory_leak_vuln',
+                        'Bftpd_parsecmd_overflow_vuln',
+                        'Bftpd_remote_dos_vuln', 'CCS_injection_vuln',
+                        'clickjacking_vuln', 'content_security_policy_vuln',
+                        'content_type_options_vuln', 'heartbleed_vuln',
+                        'http_cors_vuln', 'options_method_enabled_vuln',
+                        'ProFTPd_bypass_sqli_protection_vuln',
+                        'ProFTPd_cpu_consumption_vuln',
+                        'ProFTPd_directory_traversal_vuln',
+                        'ProFTPd_exec_arbitary_vuln',
+                        'ProFTPd_heap_overflow_vuln',
+                        'ProFTPd_integer_overflow_vuln',
+                        'ProFTPd_memory_leak_vuln',
+                        'ProFTPd_restriction_bypass_vuln',
+                        'self_signed_certificate_vuln', 'server_version_vuln',
+                        'ssl_certificate_expired_vuln',
+                        'weak_signature_algorithm_vuln',
+                        'wordpress_dos_cve_2018_6389_vuln',
+                        'wp_xmlrpc_bruteforce_vuln',
+                        'wp_xmlrpc_pingback_vuln', 'XSS_protection_vuln',
+                        'x_powered_by_vuln', 'all']
   -x EXCLUDE_METHOD, --exclude EXCLUDE_METHOD
                         choose scan method to exclude ['ftp_brute',
-                        'smtp_brute', 'ssh_brute', 'dir_scan',
-                        'subdomain_scan', 'tcp_connect_port_scan',
-                        'viewdns_reverse_ip_lookup_scan', 'heartbleed_vuln']
+                        'http_basic_auth_brute', 'http_form_brute',
+                        'http_ntlm_brute', 'smtp_brute', 'ssh_brute',
+                        'telnet_brute', 'wp_xmlrpc_brute', 'admin_scan',
+                        'cms_detection_scan', 'dir_scan', 'icmp_scan',
+                        'joomla_template_scan', 'joomla_version_scan',
+                        'pma_scan', 'port_scan', 'sender_policy_scan',
+                        'subdomain_scan', 'viewdns_reverse_ip_lookup_scan',
+                        'wappalyzer_scan', 'wordpress_version_scan',
+                        'wp_plugin_scan', 'wp_theme_scan',
+                        'wp_timthumbs_scan', 'wp_user_enum_scan',
+                        'apache_struts_vuln', 'Bftpd_double_free_vuln',
+                        'Bftpd_memory_leak_vuln',
+                        'Bftpd_parsecmd_overflow_vuln',
+                        'Bftpd_remote_dos_vuln', 'CCS_injection_vuln',
+                        'clickjacking_vuln', 'content_security_policy_vuln',
+                        'content_type_options_vuln', 'heartbleed_vuln',
+                        'http_cors_vuln', 'options_method_enabled_vuln',
+                        'ProFTPd_bypass_sqli_protection_vuln',
+                        'ProFTPd_cpu_consumption_vuln',
+                        'ProFTPd_directory_traversal_vuln',
+                        'ProFTPd_exec_arbitary_vuln',
+                        'ProFTPd_heap_overflow_vuln',
+                        'ProFTPd_integer_overflow_vuln',
+                        'ProFTPd_memory_leak_vuln',
+                        'ProFTPd_restriction_bypass_vuln',
+                        'self_signed_certificate_vuln', 'server_version_vuln',
+                        'ssl_certificate_expired_vuln',
+                        'weak_signature_algorithm_vuln',
+                        'wordpress_dos_cve_2018_6389_vuln',
+                        'wp_xmlrpc_bruteforce_vuln',
+                        'wp_xmlrpc_pingback_vuln', 'XSS_protection_vuln',
+                        'x_powered_by_vuln']
   -u USERS, --usernames USERS
                         username(s) list, separate with ","
   -U USERS_LIST, --users-list USERS_LIST
@@ -102,27 +165,45 @@ Method:
                         thread numbers for scan hosts
   -R SOCKS_PROXY, --socks-proxy SOCKS_PROXY
                         outgoing connections proxy (socks). example socks5:
-                        127.0.0.1:9050, socks://127.0.0.1:9050,
+                        127.0.0.1:9050, socks://127.0.0.1:9050
                         socks5://127.0.0.1:9050 or socks4:
                         socks4://127.0.0.1:9050, authentication:
-                        socks://username:password@127.0.0.1,
+                        socks://username: password@127.0.0.1,
                         socks4://username:password@127.0.0.1,
                         socks5://username:password@127.0.0.1
   --retries RETRIES     Retries when the connection timeout (default 3)
   --ping-before-scan    ping before scan the host
   --method-args METHODS_ARGS
-                        enter methods inputs, example: "ftp_brute_users=test,a
-                        dmin&ftp_brute_passwds=read_from_file:/tmp/pass.txt&ft
-                        p_brute_port=21"
+                        enter methods inputs, example: ftp_brute_users=test,ad
+                        min&ftp_brute_passwds=read_from_file:/tmp/pass.txt&ftp
+                        _brute_port=21
   --method-args-list    list all methods args
+
+API:
+  API options
+
+  --start-api           start the API service
+  --api-host API_HOST   API host address
+  --api-port API_PORT   API port number
+  --api-debug-mode      API debug mode
+  --api-access-key API_ACCESS_KEY
+                        API access key
+  --api-client-white-list
+                        just allow white list hosts to connect to the API
+  --api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS
+                        define white list hosts, separate with , (examples:
+                        127.0.0.1, 192.168.0.1/24, 10.0.0.1-10.0.0.255)
+  --api-access-log      generate API access log
+  --api-access-log-filename API_ACCESS_LOG_FILENAME
+                        API access log filename
 
 
 Please read license and agreements https://github.com/viraintel/OWASP-Nettacker
 ```
 
 ***
-Farsi help menu
-===============
+Persian Help Menu Example
+=========================
 
 * Your terminal/cmd must support Unicode to use other languages. Google "How to use Farsi on cmd/terminal"
 * You can fix Persian (Farsi) and other Unicode languages RTL and Chars with [bicon](https://www.google.com/search?q=Persian+support+with+bicon&oq=Persian+support+with+bicon&aqs=chrome..69i57.178j0j7&sourceid=chrome&ie=UTF-8) in terminal/windows bash.
@@ -393,7 +474,7 @@ python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan --profile vulnerabil
 python nettacker.py -W --profile information_gathering
 ```
 
-* You may want to create a new profile, to do that edit the `config.py` in the main directory and add your profiles to the `get_profiles` function in JSON style.
+* You may want to create a new profile, to do that edit the `core/config.py` in the main directory and add your profiles to the `get_profiles` function in JSON style.
 
 ```python
 def get_profiles():
@@ -441,6 +522,28 @@ def get_config():
         "wizard_mode": False,
         "profile": "information_gathering"
     }
+```
+
+API and WebUI
+=============
+API and WebUI are new interfaces you can work with to send your commands to Nettacker, technically WebUI developed based on present API to make an example of API and be used as another easier interface, to start using this feature, simple run `python nettacker.py --start-api`.
+
+## other options
+```
+  --start-api           start the API service
+  --api-host API_HOST   API host address
+  --api-port API_PORT   API port number
+  --api-debug-mode      API debug mode
+  --api-access-key API_ACCESS_KEY
+                        API access key
+  --api-client-white-list
+                        just allow white list hosts to connect to the API
+  --api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS
+                        define white list hosts, separate with , (examples:
+                        127.0.0.1, 192.168.0.1/24, 10.0.0.1-10.0.0.255)
+  --api-access-log      generate API access log
+  --api-access-log-filename API_ACCESS_LOG_FILENAME
+                        API access log filename
 ```
 
 Let me know if you have more questions.
