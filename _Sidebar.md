@@ -1,11 +1,13 @@
 # OWASP Nettacker's Wiki
 
-[[Home]] - OWASP Nettacker introduction and links
+[[Home]] - OWASP Nettacker Introduction and Links
 
-[[Installation]] - Installation guide for users
+[[Installation]] - Installation Guide for Users
 
-[[Usage]] - User manual and usage examples
+[[Usage]] - User Manual and Usage Examples
+
+[[API]] - API Manual
 
 [[Media]] - Tutorials
 
-[[Developers]] - Developers manual
+[[Developers]] - Developers Manual
