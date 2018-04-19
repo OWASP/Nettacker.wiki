@@ -198,7 +198,7 @@ API:
                         API access log filename
 
 
-Please read license and agreements https://github.com/viraintel/OWASP-Nettacker
+Please read license and agreements https://github.com/zdresearch/OWASP-Nettacker
 ```
 
 ***
@@ -316,11 +316,11 @@ Method:
 ***
 
 Target inputs Option
-####################
+====================
 
-* OWASP Nettacker support several Type of target which could be `IPv4`, `IPv4_Range`, `IPv4_CIDR`, `DOMAIN`, `HTTP` (which it may be useful for some of the modules)
+* OWASP Nettacker supports several types of targets which could be `IPv4`, `IPv4_Range`, `IPv4_CIDR`, `DOMAIN`, `HTTP` (which may be useful for some of the modules)
 
-examples:
+Examples:
 =========
 ```
 192.168.1.1
@@ -332,14 +332,14 @@ http://owasp.org
 https://owasp.org
 ```
 
-* Targets could be read from a list by using `-l` or `--target-list` command line. or also you can split them with `,` if you don't want to use a text list.
+* Targets can be read from a list by using `-l` or `--target-list` command line or you can also split them with a `,` if you don't want to use a text list.
 
 ```
 python nettacker.py -i 192.168.1.1,192.168.1.2-192.168.1.10,127.0.0.1,owasp.org,192.168.2.1/24 -m port_scan -g 20-100 -t 10
 python nettacker.py -l targets.txt -m all -x port_scan -g 20-100 -t 5 -u root -p 123456,654321,123123
 ```
 
-* Here are more command line examples
+* Here are some more command line examples
 ```
 python nettacker.py -i 192.168.1.1/24 -m port_scan -t 10 -M 35 -g 20-100 --graph d3_tree_v2_graph -o result.html
 python nettacker.py -i 192.168.1.1/24 -m port_scan -t 10 -M 35 -g 20-100 -o file.html --graph jit_circle_v1_graph
@@ -347,13 +347,13 @@ python nettacker.py -i 192.168.1.1/24 -m all -t 10 -M 35 -g 20-100 -o result.jso
 python nettacker.py -i 192.168.1.1/24 -m all -x ssh_brute -t 10 -M 35 -g 20-100 -o file.txt -U users.txt -P passwords.txt -T 3 -w 2
 ```
 
-* OWASP Nettacker also can scan subdomains by using this command (`-s`)
+* OWASP Nettacker can also scan subdomains by using this command (`-s`)
 
 ```
 python nettacker.py -i owasp.org -s -m port_scan -t 10 -M 35 -g 20-100 --graph d3_tree_v2_graph
 ```
 
-* and if you use `-r` command, it will scan IP range automaticlly by getting the range from RIPE database online.
+* If you use `-r` command, it will scan IP range automaticlly by getting the range from RIPE database online.
 ```
 python nettacker.py -i owasp.org -s -r -m port_scan -t 10 -M 35 -g 20-100 --graph d3_tree_v2_graph
 python nettacker.py -i nettackerwebsiteblabla.com,owasp.org,192.168.1.1 -s -r -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt
@@ -372,7 +372,7 @@ python nettacker.py -i 192.168.1.1/24 -m *_scan
 python nettacker.py -i 192.168.1.1/24 -m *_scan,*_vuln
 ```
 
-* use profiles for scanning
+* use profiles for using all modules inside a given profile
 
 ```
 python nettacker.py -i 192.168.1.1/24 --profile information_gathering
@@ -474,7 +474,7 @@ python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan --profile vulnerabil
 python nettacker.py -W --profile information_gathering
 ```
 
-* You may want to create a new profile, to do that edit the `core/config.py` in the main directory and add your profiles to the `get_profiles` function in JSON style.
+* You may want to create a new profile. To do that, edit the `core/config.py` in the main directory and add your profiles to the `get_profiles` function in JSON style.
 
 ```python
 def get_profiles():
@@ -486,7 +486,7 @@ def get_profiles():
 
 ```
 
-* You may want to change the defaults values (`timeout`, `socks proxy`, `target`, `ports`) or anything could be set with the command line, to doing that you can edit them in config.py `get_config` function in the main directory with JSON style.
+* You may want to change the default values (`timeout`, `socks proxy`, `target`, `ports`) or anything that could be set with the command line.To do that, you will have to edit them in config.py `get_config` function in the main directory in JSON style.
 
 ```python
 def get_config():
@@ -526,7 +526,7 @@ def get_config():
 
 API and WebUI
 =============
-API and WebUI are new interfaces you can work with to send your commands to Nettacker, technically WebUI developed based on present API to make an example of API and be used as another easier interface, to start using this feature, simple run `python nettacker.py --start-api`.
+API and WebUI are new interfaces through which you can send your commands to Nettacker. Technically WebUI was developed based on the present API to demonstrate an example of the current API and can be used as another easier interface. To start using this feature, simply run `python nettacker.py --start-api`.
 ```
 
    ______          __      _____ _____
@@ -575,7 +575,7 @@ def _api_config():
         "api_db_name": _paths()["home_path"] + "/database.sqlite3"
     }
 ```
-As you can see, the API key will be a random MD5 everytime you run the API, to change options through the commandline, it's not neccesorry to modify this config, just run the command!
+As you can see, the API key will be a random MD5 everytime you run the API, to change options through the commandline, it's not necessary to modify this config, just run the command!
 
 ## other options
 ```
@@ -609,8 +609,8 @@ python nettacker.py --start-api --api-access-key mysecretkey --api-host 192.168.
 python nettacker.py --start-api --api-access-log --api-port 8080 --api-debug-mode
 ```
 
-* for farther information to use RESTful API please visit the [API page](https://github.com/zdresearch/OWASP-Nettacker/wiki/API).
+* For further information on how to use the RESTful API please visit the [API page](https://github.com/zdresearch/OWASP-Nettacker/wiki/API).
 
 ![](https://user-images.githubusercontent.com/7676267/39006688-118f7f0c-4419-11e8-874a-c417f0bd9081.gif)
 
-Let me know if you have more questions.
+Let me know if you have any more questions.
