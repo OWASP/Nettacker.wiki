@@ -527,6 +527,55 @@ def get_config():
 API and WebUI
 =============
 API and WebUI are new interfaces you can work with to send your commands to Nettacker, technically WebUI developed based on present API to make an example of API and be used as another easier interface, to start using this feature, simple run `python nettacker.py --start-api`.
+```
+
+   ______          __      _____ _____
+  / __ \ \        / /\    / ____|  __ \
+ | |  | \ \  /\  / /  \  | (___ | |__) |
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1
+  \____/   \/  \/_/    \_\_____/|_|     SAME
+                          _   _      _   _             _
+                         | \ | |    | | | |           | |
+  github.com/viraintel   |  \| | ___| |_| |_ __ _  ___| | _____ _ __
+  owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
+  viraintel.com          | |\  |  __/ |_| || (_| | (__|   <  __/ |
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|
+
+
+
+ * API Key: 203c113633fdd806d0316fdcb09f9daf
+ * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+
+```
+
+You can modify the default API config by editing the `core.config.py`.
+
+```python
+def _api_config():
+    """
+    API Config (could be modify by user)
+
+    Returns:
+        a JSON with API configuration
+    """
+    return {  # OWASP Nettacker API Default Configuration
+        "api_host": "127.0.0.1",
+        "api_port": 5000,
+        "api_debug_mode": False,
+        "api_access_key": "".join(random.choice("0123456789abcdef") for x in range(32)),
+        "api_client_white_list": {
+            "enabled": False,
+            "ips": ["127.0.0.1", "10.0.0.0/24", "192.168.1.1-192.168.1.255"]
+        },
+        "api_access_log": {
+            "enabled": False,
+            "filename": "nettacker_api_access.log"
+        },
+        "api_db_name": _paths()["home_path"] + "/database.sqlite3"
+    }
+```
+As you can see, the API key will be a random MD5 everytime you run the API, to change options through the commandline, it's not neccesorry to modify this config, just run the command!
 
 ## other options
 ```
@@ -545,5 +594,21 @@ API and WebUI are new interfaces you can work with to send your commands to Nett
   --api-access-log-filename API_ACCESS_LOG_FILENAME
                         API access log filename
 ```
+
+### Examples
+
+```
+python nettacker.py --start-api --api-access-key mysecretkey
+python nettacker.py --start-api --api-client-white-list
+python nettacker.py --start-api --api-client-white-list --api-client-white-list-ips 127.0.0.1,192.168.0.1/24,10.0.0.1-10.0.0.255
+python nettacker.py --start-api --api-access-log 
+python nettacker.py --start-api --api-access-log --api-access-log-filename log.txt
+python nettacker.py --start-api --api-access-key mysecretkey --api-client-white-list --api-access-log 
+python nettacker.py --start-api --api-access-key mysecretkey --api-client-white-list --api-access-log 
+python nettacker.py --start-api --api-access-key mysecretkey --api-host 192.168.1.2 --api-port 80
+python nettacker.py --start-api --api-access-log --api-port 8080 --api-debug-mode
+```
+
+![](https://user-images.githubusercontent.com/7676267/39006688-118f7f0c-4419-11e8-874a-c417f0bd9081.gif)
 
 Let me know if you have more questions.
