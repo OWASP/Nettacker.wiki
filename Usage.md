@@ -5,6 +5,8 @@ Help Menu
 
 By using `--help`/`-h` switch you can get the help menu (`python nettacker.py --help`). As you are seeing the help menu and other messages are also available in multi-languages in OWASP Nettacker. We are supporting 20 languages at the time(`el`, `fr`, `en`, `nl`, `ps`, `tr`, `de`, `ko`, `it`, `ja`, `fa`, `hy`, `ar`, `zh-cn`, `vi`, `ru`, `hi`, `ur`, `id`, `es`).
 
+* Note: Help menu is not updated in this section!
+
 ```
 
 
