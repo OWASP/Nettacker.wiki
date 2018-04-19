@@ -359,7 +359,7 @@ python nettacker.py -i owasp.org -s -r -m port_scan -t 10 -M 35 -g 20-100 --grap
 python nettacker.py -i nettackerwebsiteblabla.com,owasp.org,192.168.1.1 -s -r -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt
 ```
 
-* Notice: if host scan was finished, and couldn't get any result nothing will be list in result output file unless you change verbosity mod to 1-5 
+* Notice: if host scan was finished, and couldn't get any result nothing will be listed in result output file unless you change verbosity mod to 1-5 
 
 ```
 python nettacker.py -i 192.168.1.1/24 -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt -v 1
@@ -554,7 +554,7 @@ You can modify the default API config by editing the `core.config.py`.
 ```python
 def _api_config():
     """
-    API Config (could be modify by user)
+    API Config (could be modified by the user)
 
     Returns:
         a JSON with API configuration
@@ -612,5 +612,7 @@ python nettacker.py --start-api --api-access-log --api-port 8080 --api-debug-mod
 * For further information on how to use the RESTful API please visit the [API page](https://github.com/zdresearch/OWASP-Nettacker/wiki/API).
 
 ![](https://user-images.githubusercontent.com/7676267/39006688-118f7f0c-4419-11e8-874a-c417f0bd9081.gif)
+
+![](https://user-images.githubusercontent.com/24669027/39022564-bf96bde2-4453-11e8-9814-c30db364aa4d.gif)
 
 Let me know if you have any more questions.
