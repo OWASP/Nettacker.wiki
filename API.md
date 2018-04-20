@@ -1,37 +1,15 @@
 API
 ===
 
+WebUI/API Manual usage explained in the [Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#api-and-webui) page but let's get into the requests structure now.
 
-```
-API:
-  API options
+## Porpuse 
 
-  --start-api           start the API service
-  --api-host API_HOST   API host address
-  --api-port API_PORT   API port number
-  --api-debug-mode      API debug mode
-  --api-access-key API_ACCESS_KEY
-                        API access key
-  --api-client-white-list
-                        just allow white list hosts to connect to the API
-  --api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS
-                        define white list hosts, separate with "," (examples:
-                        127.0.0.1, 192.168.0.1/24, 10.0.0.1-10.0.0.255)
-  --api-access-log      generate API access log
-  --api-access-log-filename API_ACCESS_LOG_FILENAME
-                        API access log filename
-
-```
-* default `--api-host` is `127.0.0.1`, it could be change to `0.0.0.0` or any host!
-* default ` --api-port` is `5000`
-* use `--api-debug-mode` to enable API debugging
-* default `--api-access-key`  is a random `MD5`, but you may change it with this switch, please notice that choose something hard to prevent brute force!
-* `--api-client-white-list` is false by default
-* `--api-client-white-list-ips` is set to `["127.0.0.1", "10.0.0.0/24", "192.168.1.1-192.168.1.255"]` by default. you can give the list separate with `,`. `127.0.0.1,10.0.0./24`
-* Note: access log is not working yet!
+API usage porposes are depend on the users, Some of them may want to scan their local company to monitor the network, This feature let all security staff to use OWASP Nettacker on a shared server safely (You may enable the HTTPS).
 
 
-**How to use the API?**
+## Requests Structure
+
 * Run the API `python nettacker.py --start-api`
 * you will get the API Key printed on the screen
 ```
