@@ -419,6 +419,9 @@ $ python nettacker.py -W
 ...
 ```
 
+![](https://user-images.githubusercontent.com/24669027/39022564-bf96bde2-4453-11e8-9814-c30db364aa4d.gif)
+
+
 * Use socks proxy for outgoing connections (default socks version is 5)
 ```
 python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan -T 5 --socks-proxy socks://127.0.0.1:9050
