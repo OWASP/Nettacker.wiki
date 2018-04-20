@@ -65,6 +65,20 @@ To contribute the existing libraries, You may go to `lib/language` select the fi
 * 2- Compare the language library with **English** library and add new messages to this library and translate them.
 * 3- Modify the translated messages to better translations.
 
+
+Payloads
+========
+
+There are a few payloads now available in OWASP Nettacker library that would help you to use them in specific modules. Each payload has its own usage and completely separated from other ones! You can see the **available payloads*** and their **usages** in the [lib/payload](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/payload).
+
+## Contribute to Payloads
+
+If you are interested to develop the existing payload, Feel free to send your PR. Please consider that to **update** the usages and readme files.
+
+### Add New Payload
+
+As well, you can contribute your idea to create a new payload. Payloads must contain `readme.md` file to demonstrate the usage and purposes. Remember, you **must** add `__init__.py` for each subdirectory you create!
+
 How to Add New Modules
 ======================
 
