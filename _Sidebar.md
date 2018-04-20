@@ -3,39 +3,40 @@
 ## Manuals
 
 * [[Home]]
-  - [Introduction](#introduction)
+  - [Introduction](https://github.com/zdresearch/OWASP-Nettacker/wiki/Home#introduction)
+    * [Links](https://github.com/zdresearch/OWASP-Nettacker/wiki/Home#links)
 
 * [[Installation]]
-  - [PyPI](#pypi)
-  - [GitHub](#github)
-  - [Zip](#zip)
-  - [Docker](#docker)
+  - [PyPI](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#pypi)
+  - [GitHub](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#github)
+  - [Zip](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#zip)
+  - [Docker](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#docker)
 
 * [[Usage]]
-  - [Target inputs Option](#target-inputs-option)
-  - [API and WebUI](#api-and-webui)
+  - [Target inputs Option](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#target-inputs-option)
+  - [API and WebUI](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#api-and-webui)
 
 * [[Media]]
-  - [Simple Usage](#simple-usage)
-  - [API Usage](#api-usage)
-  - [Wizard Usage](#wizard-usage)
-  - [Youtube](#youtube)
+  - [Simple Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media#simple-usage)
+  - [API Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media#api-usage)
+  - [Wizard Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media#wizard-usage)
+  - [Youtube](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media#youtube)
 
 * [[API]]
-  - [Purpose](#purpose)
-  - [Requests Structure](#requests-structure)
-  - [New Scan](#new-scan)
-  - [Set Session](#set-session)
-  - [Results List](#results-list)
-  - [Hosts List](#hosts-list)
-  - [Generate a HTML Scan Result for a Host](#generate-a-html-scan-result-for-a-host)
+  - [Purpose](https://github.com/zdresearch/OWASP-Nettacker/wiki/API#purpose)
+  - [Requests Structure](https://github.com/zdresearch/OWASP-Nettacker/wiki/API#requests-structure)
+  - [New Scan](https://github.com/zdresearch/OWASP-Nettacker/wiki/API#new-scan)
+  - [Set Session](https://github.com/zdresearch/OWASP-Nettacker/wiki/API#set-session)
+  - [Results List](https://github.com/zdresearch/OWASP-Nettacker/wiki/API#results-list)
+  - [Hosts List](https://github.com/zdresearch/OWASP-Nettacker/wiki/API#hosts-list)
+  - [Generate a HTML Scan Result for a Host](https://github.com/zdresearch/OWASP-Nettacker/wiki/API#generate-a-html-scan-result-for-a-host)
 
 * [[Developers]]
-  - [Roadmap](#roadmap)
-  - [Creating Media](#creating-media)
-  - [Contribute to Language Libraries](#contribute-to-language-libraries)
-  - [Payloads](#payloads)
-  - [How to Add New Modules](#how-to-add-new-modules)
+  - [Roadmap](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#roadmap)
+  - [Creating Media](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#creating-media)
+  - [Contribute to Language Libraries](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#contribute-to-language-libraries)
+  - [Payloads](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#payloads)
+  - [How to Add New Modules](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#how-to-add-new-modules)
 
 _________________________
 
