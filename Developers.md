@@ -358,7 +358,7 @@ save.close()
 
 Considerations
 ==============
-* **alerts**
+## Alerts
 
 If you want to print something, you need to use `core/alert.py`. It has several options.
 `info` can be used to print information. 
@@ -396,7 +396,7 @@ write('your information')
 ```
 output: `your information`
 
-* **Messages** 
+## Messages
 
 `messages` (`core/alert.py`), you may use it to display a message in the selected language. you cannot just print your message directly through the alerts function. messages must be saved in [message_[language].py](https://github.com/zdresearch/OWASP-Nettacker/blob/master/lib/language/messages_en.py), if `messages` function cannot find your message in the selected language it will automatically print it in `en` (English).
 
@@ -410,7 +410,7 @@ output: `[+] Nettacker engine started ...`
 
 You must use `language` variable instead of `"en"` to replace selected language from user or default input.
 
-* **Define or convert your target type**
+## Define or Convert the Module Target Type
 
 In the next step, you may check for the target type in `start` function.
 
@@ -428,7 +428,7 @@ def start...
 
 For now (16/11/2017) we have a few target types (`RANGE_IPv4`, `SINGLE_IPv4`, `CIDR_IPv4`, `DOMAIN`, `UNKNOW`). modules never will access the `RANGE_IPv4`, `CIDR_IPv4`, so you do not need to check them.
 
-* **Defaults**
+## Defaults
 
 After checking the target type, you may replace the user or default inputs with your default values in  `extra_requirements_dict()`. you may simply do that with a simple `for` loop.
 
@@ -458,7 +458,7 @@ Now you can use `start` function to use inputs and values, but it's best to chec
 
 Please consider that you should NOT interrupt user scan, so if inputs were invalid, just replace it with the corresponding valid default value and warn the user.
 
-* **Use socks proxy for outgoing connections**
+## Use Socks Proxy for Outgoing Connections
 * You can use this code, right before the connections to use the socks proxy (if enabled) for your connections.
 
 ```python
@@ -486,40 +486,5 @@ codes...
 codes ...
 ```
 
-
-
-* **Ping before scan**
-
-Please pay attention to the user input flag `ping_flag` which if `True`, you must ping the hosts before starting with the progress. You can use `lib.icmp.engine` library for it.
-
-```python
-from lib.icmp.engine import do_one as do_one_ping
-...
-codes
-...
-
-def start...
-        if ping_flag:
-            if socks_proxy is not None:
-                socks_version = socks.SOCKS5 if socks_proxy.startswith('socks5://') else socks.SOCKS4
-                socks_proxy = socks_proxy.rsplit('://')[1]
-                if '@' in socks_proxy:
-                    socks_username = socks_proxy.rsplit(':')[0]
-                    socks_password = socks_proxy.rsplit(':')[1].rsplit('@')[0]
-                    socks.set_default_proxy(socks_version, str(socks_proxy.rsplit('@')[1].rsplit(':')[0]),
-                                            int(socks_proxy.rsplit(':')[-1]), username=socks_username,
-                                            password=socks_password)
-                    socket.socket = socks.socksocket
-                    socket.getaddrinfo = getaddrinfo
-                else:
-                    socks.set_default_proxy(socks_version, str(socks_proxy.rsplit(':')[0]),
-                                            int(socks_proxy.rsplit(':')[1]))
-                    socket.socket = socks.socksocket
-                    socket.getaddrinfo = getaddrinfo
-            warn(messages(language, 100).format(target, 'heartbleed_vuln'))
-```
-
 * Note: You don't need to update `readme.md` or `setup.py` for your new module, these files will be updated daily or after a release.
 * Note: It's best to check one of the modules, see the structure, edit it and create a new module. Recommended modules: `smtp_brute`, `ssh_brute`, `tcp_connect_port_scan`, `subdomain_scan`, `dir_scan`, `ftp_brute`, `viewdns_reverse_ip_scan`, `subdomain_scan`, `heartbleed_vuln`
-* Please test your codes on `Python 2 and 3` before making a pull request. 
-* Don't forget to follow the PEP8 style guidelines.
