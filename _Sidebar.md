@@ -2,30 +2,30 @@
 
 ## Manuals
 
-+ [[Home]]
+* [[Home]] - OWASP Nettacker Introduction and Links
   - [Introduction](#introduction)
     * [Links](#links)
 
-+ [[Installation]]
+* [[Installation]] - Installation Guide for Users
   - [PyPI](#pypi)
   - [GitHub](#github)
   - [Zip](#zip)
   - [Docker](#docker)
 
-+ [[Usage]]
+* [[Usage]] - User Manual and Usage Examples
   - [Target inputs Option](#target-inputs-option)
     * [Command Examples](#command-examples)
   - [API and WebUI](#api-and-webui)
     * [API Options](#api-options)
     * [API Examples](#api-examples)
 
-+ [[Media]]
+* [[Media]] - Tutorials
   - [Simple Usage](#simple-usage)
   - [API Usage](#api-usage)
   - [Wizard Usage](#wizard-usage)
   - [Youtube](#youtube)
 
-+ [[API]]
+* [[API]] - API Manual
   - [Purpose](#purpose)
   - [Requests Structure](#requests-structure)
   - [New Scan](#new-scan)
@@ -40,7 +40,7 @@
   - [Generate a HTML Scan Result for a Host](#generate-a-html-scan-result-for-a-host)
     * [Get the Scan Result in JSON Type](#get-the-scan-result-in-json-type)
 
-+ [[Developers]]
+* [[Developers]] - Developers Manual
   - [Roadmap](#roadmap)
   - [Creating Media](#creating-media)
   - [Contribute to Language Libraries](#contribute-to-language-libraries)
