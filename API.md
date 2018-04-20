@@ -190,8 +190,52 @@ Plese note, `targets` and `scan_method` are **necessary** to submit a new scan u
 
 All variables in JSON you've got in results could be changed in `GET`/`POST`/`Cookies`, you can fill them all just like normal CLI commands. (e.g. same scan method name (modules), you can separate with `,`, you can use `ports` like `80,100-200,1000,2000`, set users and passwds `user1,user2`, `passwd1,passwd2`). You cannot use `read_from_file:/tmp/users.txt` syntax in `methods_args`. if you want to send a big password list, just send it through the `POST` requests and separated with `,`.
 
+## Set Session
 
+To enable session-based request, like (e.g. Python `requests.session()` or browsers), I developed a feature to interact with Cookie.
 
+### Set Cookie
 
+```python
+>>> r = s.get("http://localhost:5000/session/set?key=8370bd0a0b9a98ac25b341833fb0fb07")
+>>> print r.content
+{
+  "msg": "your browser session is valid",
+  "status": "ok"
+}
 
+>>> print r.cookies
+<RequestsCookieJar[<Cookie key=8370bd0a0b9a98ac25b341833fb0fb07 for localhost.local/>]>
+>>> r = s.get("http://localhost:5000/new/scan")
+>>> print r.content
+{
+  "msg": "Cannot specify the target(s)",
+  "status": "error"
+}
 
+>>>
+```
+### Check Cookie
+
+```python
+>>> r = s.get("http://localhost:5000/session/check")
+>>> print r.content
+{
+  "msg": "your browser session is valid",
+  "status": "ok"
+}
+```
+### UnSet Cookie
+
+```python
+>>> r = s.get("http://localhost:5000/session/kill")
+>>> print r.content
+{
+  "msg": "your browser session killed",
+  "status": "ok"
+}
+
+>>> print r.cookies
+<RequestsCookieJar[<Cookie key=expired for localhost.local/>]>
+>>>
+```
