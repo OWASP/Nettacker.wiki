@@ -249,7 +249,7 @@ Let's start with analyzing a scan module [dir_scan](https://github.com/viraintel
 
 ## Engine Modules Structure
 
-* Any type of module (`vuln`, `scan` or `brute`), must have the `start` and `extra_requirements_dict` functions. The `start` function is the main function for the modules and `extra_requirements_dict` defines the module inputs which are to be taken from the users through the command line.
+* Any type of module (`vuln`, `scan` or `brute`), must have the `start` and `extra_requirements_dict` functions. The `start` function is the main function of the modules and `extra_requirements_dict` defines the module inputs which are to be taken from the users through the command line.
 
 ### Extra Requirements Dict
 
