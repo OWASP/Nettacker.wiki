@@ -392,8 +392,6 @@ save.close()
                 break
 ```
 
-
-## Considerations
 ### Alerts
 
 If you want to print something, you need to use `core/alert.py`. It has several options.
