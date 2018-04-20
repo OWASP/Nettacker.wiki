@@ -41,7 +41,27 @@
     * [Get the Scan Result in JSON Type](#get-the-scan-result-in-json-type)
 
 * [[Developers]] - Developers Manual
-
+  - [Roadmap](#roadmap)
+  - [Creating Media](#creating-media)
+  - [Contribute to Language Libraries](#contribute-to-language-libraries)
+    * [Add a New Language Library](#add-a-new-language-library)
+    * [Modify/Update Language Libraries](#modify-update-language-libraries)
+  - [Payloads](#payloads)
+    * [Contribute to Payloads](#contribute-to-payloads)
+    * [Add New Payload](#add-new-payload)
+  - [How to Add New Modules](#how-to-add-new-modules)
+    * [Engine Modules Structure](#engine-modules-structure)
+      + [Extra Requirements Dict](#extra-requirements-dict)
+      + [Entry Point](#entry-point)
+      + [Log in Database or File](#log-in-database-or-file)
+        - [Database Event](#database-event)
+        - [File IO](#file-io)
+      + [Multi-threaded Module](#multi-threaded-module)
+      + [Alerts](#alerts)
+      + [Messages](#messages)
+      + [Define or Convert the Module Target Type](#define-or-convert-the-module-target-type)
+      + [Defaults](#defaults)
+      + [Use Socks Proxy for Outgoing Connections](#use-socks-proxy-for-outgoing-connections)
 _________________________
 
 ## Miscellaneous
