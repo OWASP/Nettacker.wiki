@@ -1,6 +1,17 @@
 Help Menu
 =========
 
+
+- [Help Menu](#help-menu)
+- [Persian Help Menu Example](#persian-help-menu-example)
+- [Target inputs Option](#target-inputs-option)
+- [Examples:](#examples-)
+- [API and WebUI](#api-and-webui)
+  * [API Options](#api-options)
+    + [Examples](#examples)
+
+
+
 ![2018-01-19_0-45-07](https://user-images.githubusercontent.com/7676267/35123376-283d5a3e-fcb7-11e7-9b1c-92b78ed4fecc.gif)
 
 By using `--help`/`-h` switch you can get the help menu (`python nettacker.py --help`). As you are seeing the help menu and other messages are also available in multi-languages in OWASP Nettacker. We are supporting 20 languages at the time(`el`, `fr`, `en`, `nl`, `ps`, `tr`, `de`, `ko`, `it`, `ja`, `fa`, `hy`, `ar`, `zh-cn`, `vi`, `ru`, `hi`, `ur`, `id`, `es`, `iw`).
@@ -580,7 +591,7 @@ def _api_config():
 ```
 As you can see, the API key will be a random MD5 everytime you run the API, to change options through the commandline, it's not necessary to modify this config, just run the command!
 
-## other options
+## API Options
 ```
   --start-api           start the API service
   --api-host API_HOST   API host address
