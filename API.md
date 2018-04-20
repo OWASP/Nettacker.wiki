@@ -1,5 +1,20 @@
 WebUI/API Manual usage explained in the [Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#api-and-webui) page but let's get into the requests structure now.
 
+- [Purpose](#purpose)
+- [Requests Structure](#requests-structure)
+- [New Scan](#new-scan)
+- [Set Session](#set-session)
+  * [Set Cookie](#set-cookie)
+  * [Check Cookie](#check-cookie)
+  * [UnSet Cookie](#unset-cookie)
+- [Results List](#results-list)
+  * [Get a Scan Result](#get-a-scan-result)
+- [Hosts List](#hosts-list)
+  * [Search in the Hosts](#search-in-the-hosts)
+- [Generate a HTML Scan Result for a Host](#generate-a-html-scan-result-for-a-host)
+  * [Get the Scan Result in JSON Type](#get-the-scan-result-in-json-type)
+
+
 ## Purpose 
 
 API usage purposes depend on the users, Some of them may want to scan their local company to monitor the network, This feature let all security staff use OWASP Nettacker on a shared server safely (You may enable the HTTPS).
