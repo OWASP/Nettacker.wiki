@@ -616,6 +616,4 @@ python nettacker.py --start-api --api-access-log --api-port 8080 --api-debug-mod
 
 ![](https://user-images.githubusercontent.com/7676267/39006688-118f7f0c-4419-11e8-874a-c417f0bd9081.gif)
 
-![](https://user-images.githubusercontent.com/24669027/39022564-bf96bde2-4453-11e8-9814-c30db364aa4d.gif)
-
 Let me know if you have any more questions.
