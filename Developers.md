@@ -293,6 +293,22 @@ def start(target, users, passwds, ports, timeout_sec, thread_number, num, total,
           scan_cmd):  # Main function
 ```
 ### Log in Database or File
+Generally, you must use `__log_in_file` function which located in `core/log.py`.
+```python
+def __log_into_file(filename, mode, data, language, final=False):
+    """
+    write a content into a file (support unicode) and submit logs in database. if final=False its writing log in
+    the database.
+    Args:
+        filename: the filename
+        mode: writing mode (a, ab, w, wb, etc.)
+        data: content
+        language: language
+        final: True if it's final report otherwise False (default False)
+    Returns:
+        True if success otherwise None
+    """
+```
 
 * After calling the `start` function, it depends on your module, the operations your module performs on that data. But you **MUST** log your result by saving it in the `log_in_file` with the **defined structure**. 
 * Structure for `log_in_file` is JSON with
@@ -309,18 +325,33 @@ def start(target, users, passwds, ports, timeout_sec, thread_number, num, total,
 * `SCAN_ID` and `SCAN_CMD` are passed in the `start` function!. You can use them directly as variables (`scan_id`, `scan_cmd`).
 * DO NOT FORGET TO PUT `\n` (new line) at the end of event!
 * if `verbose_level` is not `0` and you didn't have any result/event, at the end you may write a single message to convey that you didn't find anything! (in the description) and leave the port empty.
-
+#### Database Event
+If you writing an event, you must use `__log_into_file` same as below example.
 ```python
 from core.alert import *
 from core.targets import target_type
 from core.targets import target_to_host
 from core._time import now
-save = open(log_in_file, 'a')
-save.write(json.dumps({'HOST': target_to_host(target), 'USERNAME': '', 'PASSWORD': '',
-                       'PORT': int(target.rsplit(':')[2].rsplit('/')[0]), 'TYPE': 'dir_scan',
-                       'DESCRIPTION': messages(language, 38).format(target, r.status_code, r.reason),
-                       'TIME': now(), 'CATEGORY': "scan", 'SCAN_ID': scan_id, 'SCAN_CMD': scan_cmd}) + '\n')
-save.close()
+from core.log import __log_into_file
+
+data = json.dumps(
+                    {'HOST': host, 'USERNAME': '', 'PASSWORD': '', 'PORT': port, 'TYPE': 'port_scan',
+                     'DESCRIPTION': messages(language, "port/type").format(port, "STEALTH"), 'TIME': now(),
+                     'CATEGORY': "scan", 'SCAN_ID': scan_id,
+                     'SCAN_CMD': scan_cmd}) + '\n'
+__log_into_file(log_in_file, 'a', data, language)
+```
+#### File IO
+If you want write something into a file, You must use `__log_into_file` with `final=True` input same as below example.
+```
+from core.alert import *
+from core.targets import target_type
+from core.targets import target_to_host
+from core._time import now
+from core.log import __log_into_file
+
+data = "Some Data"
+__log_into_file(log_in_file, 'a', data, language, final=True)
 ```
 
 ### Multi-threaded Module
