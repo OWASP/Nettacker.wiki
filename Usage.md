@@ -331,8 +331,7 @@ Target inputs Option
 
 * OWASP Nettacker supports several types of targets which could be `IPv4`, `IPv4_Range`, `IPv4_CIDR`, `DOMAIN`, `HTTP` (which may be useful for some of the modules)
 
-Examples
-========
+## Examples
 ```
 192.168.1.1
 192.168.1.1-192.168.255.255
