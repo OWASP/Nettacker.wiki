@@ -14,20 +14,18 @@ ________
   * [Modify/Update Language Libraries](#modify-update-language-libraries)
 - [Payloads](#payloads)
   * [Contribute to Payloads](#contribute-to-payloads)
-    + [Add New Payload](#add-new-payload)
+  * [Add New Payload](#add-new-payload)
 - [How to Add New Modules](#how-to-add-new-modules)
-- [Engine structure modules](#engine-structure-modules)
-- [Considerations](#considerations)
-  * [Alerts](#alerts)
-  * [Messages](#messages)
-  * [Define or Convert the Module Target Type](#define-or-convert-the-module-target-type)
-  * [Defaults](#defaults)
-  * [Use Socks Proxy for Outgoing Connections](#use-socks-proxy-for-outgoing-connections)
+  * [Engine Modules Structure](#engine-modules-structure)
+  * [Considerations](#considerations)
+    + [Alerts](#alerts)
+    + [Messages](#messages)
+    + [Define or Convert the Module Target Type](#define-or-convert-the-module-target-type)
+    + [Defaults](#defaults)
+    + [Use Socks Proxy for Outgoing Connections](#use-socks-proxy-for-outgoing-connections)
 
 
-
-Roadmap
-=======
+# Roadmap
 
 Developers always could be aware of the OWASP Nettacker project roadmap by checking
 
@@ -37,13 +35,11 @@ Developers always could be aware of the OWASP Nettacker project roadmap by check
 
 To contribute OWASP Nettacker. Existing Issues, Tasks, Code Style Issues are great opportunity to start developing the OWASP Nettacker.
 
-Creating Media
-==============
+# Creating Media
 
 We appreciated all kind of media to demonstrate the OWASP Nettacker in any language and environment. It is a great activity to help us grow our framework and get more publicity. Currently, we collected a few media on [Media](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media) page. Feel free to post your Media on [this](https://github.com/zdresearch/OWASP-Nettacker/issues/1) page.
 
-Contribute to Language Libraries
-================================
+# Contribute to Language Libraries
 
 OWASP Nettacker is using multi-language libraries (default English) to create a better user experience. Currently we are supporting `Greek/el`, `French/fr`, `English/en`, `Dutch/nl`, `Pashto/ps`, `Turkish/tr`, `German/de`, `Korean/ko`, `Italian/it`, `Japanese/ja`, `Persian/fa`, `Armenian/hy`, `Arabic/ar`, `Chinese(Simplified)/zh-cn`, `Vietnamese/vi`, `Russian/ru`, `Hindi/hi`, `Urdu/ur`, `Indonesian/id`, `Spanish/es`, `Hebrew/iw`) languages. If you are an expert in one these languages, It would be a great favor to contribute to one of these. If any language you want to contribute is not listed, feel free to follow the below steps to add it.
 
@@ -103,8 +99,7 @@ To contribute the existing libraries, You may go to `lib/language` select the fi
 * 3- Modify the translated messages to better translations.
 
 
-Payloads
-========
+# Payloads
 
 There are a few payloads now available in OWASP Nettacker library that would help you to use them in specific modules. Each payload has its own usage and completely separated from other ones! You can see the **available payloads*** and their **usages** in the [lib/payload](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/payload).
 * Example
@@ -236,12 +231,11 @@ In [8]:
 
 If you are interested to develop the existing payload, Feel free to send your PR. Please consider that to **update** the usages and readme files.
 
-### Add New Payload
+## Add New Payload
 
 As well, you can contribute your idea to create a new payload. Payloads must contain `readme.md` file to demonstrate the usage and purposes. Remember, you **must** add `__init__.py` for each subdirectory you create!
 
-How to Add New Modules
-======================
+# How to Add New Modules
 
 Modules can be separated into 4 categories, [brute](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/brute), [scan](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/scan), [vuln](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/vuln) and `graph`. Currently, we are not focusing on the development of the `graph` module.
 
@@ -249,8 +243,8 @@ Let's start with analyzing a scan module [dir_scan](https://github.com/viraintel
 
 * First of all, you need to go to `lib/scan` and create a new directory and name it as your module name. For e.g. If your module name is `dir_scan`, you must name the directory as `dir`. The next step is to create the `__init__.py` and `engine.py` files. `_scan` will be added at the end of your module name automatically while running the framework.
 
-Engine structure modules
-========================
+## Engine Modules Structure
+
 * Any type of module (`vuln`, `scan` or `brute`), must have the `start` and `extra_requirements_dict` functions. The `start` function is the main function for the modules and `extra_requirements_dict` defines the module inputs which are to be taken from the users through the command line.
 
 * `extra_requirements_dict` function must return a JSON, (return an empty JSON if your module does not have any options).
@@ -393,9 +387,8 @@ save.close()
 ```
 
 
-Considerations
-==============
-## Alerts
+## Considerations
+### Alerts
 
 If you want to print something, you need to use `core/alert.py`. It has several options.
 `info` can be used to print information. 
@@ -433,7 +426,7 @@ write('your information')
 ```
 output: `your information`
 
-## Messages
+### Messages
 
 `messages` (`core/alert.py`), you may use it to display a message in the selected language. you cannot just print your message directly through the alerts function. messages must be saved in [message_[language].py](https://github.com/zdresearch/OWASP-Nettacker/blob/master/lib/language/messages_en.py), if `messages` function cannot find your message in the selected language it will automatically print it in `en` (English).
 
@@ -450,7 +443,7 @@ output: `[+] Nettacker engine started ...`
 
 You must use `language` variable instead of `"en"` to replace selected language from user or default input.
 
-## Define or Convert the Module Target Type
+### Define or Convert the Module Target Type
 
 In the next step, you may check for the target type in `start` function.
 
@@ -468,7 +461,7 @@ def start...
 
 For now (16/11/2017) we have a few target types (`RANGE_IPv4`, `SINGLE_IPv4`, `CIDR_IPv4`, `DOMAIN`, `UNKNOW`). modules never will access the `RANGE_IPv4`, `CIDR_IPv4`, so you do not need to check them.
 
-## Defaults
+### Defaults
 
 After checking the target type, you may replace the user or default inputs with your default values in  `extra_requirements_dict()`. you may simply do that with a simple `for` loop.
 
@@ -498,7 +491,7 @@ Now you can use `start` function to use inputs and values, but it's best to chec
 
 Please consider that you should NOT interrupt user scan, so if inputs were invalid, just replace it with the corresponding valid default value and warn the user.
 
-## Use Socks Proxy for Outgoing Connections
+### Use Socks Proxy for Outgoing Connections
 * You can use this code, right before the connections to use the socks proxy (if enabled) for your connections.
 
 ```python
