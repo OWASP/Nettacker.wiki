@@ -4,7 +4,6 @@
 
 * [[Home]]
   - [Introduction](#introduction)
-    * [Links](#links)
 
 * [[Installation]]
   - [PyPI](#pypi)
