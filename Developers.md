@@ -21,7 +21,6 @@ ________
     + [Entry Point](#entry-point)
     + [Log in Database or File](#log-in-database-or-file)
     + [Multi-threaded Module](#multi-threaded-module)
-  * [Considerations](#considerations)
     + [Alerts](#alerts)
     + [Messages](#messages)
     + [Define or Convert the Module Target Type](#define-or-convert-the-module-target-type)
