@@ -93,8 +93,7 @@ C:\Users\Zombie\Documents\GitHub\OWASP-Nettacker>python nettacker.py --start-api
 * New scan must be submitted to `/new/scan` URL path in `GET` or `POST` request.
 
 ```python
->>> r = requests.post('http://127.0.0.1:5000/new/scan', data={"key": "8370bd0a0b9a98ac25b341833fb0fb07", "targets": "127.0.0.1,owasp.org", "scan_method": "tcp_connect_p
-ort_scan"})
+>>> r = requests.post('http://127.0.0.1:5000/new/scan', data={"key": "8370bd0a0b9a98ac25b341833fb0fb07", "targets": "127.0.0.1,owasp.org", "scan_method": "tcp_connect_port_scan"})
 >>> r.status_code
 200
 >>> print r.content
