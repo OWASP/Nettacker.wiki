@@ -3,12 +3,66 @@ We gladly support and appreciate anyone is interested to contribute to the OWASP
 Creating Media
 ==============
 
-We appricated all kind of media to demonstrate the OWASP Nettacker in any language and environment. It is a great action to help us grow our framework and get more publicity.
+We appreciated all kind of media to demonstrate the OWASP Nettacker in any language and environment. It is a great activity to help us grow our framework and get more publicity. Currently, we collected a few media on [Media](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media) page. Feel free to post your Media on [this](https://github.com/zdresearch/OWASP-Nettacker/issues/1) page.
 
 Contribute to Language Libraries
 ================================
 
-OWASP Nettacker is using multi-language libraries (default English) to create a better user experince. Currently we are supporting `Greek/el`, `French/fr`, `English/en`, `Dutch/nl`, `Pashto/ps`, `Turkish/tr`, `German/de`, `Korean/ko`, `Italian/it`, `Japanese/ja`, `Persian/fa`, `Armenian/hy`, `Arabic/ar`, `Chinese(Simplified)/zh-cn`, `Vietnamese/vi`, `Russian/ru`, `Hindi/hi`, `Urdu/ur`, `Indonesian/id`, `Spanish/es`, `Hebrew/iw`) languages. If you are an expert of one these languages, It would be a great favor to contribute on these.
+OWASP Nettacker is using multi-language libraries (default English) to create a better user experience. Currently we are supporting `Greek/el`, `French/fr`, `English/en`, `Dutch/nl`, `Pashto/ps`, `Turkish/tr`, `German/de`, `Korean/ko`, `Italian/it`, `Japanese/ja`, `Persian/fa`, `Armenian/hy`, `Arabic/ar`, `Chinese(Simplified)/zh-cn`, `Vietnamese/vi`, `Russian/ru`, `Hindi/hi`, `Urdu/ur`, `Indonesian/id`, `Spanish/es`, `Hebrew/iw`) languages. If you are an expert in one these languages, It would be a great favor to contribute to one of these. If any language you want to contribute is not listed, feel free to follow the below steps to add it.
+
+The first thing you should know is language libraries located in [lib/language](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/language). When the user tries to select a language, the framework will look into that lib directory to list the existing languages, and selecting message from those libraries, if the framework could not find the messages in the specified language, English will automatically select by the framework. The naming structure for the messaging libraries is `messages + "_" + language short name + ".py"` e.g. `messages_en.py`.
+
+## Add a New Language Library
+
+In some cases language library does not exist, you can create a new file and add it to the framework.
+
+* 1- Goto `lib/language`
+* 2- Name your message library e.g. `messages_fa.py`
+* 3- Copy the default structure into the file.
+
+```python
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+
+def all_messages():
+    """
+    keep all messages in fa
+    Returns:
+        all messages in JSON
+    """
+    return \
+        {}
+
+```
+
+* 4- start adding the messages from **English** library.
+
+def all_messages():
+    """
+    keep all messages in fa
+    Returns:
+        all messages in JSON
+    """
+    return \
+        {
+            "scan_started": "انجین Nettacker اجرا شد ...\n\n",
+            "options": "python nettacker.py [گزینه ها]",
+            "help_menu": "Show Nettacker Help Menu"
+            ...
+    }
+
+```
+
+* 5- **Please notice that you should not change the key value like `scan_started`, `options` and etc. you just need to modify the Values.**
+
+## Modify/Update Language Libraries
+
+To contribute the existing libraries, You may go to `lib/language` select the file you want to contribute and 
+
+* 1- Translate English messages to the selected language.
+* 2- Compare the language library with **English** library and add new messages to this library and translate them.
+* 3- Modify the translated messages to better translations.
 
 How to Add New Modules
 ======================
