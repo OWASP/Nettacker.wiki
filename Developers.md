@@ -20,6 +20,8 @@ ________
     + [Extra Requirements Dict](#extra-requirements-dict)
     + [Entry Point](#entry-point)
     + [Log in Database or File](#log-in-database-or-file)
+      - [Database Event](#database-event)
+      - [File IO](#file-io)
     + [Multi-threaded Module](#multi-threaded-module)
     + [Alerts](#alerts)
     + [Messages](#messages)
