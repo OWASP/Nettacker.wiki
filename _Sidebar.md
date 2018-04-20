@@ -7,6 +7,10 @@
   * [Links](#links)
 
 [[Installation]] - Installation Guide for Users
+- [PyPI](#pypi)
+- [GitHub](#github)
+- [Zip](#zip)
+- [Docker](#docker)
 
 [[Usage]] - User Manual and Usage Examples
 
