@@ -7,14 +7,14 @@ OWASP Nettacker is an open source software in Python language which lets you aut
 
 ![OWASP Nettacker](https://www.owasp.org/images/1/1a/Nettacker_Demp.png)
 
-Introduction
-============
+# Introduction
+
 OWASP Nettacker project is created to automate information gathering, vulnerability scanning and eventually generating a report for networks, including services, bugs, vulnerabilities, misconfigurations, and other information. This software will utilize TCP SYN, ACK, ICMP and many other protocols in order to detect and bypass Firewall/IDS/IPS devices. By leveraging a unique method in OWASP Nettacker for discovering protected services and devices such as SCADA. It would make a competitive edge compared to other scanner making it one of the bests.
 
 This project is compatible with Python 2.x and 3.x and tested on Windows, Mac OS X and [Linux](https://travis-ci.org/viraintel/OWASP-Nettacker/builds).
 
 
-**Links**
+## Links
 
 * OWASP Page: https://www.owasp.org/index.php/OWASP_Nettacker
 * Home: http://nettacker.z3r0d4y.com/
