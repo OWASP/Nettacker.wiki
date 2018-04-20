@@ -1,18 +1,11 @@
-Help Menu
-=========
+# Help Menu
 
-
-- [Help Menu](#help-menu)
 - [Persian Help Menu Example](#persian-help-menu-example)
 - [Target inputs Option](#target-inputs-option)
-- [Examples](#examples)
+  * [Command Examples](#command-examples)
 - [API and WebUI](#api-and-webui)
   * [API Options](#api-options)
-    + [Examples](#examples)
-
-
-
-![2018-01-19_0-45-07](https://user-images.githubusercontent.com/7676267/35123376-283d5a3e-fcb7-11e7-9b1c-92b78ed4fecc.gif)
+  * [API Examples](#api-examples)
 
 By using `--help`/`-h` switch you can get the help menu (`python nettacker.py --help`). As you are seeing the help menu and other messages are also available in multi-languages in OWASP Nettacker. We are supporting 20 languages at the time(`el`, `fr`, `en`, `nl`, `ps`, `tr`, `de`, `ko`, `it`, `ja`, `fa`, `hy`, `ar`, `zh-cn`, `vi`, `ru`, `hi`, `ur`, `id`, `es`, `iw`).
 
@@ -213,8 +206,7 @@ Please read license and agreements https://github.com/zdresearch/OWASP-Nettacker
 ```
 
 ***
-Persian Help Menu Example
-=========================
+# Persian Help Menu Example
 
 * Your terminal/cmd must support Unicode to use other languages. Google "How to use Farsi on cmd/terminal"
 * You can fix Persian (Farsi) and other Unicode languages RTL and Chars with [bicon](https://www.google.com/search?q=Persian+support+with+bicon&oq=Persian+support+with+bicon&aqs=chrome..69i57.178j0j7&sourceid=chrome&ie=UTF-8) in terminal/windows bash.
@@ -326,12 +318,11 @@ Method:
 
 ***
 
-Target inputs Option
-====================
+# Target inputs Option
 
 * OWASP Nettacker supports several types of targets which could be `IPv4`, `IPv4_Range`, `IPv4_CIDR`, `DOMAIN`, `HTTP` (which may be useful for some of the modules)
 
-## Examples
+## Command Examples
 ```
 192.168.1.1
 192.168.1.1-192.168.255.255
@@ -537,8 +528,7 @@ def get_config():
     }
 ```
 
-API and WebUI
-=============
+# API and WebUI
 API and WebUI are new interfaces through which you can send your commands to Nettacker. Technically WebUI was developed based on the present API to demonstrate an example of the current API and can be used as another easier interface. To start using this feature, simply run `python nettacker.py --start-api`.
 ```
 
@@ -608,7 +598,7 @@ As you can see, the API key will be a random MD5 everytime you run the API, to c
                         API access log filename
 ```
 
-### Examples
+## API Examples
 
 ```
 python nettacker.py --start-api --api-access-key mysecretkey
