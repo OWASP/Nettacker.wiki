@@ -57,7 +57,7 @@ C:\Users\Zombie\Documents\GitHub\OWASP-Nettacker>python nettacker.py --start-api
 ```
 * you must send API key through the request each time you send a request in `GET` or `POST` in the value named `key` or you will get `401` error.
 
-```
+```python
 >>> import requests
 >>> r = requests.get('http://127.0.0.1:5000')
 >>> r.status_code
@@ -133,7 +133,7 @@ ort_scan"})
 * Note: `targets` and `scan_method` are necessary.
 * Note: `scan_method` could be empty if you define the `profile`
 
-```
+```python
 >>> r = requests.post('http://127.0.0.1:5000/new/scan', data={"key": "8370bd0a0b9a98ac25b341833fb0fb07"})
 >>> print r.content
 {
