@@ -1,6 +1,5 @@
 # Help Menu
 
-- [Persian Help Menu Example](#persian-help-menu-example)
 - [Target inputs Option](#target-inputs-option)
   * [Command Examples](#command-examples)
 - [API and WebUI](#api-and-webui)
@@ -205,13 +204,10 @@ API:
 Please read license and agreements https://github.com/zdresearch/OWASP-Nettacker
 ```
 
-***
-# Persian Help Menu Example
+You can also use other languages!
 
 * Your terminal/cmd must support Unicode to use other languages. Google "How to use Farsi on cmd/terminal"
 * You can fix Persian (Farsi) and other Unicode languages RTL and Chars with [bicon](https://www.google.com/search?q=Persian+support+with+bicon&oq=Persian+support+with+bicon&aqs=chrome..69i57.178j0j7&sourceid=chrome&ie=UTF-8) in terminal/windows bash.
-
-
 ```
 $ python nettacker.py --help -L fa
 
