@@ -780,7 +780,7 @@ To enable session-based request, like (e.g. Python `requests.session()` or brows
 
 >>>
 ```
-## Generate a Scan Result for a Host
+## Generate a HTML Scan Result for a Host
 ```python
 >>> r = s.get("http://localhost:5000/logs/get_html?host=127.0.0.1")
 >>> print r.content[:1000]
@@ -806,5 +806,52 @@ To enable session-based request, like (e.g. Python `requests.session()` or brows
       background-color:#EEE;
   }
 ...
+>>>
+```
+
+### Get the Scan Result in JSON Type
+```python
+>>> r = s.get("http://localhost:5000/logs/get_json?host=127.0.0.1")
+>>> print r.content[:1000]
+[
+  {
+    "DESCRIPTION": "127.0.0.1 is up! Time taken to ping back is 1.0ms",
+    "HOST": "127.0.0.1",
+    "PASSWORD": "",
+    "PORT": "",
+    "SCAN_ID": "f31fa0d65e3d2bacdae382584fef68e2",
+    "TIME": "2018-03-03 17:39:59",
+    "TYPE": "icmp scan",
+    "USERNAME": ""
+  },
+  {
+    "DESCRIPTION": "127.0.0.1 is up! Time taken to ping back is 1.0ms",
+    "HOST": "127.0.0.1",
+    "PASSWORD": "",
+    "PORT": "",
+    "SCAN_ID": "97fbe7a2f50a8d5354b1b345f450d180",
+    "TIME": "2018-03-03 17:46:37",
+    "TYPE": "icmp scan",
+    "USERNAME": ""
+  },
+  {
+    "DESCRIPTION": "127.0.0.1 is up! Time taken to ping back is 0.0ms",
+    "HOST": "127.0.0.1",
+    "PASSWORD": "",
+    "PORT": "",
+    "SCAN_ID": "bfea32060c4936f38dd37b602ab10ad7",
+    "TIME": "2018-03-03 17:48:05",
+    "TYPE": "icmp scan",
+    "USERNAME": ""
+  },
+  {
+    "DESCRIPTION": "127.0.0.1 is up! Time taken to ping back is 0.0ms",
+    "HOST": "127.0.0.1",
+    "PASSWORD": "",
+    "PORT": "",
+    "SCAN_ID": "0
+  ...
+  }
+]
 >>>
 ```
