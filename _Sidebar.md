@@ -12,7 +12,12 @@
   - [Zip](#zip)
   - [Docker](#docker)
 
-[[Usage]] - User Manual and Usage Examples
+*[[Usage]] - User Manual and Usage Examples
+  - [Target inputs Option](#target-inputs-option)
+    * [Command Examples](#command-examples)
+  - [API and WebUI](#api-and-webui)
+    * [API Options](#api-options)
+    * [API Examples](#api-examples)
 
 [[Media]] - Tutorials
 
