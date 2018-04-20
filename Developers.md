@@ -1,7 +1,16 @@
-If anyone is interested to contribute to the OWASP Nettacker Project, we gladly support and appreciate that!
+We gladly support and appreciate anyone is interested to contribute to the OWASP Nettacker Project. Overall developers may focus on developing core framework, modules or payloads, language libraries and media. After reading this document you should be able to get the basic knowledge to start developing. Please consider that we are using PEP8 python code style and using [Codacy](https://app.codacy.com/app/zdresearch/OWASP-Nettacker/dashboard) to figure the code quality. In addition, [Travis-CI](https://travis-ci.org/zdresearch/OWASP-Nettacker) will check your PR automatically on several Python versions (2.x, 3.x).
 
+Creating Media
+==============
 
-How to add new modules
+We appricated all kind of media to demonstrate the OWASP Nettacker in any language and environment. It is a great action to help us grow our framework and get more publicity.
+
+Contribute to Language Libraries
+================================
+
+OWASP Nettacker is using multi-language libraries (default English) to create a better user experince. Currently we are supporting `Greek/el`, `French/fr`, `English/en`, `Dutch/nl`, `Pashto/ps`, `Turkish/tr`, `German/de`, `Korean/ko`, `Italian/it`, `Japanese/ja`, `Persian/fa`, `Armenian/hy`, `Arabic/ar`, `Chinese(Simplified)/zh-cn`, `Vietnamese/vi`, `Russian/ru`, `Hindi/hi`, `Urdu/ur`, `Indonesian/id`, `Spanish/es`, `Hebrew/iw`) languages. If you are an expert of one these languages, It would be a great favor to contribute on these.
+
+How to Add New Modules
 ======================
 
 Modules can be separated into 4 categories, [brute](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/brute), [scan](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/scan), [vuln](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/vuln) and `graph`. Currently, we are not focusing on the development of the `graph` module.
