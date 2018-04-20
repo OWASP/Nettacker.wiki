@@ -1,5 +1,6 @@
 # OWASP Nettacker
 
+### Wiki sections are visible in the sidebar (right).
 
 <img src="https://raw.githubusercontent.com/viraintel/OWASP-Nettacker/master/web/static/img/owasp-nettacker.png" width="200"><img src="https://raw.githubusercontent.com/viraintel/OWASP-Nettacker/master/web/static/img/owasp.png" width="500">
 
