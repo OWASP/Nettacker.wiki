@@ -1,9 +1,6 @@
-API
-===
-
 WebUI/API Manual usage explained in the [Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#api-and-webui) page but let's get into the requests structure now.
 
-## Porpuse 
+## Purpose 
 
 API usage purposes depend on the users, Some of them may want to scan their local company to monitor the network, This feature let all security staff use OWASP Nettacker on a shared server safely (You may enable the HTTPS).
 
