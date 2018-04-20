@@ -1,4 +1,4 @@
-We gladly support and appreciate anyone is interested to contribute to the OWASP Nettacker Project. Overall developers may focus on developing core framework, modules or payloads, language libraries and media. After reading this document you should be able to get the basic knowledge to start developing. Please consider that we are using PEP8 python code style and using [Codacy](https://app.codacy.com/app/zdresearch/OWASP-Nettacker/dashboard) to figure the code quality. In addition, [Travis-CI](https://travis-ci.org/zdresearch/OWASP-Nettacker) will check your PR automatically on several Python versions (2.x, 3.x).
+We gladly support and appreciate anyone is interested to contribute to the OWASP Nettacker Project. Overall developers may focus on developing core framework, modules or payloads, language libraries and media. After reading this document you should be able to get the basic knowledge to start developing. Please consider that we are using PEP8 python code style and using [Codacy](https://app.codacy.com/app/zdresearch/OWASP-Nettacker/dashboard) to figure the code quality. In addition, [Travis-CI](https://travis-ci.org/zdresearch/OWASP-Nettacker) will check your PR automatically on several Python versions (2.x, 3.x). Before sending your PR, make sure you added **code-based documentation** to your codes.
 
 Creating Media
 ==============
@@ -404,7 +404,10 @@ output: `your information`
 from core.alert import info
 from core.alert import messages
 
-info(messages("en", 0))
+info(messages("en", "scan_started"))
+# in the modules you may use language variable to define the selected language.
+# info(messages(language, "scan_started"))
+
 ```
 output: `[+] Nettacker engine started ...`
 
