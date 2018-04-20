@@ -26,6 +26,19 @@
   - [Youtube](#youtube)
 
 * [[API]] - API Manual
+  - [Purpose](#purpose)
+  - [Requests Structure](#requests-structure)
+  - [New Scan](#new-scan)
+  - [Set Session](#set-session)
+    * [Set Cookie](#set-cookie)
+    * [Check Cookie](#check-cookie)
+    * [UnSet Cookie](#unset-cookie)
+  - [Results List](#results-list)
+    * [Get a Scan Result](#get-a-scan-result)
+  - [Hosts List](#hosts-list)
+    * [Search in the Hosts](#search-in-the-hosts)
+  - [Generate a HTML Scan Result for a Host](#generate-a-html-scan-result-for-a-host)
+    * [Get the Scan Result in JSON Type](#get-the-scan-result-in-json-type)
 
 * [[Developers]] - Developers Manual
 
