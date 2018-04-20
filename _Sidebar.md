@@ -4,7 +4,6 @@
 
 * [[Home]]
   - [Introduction](https://github.com/zdresearch/OWASP-Nettacker/wiki/Home#introduction)
-    * [Links](https://github.com/zdresearch/OWASP-Nettacker/wiki/Home#links)
 
 * [[Installation]]
   - [PyPI](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#pypi)
