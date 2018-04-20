@@ -26,3 +26,5 @@ This project is compatible with Python 2.x and 3.x and tested on Windows, Mac OS
 * Mailing List: https://groups.google.com/forum/#!forum/owasp-nettacker
 * Docker Image: https://hub.docker.com/r/alirazmjoo/owaspnettacker/
 * OpenHub: https://www.openhub.net/p/OWASP-Nettacker
+* Wiki: https://github.com/zdresearch/OWASP-Nettacker/wiki
+* **Donate**: https://www.owasp.org/index.php/OWASP_Nettacker
