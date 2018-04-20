@@ -1,5 +1,17 @@
 We gladly support and appreciate anyone is interested to contribute to the OWASP Nettacker Project. Overall developers may focus on developing core framework, modules or payloads, language libraries and media. After reading this document you should be able to get the basic knowledge to start developing. Please consider that we are using PEP8 python code style and using [Codacy](https://app.codacy.com/app/zdresearch/OWASP-Nettacker/dashboard) to figure the code quality. In addition, [Travis-CI](https://travis-ci.org/zdresearch/OWASP-Nettacker) will check your PR automatically on several Python versions (2.x, 3.x). Before sending your PR, make sure you added **code-based documentation** to your codes.
 
+
+Roadmap
+=======
+
+Developers always could be aware of the OWASP Nettacker project roadmap by checking
+
+* 1- Project Management Page https://github.com/zdresearch/OWASP-Nettacker/projects
+* 2- Issues Page https://github.com/zdresearch/OWASP-Nettacker/issues
+* 3- Codacy CodeReview https://app.codacy.com/app/zdresearch/OWASP-Nettacker/dashboard
+
+To contribute OWASP Nettacker. Existing Issues, Tasks, Code Style Issues are great opportunity to start developing the OWASP Nettacker.
+
 Creating Media
 ==============
 
