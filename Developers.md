@@ -17,13 +17,16 @@ ________
   * [Add New Payload](#add-new-payload)
 - [How to Add New Modules](#how-to-add-new-modules)
   * [Engine Modules Structure](#engine-modules-structure)
+    + [Extra Requirements Dict](#extra-requirements-dict)
+    + [Entry Point](#entry-point)
+    + [Log in Database or File](#log-in-database-or-file)
+    + [Multi-threaded Module](#multi-threaded-module)
   * [Considerations](#considerations)
     + [Alerts](#alerts)
     + [Messages](#messages)
     + [Define or Convert the Module Target Type](#define-or-convert-the-module-target-type)
     + [Defaults](#defaults)
     + [Use Socks Proxy for Outgoing Connections](#use-socks-proxy-for-outgoing-connections)
-
 
 # Roadmap
 
@@ -247,11 +250,11 @@ Let's start with analyzing a scan module [dir_scan](https://github.com/viraintel
 
 * Any type of module (`vuln`, `scan` or `brute`), must have the `start` and `extra_requirements_dict` functions. The `start` function is the main function for the modules and `extra_requirements_dict` defines the module inputs which are to be taken from the users through the command line.
 
+### Extra Requirements Dict
+
 * `extra_requirements_dict` function must return a JSON, (return an empty JSON if your module does not have any options).
 * The name of the `keys` in JSON must start with your module name, so if your module name is `dir_scan` your key names should be `dir_scan_keys`. 
 * All keys must have `array` values even if they have one value.
-
-* See an example
 
 ```python
 def extra_requirements_dict():
@@ -273,12 +276,14 @@ def extra_requirements_dict():
                           "php.ini~", "php.ini", "php.log", "robots.txt", "security", "webdav", "1"]
     }
 ```
-* A module with no options would look like this
+* A module with no options should be like this
 
 ```python
 def extra_requirements_dict():
     return {}
 ```
+
+### Entry Point
 
 * Let's go check the `start` function. This function is the first (and last) function that the core framework would call (passing information to it). I will now explain the use 
 * Note: `users`, `passwds` will be passed to the module in an `array or `None` type!
@@ -288,6 +293,7 @@ def start(target, users, passwds, ports, timeout_sec, thread_number, num, total,
           verbose_level, show_version, check_update, socks_proxy, retries, ping_flag, methods_args, scan_id,
           scan_cmd):  # Main function
 ```
+### Log in Database or File
 
 * After calling the `start` function, it depends on your module, the operations your module performs on that data. But you **MUST** log your result by saving it in the `log_in_file` with the **defined structure**. 
 * Structure for `log_in_file` is JSON with
@@ -304,7 +310,7 @@ def start(target, users, passwds, ports, timeout_sec, thread_number, num, total,
 * `SCAN_ID` and `SCAN_CMD` are passed in the `start` function!. You can use them directly as variables (`scan_id`, `scan_cmd`).
 * DO NOT FORGET TO PUT `\n` (new line) at the end of event!
 * if `verbose_level` is not `0` and you didn't have any result/event, at the end you may write a single message to convey that you didn't find anything! (in the description) and leave the port empty.
-* Python example
+
 ```python
 from core.alert import *
 from core.targets import target_type
@@ -318,7 +324,7 @@ save.write(json.dumps({'HOST': target_to_host(target), 'USERNAME': '', 'PASSWORD
 save.close()
 ```
 
-* **Multi-threaded Module**
+### Multi-threaded Module
 
 * Some of the modules do not need to be multi-threaded (e.g. `viewdns_reverse_ip_tool_scan`) but many need to be! You can see an example of a multi-threaded module in `dir_scan` or other modules, and use their pattern.
 ```python
