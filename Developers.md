@@ -38,7 +38,7 @@ def all_messages():
 
 * 4- start adding the messages from **English** library.
 
-```
+```python
 def all_messages():
     """
     keep all messages in fa
