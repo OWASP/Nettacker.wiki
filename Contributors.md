@@ -1,0 +1,24 @@
+People who helped to create the OWASP Nettacker. You can see the complete list of Developers on [OpenHub](https://www.openhub.net/p/OWASP-Nettacker/contributors) and [GitHub](https://github.com/zdresearch/OWASP-Nettacker/graphs/contributors) contributors.
+
+### Contributors
+* [Ali Razmjoo Qalaei](mailto:ali.razmjoo@owasp.org)
+* [Mohammad Reza Espargham](reza.espargham@owasp.org)
+* [Johanna Curiel](johanna.curiel@owasp.org)
+* [Abbas Naderi Afooshteh](abiusx@owasp.org)
+* [Vahid Behzadan](mailto:behzadan@ksu.edu)
+* [Mojtaba MasoumPour](mailto:mojtaba6892@gmail.com)
+* [Ehsan Nezami](mailto:ehsan.empire1@gmail.com)
+* [camel32bit](https://github.com/camel32bit)
+* [Ravindra Sharma](mailto:sha.ravindra1307@gmail.com)
+* [Harshavardhan Reddy](mailto:harsha010@outlook.com)
+* [ArianPH](mailto:pandkhahiarian@gmail.com)
+* [omdmhd](mailto:om.mo1375@gmail.com)
+* [Mahdi Rasouli](mailto:mahdirasouli007@gmail.com)
+* [Shaddy Garg](mailto:shaddygarg1@gmail.com)
+* [Pradeep Jairamani](mailto:pradeepjairamani22@gmail.com)
+* [Sri Harsha Gajavalli](mailto:sriharsha.g15@iiits.in)
+* [Tikam Singh Alma](mailto:timonalma81@gmail.com)
+* [Jecky](ht974@nyu.edu)
+
+
+Feel free to send me mail to modify this page!
