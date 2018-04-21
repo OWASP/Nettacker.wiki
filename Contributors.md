@@ -18,7 +18,7 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 * [Pradeep Jairamani](mailto:pradeepjairamani22@gmail.com)
 * [Sri Harsha Gajavalli](mailto:sriharsha.g15@iiits.in)
 * [Tikam Singh Alma](mailto:timonalma81@gmail.com)
-* [Jecky](ht974@nyu.edu)
+* [Jecky](mailto:ht974@nyu.edu)
 
 
-Feel free to send me mail to modify this page!
+Feel free to send me an e-mail to modify this page!
