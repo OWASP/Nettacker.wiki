@@ -2,9 +2,9 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 
 ### Contributors
 * [Ali Razmjoo Qalaei](mailto:ali.razmjoo@owasp.org)
-* [Mohammad Reza Espargham](reza.espargham@owasp.org)
-* [Johanna Curiel](johanna.curiel@owasp.org)
-* [Abbas Naderi Afooshteh](abiusx@owasp.org)
+* [Mohammad Reza Espargham](mailto:reza.espargham@owasp.org)
+* [Johanna Curiel](mailto:johanna.curiel@owasp.org)
+* [Abbas Naderi Afooshteh](mailto:abiusx@owasp.org)
 * [Vahid Behzadan](mailto:behzadan@ksu.edu)
 * [Mojtaba MasoumPour](mailto:mojtaba6892@gmail.com)
 * [Ehsan Nezami](mailto:ehsan.empire1@gmail.com)
