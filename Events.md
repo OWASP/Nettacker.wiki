@@ -1,4 +1,4 @@
 
 
-* OWASP Nettacker was introduced in OFFSECONF 2017 [[1](https://groups.google.com/forum/#!topic/owasp-nettacker/3gscDww2sf4)]
-* OWASP Nettacker Accepted for Google Summer of Code 2018 [[1](https://www.owasp.org/index.php/GSOC2018_Ideas)]
+* OWASP Nettacker was introduced in **OFFSECONF 2017** [[1](https://groups.google.com/forum/#!topic/owasp-nettacker/3gscDww2sf4)]
+* OWASP Nettacker Accepted for **Google Summer of Code 2018** [[1](https://www.owasp.org/index.php/GSOC2018_Ideas)][[2](https://summerofcode.withgoogle.com/organizations/6664778743808000/)]
