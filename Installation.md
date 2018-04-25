@@ -1,11 +1,8 @@
 You can install OWASP Nettacker by using 
-- [PyPI](#pypi)
 - [GitHub](#github)
 - [Zip](#zip)
 - [Docker](#docker)
-
-## PyPI
-* Use PyPI `pip install OWASP-Nettacker` **(Not available until the first release!)**
+- [PyPI](#pypi)
 
 ## GitHub
 * Install from GitHub using git `git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`.
@@ -255,6 +252,9 @@ LICENSE                   nettacker.py              setup.py
 
 /usr/src/owaspnettacker #
 ```
+
+## PyPI
+* Use PyPI `pip install OWASP-Nettacker` **(Not available until the first release!)**
 
 
 If you want any help or question, feel free to contact us through our mailing list or create an [issue](https://github.com/zdresearch/OWASP-Nettacker/issues/new).
