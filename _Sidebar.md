@@ -31,6 +31,7 @@
   - [Generate a HTML Scan Result for a Host](https://github.com/zdresearch/OWASP-Nettacker/wiki/API#generate-a-html-scan-result-for-a-host)
 
 * [[Developers]]
+  - [Contribution Guidelines](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#contribution-guidelines)
   - [Roadmap](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#roadmap)
   - [Creating Media](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#creating-media)
   - [Contribute to Language Libraries](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#contribute-to-language-libraries)
