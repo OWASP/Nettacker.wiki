@@ -612,4 +612,42 @@ python nettacker.py --start-api --api-access-log --api-port 8080 --api-debug-mod
 
 ![](https://user-images.githubusercontent.com/7676267/39006688-118f7f0c-4419-11e8-874a-c417f0bd9081.gif)
 
+# Database
+OWASP Nettacker, currently supports two databases:
+- SQLite
+- MySQL
+The default database is SQLite. You can, however, configure the db to your liking.
+## SQLite configuration
+The SQLite database can be configured in `core/config.py` file under the `_database_config()` function. Here is a sample configuration:
+```
+return {
+        "DB": "sqlite",
+        "DATABASE":  _paths()["home_path"] + "/nettacker.db", # This is the location of your db
+        "USERNAME": "",
+        "PASSWORD": "",
+        "HOST": "",
+        "PORT": ""
+    }
+```
+## MySQL configuration:
+The MySQL database can be configured in `core/config.py` file under the `_database_config()` function. Here is a sample configuration:
+```
+return {
+        "DB": "mysql",
+        "DATABASE": "nettacker", # This is the name of your db
+        "USERNAME": "username",
+        "PASSWORD": "password",
+        "HOST": "localhost or some other host",
+        "PORT": "3306 or some other custom port"
+    }
+```
+After this configuration,
+- Open the configuration file of mysql(`/etc/mysql/my.cnf` in case of linux) as a sudo user
+- Add this to the end of the file :
+``` 
+[mysqld]  
+sql_mode = "STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
+```
+- Restart MySQL
+
 Let me know if you have any more questions.
