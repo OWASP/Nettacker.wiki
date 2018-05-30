@@ -569,6 +569,87 @@ codes...
                     socket.getaddrinfo = getaddrinfo
 codes ...
 ```
+### Adding a fuzzing module (OWASP Nettacker HTTP Fuzzer module usage)
+Any module that uses HTTP fuzzing techniques needs to use OWASP Nettacker HTTP Fuzzer library to make the requests. You will need to call the `__repeater()` function from the `lib/http_fuzzer/engine` file.
 
+The `__repeater()` function in the http_fuzzer library takes in the following inputs:
+- `request_template`: the sample template of the request(to be supplied by the module)
+- `parameters`: the payload in form of [[1,2,3], [1,2,3],...]
+- `condition`: the condition to be evaluated. eg: response.status_code == 200
+- `sample_event`: the template for the event that will be logged into the database
+- `message`: the message that you want to display in the terminal when success
+- `counter_message`: the message that you want to display if nothing is found
+- `target`: the target to be attacked
+- `ports`: the ports to be fuzzed (Supplied by the user)
+- `default_ports`: if the user doesn't supply ports, these are to be fuzzed by default
+- other args: `retries`, `time_sleep`, `timeout_sec`, `thread_number`, `log_in_file`, `time_sleep`, `language`,
+                    `verbose_level`, `socks_proxy`, `scan_id`, `scan_cmd`, `thread_tmp_filename` (These are supplied to the start function of your module automatically)
+                    
+#### Calling the `__repeater()` function:
+For fuzzing, you need to call the `__repeater()` function. This will take the inputs as given above
+and will evaluate the given condition. These are the variables that can be used to get outputs in the condition.\
+ `response`: This variable holds the response of the requests library after the request is made \
+ `payload`: This variable holds the corresponding payload to which the result was true. This is an 
+ array with the parameters in the order which you give to the function
+\
+You need to keep in mind that all the parameters in the sample request, sample message, sample event will need to be written accordingly so that they may be executed properly. 
+Here is an example of some variables:
+* `request_template`:
+Here are some valid examples of request_template:
+```
+request_template = """{0} __target_locat_here__{{0}} HTTP/1.1
+      User-Agent: {1}""".format(extra_requirements["pma_scan_http_method"][0], user_agent)
+```
+This is in case if a pma scan which fuzzes the URL for phpmyadmin panel URLs. Here is how this request template works. At first, {0} is filled with the scan method. Let us suppose this to be `GET`. Now `__target_locat_here__` is filled with the target URL along with ports automatically by the library. After this {{0}} will be reduced to {0} due to use of format. This {0} will be filled corresponding to the elements in the array of 0th position of the parameters array, which in this case is the array of urls. User agent will be filled here and the effective request template sent will be:
+```
+request_template = """GET __target_locat_here__{0} HTTP/1.1
+      User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.0.5) Gecko/20060719 Firefox/1.5.0.5"""
+```
+As told earlier, `__target_locat_here__` will be filled by the library according to the target and the ports that you supply. {0} will be filled with the elements of parameters[0] array, which is an array like this: `[extra_requirements["pma_scan_list"]]`. In case of multiple fuzzing parameters, you can append to the parameters array and the library will take care of the rest.
+- `parameters`
+This is the next main important part of the fuzzing library. All the arrays of the fuzzing parameters will be passed here and the library will take all the permutations from the avaliable arrays and fuzz the URL for it. Let me give you an example. Let us say, you have a POST request to fuzz usernames and passwords. Naturally, you want to test for all possible combinations of usernames and passwords. 
+```
+request_template = """POST __target_locat_here__ HTTP/1.1
+      User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.0.5) Gecko/20060719 Firefox/1.5.0.5
+
+      username={0}&password={1}
+"""
+```
+The corresponding parameter array can be: `parameters = [[username1, username2,....],[pass1, pass2....]]`. Note that the order is important as the request will be formed from the order given below and the output will also be in the same order.
+- `condition`
+This is the most important part of the fuzzing module. After fuzzing, you certainly need to evaluate a condition and according to that condition, you log data into the database. Some conditions may be that if response to any of the request results in a status code with 200 or 403, you need to log a positive event. This is done using the condition argument. You send an executable condition with the following variables:
+    * response: This is the response from the requests library
+    * payload: This is an array containing the permutation of parameters corresponding to the response 
+Let me give an example. In case of pma_scan, we needed to check if the status code was 200, 401 or 403. This can be done as follows:
+```
+condition = "response.status_code in [201, 401, 403]"
+```
+`condition` needs to be a string that can be executed. This demonstrates that we can use the response for the evaluation of the condition. Similarly, you can also use the payload variable if needed in the condition. 
+- `sample_event`
+The sample event is a dictionary containing the event that needs to be logged into the db in case the condition that you evaluated returns `True`. Each key of the sample event is evaluated just like the condition and you can use response and payload variable here too. Here is an example from the pma scan:
+```
+sample_event = {
+            'HOST': target_to_host(target),
+            'USERNAME': '',
+            'PASSWORD': '',
+            'PORT': 'PORT',
+            'TYPE': 'pma_scan',
+            'DESCRIPTION': "\"" + message + "\"" + """.format(response.url, response.status_code, response.reason)""",
+            'TIME': now(),
+            'CATEGORY': "scan",
+            'SCAN_ID': scan_id,
+            'SCAN_CMD': scan_cmd
+        }
+```
+The 'PORT' key needs to specified as 'PORT' if you want to log ports alongside. In this example, `DESCRIPTION` will be evaluated to the corresponding value and others will remain the same as they are strings already.
+- `message`
+This is the message that will be displayed in the terminal in case of success. You can use response and payload variable here too. An example of this is in the pma scan is:
+```
+sample_message = "\"" + message + "\"" + """.format(response.url, response.status_code, response.reason)"""
+```
+This is similar to description of the sample event and will be treated the same.
+- `counter_message`
+This is the message that will be displayed on the terminal and logged into the db if no condition returns True and the verbose level is greater than 0
+Other variables are self explanatory, but if you need any help, feel free to contact me. If you find any issue please open an issue. 
 * Note: You don't need to update `readme.md` or `setup.py` for your new module, these files will be updated daily or after a release.
 * Note: It's best to check one of the modules, see the structure, edit it and create a new module. Recommended modules: `smtp_brute`, `ssh_brute`, `tcp_connect_port_scan`, `subdomain_scan`, `dir_scan`, `ftp_brute`, `viewdns_reverse_ip_scan`, `subdomain_scan`, `heartbleed_vuln`
