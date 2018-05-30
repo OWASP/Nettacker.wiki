@@ -29,6 +29,7 @@ ________
     + [Define or Convert the Module Target Type](#define-or-convert-the-module-target-type)
     + [Defaults](#defaults)
     + [Use Socks Proxy for Outgoing Connections](#use-socks-proxy-for-outgoing-connections)
+    + [Adding a HTTP fuzzing module](#adding-a-fuzzing-module-owasp-nettacker-http-fuzzer-module-usage)
 
 # Contribution Guidelines
 These are the guidelines you need to keep in mind while contributing:
