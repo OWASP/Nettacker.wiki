@@ -601,22 +601,17 @@ Here is an example of some variables:
 * `request_template`:
 Here are some valid examples of request_template:
 ```
-request_template = """{0} __target_locat_here__{{0}} HTTP/1.1
-      User-Agent: {1}""".format(extra_requirements["pma_scan_http_method"][0], user_agent)
+request_template = """{0} __target_locat_here__{{0}} HTTP/1.1 \nUser-Agent: {1}\n\n""".format(extra_requirements["pma_scan_http_method"][0], user_agent)
 ```
 This is in case if a pma scan which fuzzes the URL for phpmyadmin panel URLs. Here is how this request template works. At first, {0} is filled with the scan method. Let us suppose this to be `GET`. Now `__target_locat_here__` is filled with the target URL along with ports automatically by the library. After this {{0}} will be reduced to {0} due to use of format. This {0} will be filled corresponding to the elements in the array of 0th position of the parameters array, which in this case is the array of urls. User agent will be filled here and the effective request template sent will be:
 ```
-request_template = """GET __target_locat_here__{0} HTTP/1.1
-      User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.0.5) Gecko/20060719 Firefox/1.5.0.5"""
+request_template = """GET __target_locat_here__{0} HTTP/1.1 \nUser-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.0.5) Gecko/20060719 Firefox/1.5.0.5\n\n"""
 ```
 As told earlier, `__target_locat_here__` will be filled by the library according to the target and the ports that you supply. {0} will be filled with the elements of parameters[0] array, which is an array like this: `[extra_requirements["pma_scan_list"]]`. In case of multiple fuzzing parameters, you can append to the parameters array and the library will take care of the rest.
 - `parameters`
 This is the next main important part of the fuzzing library. All the arrays of the fuzzing parameters will be passed here and the library will take all the permutations from the avaliable arrays and fuzz the URL for it. Let me give you an example. Let us say, you have a POST request to fuzz usernames and passwords. Naturally, you want to test for all possible combinations of usernames and passwords. 
 ```
-request_template = """POST __target_locat_here__ HTTP/1.1
-      User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.0.5) Gecko/20060719 Firefox/1.5.0.5
-
-      username={0}&password={1}
+request_template = """POST __target_locat_here__ HTTP/1.1 \nUser-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.0.5) Gecko/20060719 Firefox/1.5.0.5\n\nusername={0}&password={1}
 """
 ```
 The corresponding parameter array can be: `parameters = [[username1, username2,....],[pass1, pass2....]]`. Note that the order is important as the request will be formed from the order given below and the output will also be in the same order.
