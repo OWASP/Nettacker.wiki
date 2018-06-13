@@ -30,6 +30,9 @@ ________
     + [Defaults](#defaults)
     + [Use Socks Proxy for Outgoing Connections](#use-socks-proxy-for-outgoing-connections)
     + [Adding a HTTP fuzzing module](#adding-a-fuzzing-module-owasp-nettacker-http-fuzzer-module-usage)
+- [Service Scanner](#service-scanner)
+  * [Contribute to the Service Scanner](#contribute-to-the-service-scanner)
+  * [How to Add a Signature to Service Scanner](#how-to-add-a-signature-to-service-scanner)
 
 # Diagnostics Reports
 To update our knowledge about the services and signatures we are sending service scan diagnostics reports to our server to add new signatures and make our framework better if you are uncomfortable with that, you can turn it off by setting `send_diagnostics` to `False` in `core/config.py`. If you are enjoying to use OWASP Nettacker framework it would be a great help if you don't turn it off!
