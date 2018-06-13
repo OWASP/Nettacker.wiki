@@ -38,6 +38,7 @@
   - [Contribute to Language Libraries](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#contribute-to-language-libraries)
   - [Payloads](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#payloads)
   - [How to Add New Modules](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#how-to-add-new-modules)
+  - [Service Scanner](https://github.com/zdresearch/OWASP-Nettacker/wiki/Developers#service-scanner)
 
 _________________________
 
