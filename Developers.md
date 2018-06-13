@@ -652,3 +652,77 @@ This is the message that will be displayed on the terminal and logged into the d
 Other variables are self explanatory, but if you need any help, feel free to contact me. If you find any issue please open an issue. 
 * Note: You don't need to update `readme.md` or `setup.py` for your new module, these files will be updated daily or after a release.
 * Note: It's best to check one of the modules, see the structure, edit it and create a new module. Recommended modules: `smtp_brute`, `ssh_brute`, `tcp_connect_port_scan`, `subdomain_scan`, `dir_scan`, `ftp_brute`, `viewdns_reverse_ip_scan`, `subdomain_scan`, `heartbleed_vuln`
+
+# Service Scanner
+
+Service scanner is a part of `port_scan` module now, it sends a junk data to a port and receives all data by socket, then it checks to find signatures from two existing dictionaries, it's useful when user want to find customized services in network. (for instance, ssh port could be 2222 instead of 22).
+
+## Contribute to the Service Scanner
+
+There are many services which are unknown yet in this scanner, and we need to find and add the signatures, we always appreciate any contribution to improve this section.
+
+## How to Add a Signature to Service Scanner
+
+To add signatures, you may take a look at the conditions in [engine.py](https://github.com/zdresearch/OWASP-Nettacker/blob/master/lib/payload/scanner/service/engine.py#L23).
+
+there are two types of conditions, first one is `and` conditions. it contains an array of conditions, conditions type could be a string or an array. if the condition type is the string, then it must be in the response data, if it's array, one of the strings in the array must be in the response data. for instance:
+```python
+[True and True [True or False or True] and True]
+```
+a real example condition:
+```python
+ports_services_and_condition = {
+    "http": [["HTTP/0.9", "HTTP/1.0", "HTTP/1.1", "HTTP/2.0"]],
+    "ftp": ["FTP", ["214", "220", "530", "230", "502", "500"]],
+    "ssh": ["SSH"],
+    "telnet": ["Telnet"],
+    "smtp": ["SMTP", ["220", "554", "250"]],
+    "imap": ["IMAP"],
+    "mariadb": ["MariaDB"],
+    "mysql": ["MySQL"],
+}
+```
+
+the second type of condition is `or`, it contains an array of conditions, conditions type could be a string or an array. if the condition is a string, one of the strings must be in response data or if it's an array, all of the strings in the array must be in the response data. for instance:
+
+```python
+[True or True or [True and False and True] or True]
+```
+a real example condition:
+
+```python
+ports_services_or_condition = {
+    "http": ["400 Bad Request", "401 Unauthorized", "302 Found", "Server: cloudflare", "404 Not Found", "HTML", "Content-Length:", "Content-Type:"],
+    "ftp": [["Pure-FTPd", "----------\r\n"], "\r\n220-You are user number", ["orks FTP server", "VxWorks VxWorks"],
+            "530 USER and PASS required", "Server ready.\r\n5", "Invalid command: try being more creative", "220 Hotspot FTP server (MikroTik 6.27) ready", "220 SHARP MX-M264N Ver 01.05.00.0n.16.U FTP server.",
+            "220 Microsoft FTP Service", "220 FTP Server ready.", "220 Microsoft FTP Service", "220 Welcome to virtual FTP service.", "220 DreamHost FTP Server", "220 FRITZ!BoxFonWLAN7360SL(UI) FTP server ready."],
+    "ssh": ["-OpenSSH_", "\r\nProtocol mism", "_sshlib GlobalSCAPE\r\n", "\x00\x1aversion info line too long"],
+    "telnet": ["Welcome to Microsoft Telnet Service", "no decompiling or reverse-engineering shall be allowed",
+               "is not a secure protocol", "recommended to use Stelnet", "Login authentication"],
+    "smtp": ["Server ready", "SMTP synchronization error", "220-Greetings", "ESMTP Arnet Email Security", "SMTP 2.0",
+             "Fidelix Fx2020"],
+    "imap": ["BAD Error in IMAP command received by server", "IMAP4rev1 SASL-IR", "OK [CAPABILITY IMAP4rev1",
+             "LITERAL+ SASL-IR LOGIN-REFERRALS ID ENABLE IDLE NAMESPACE AUTH=PLAIN AUTH=LOGIN]",
+             "LITERAL+ SASL-IR LOGIN-REFERRALS ID ENABLE IDLE AUTH=PLAIN AUTH=LOGIN AUTH=DIGEST-MD5 AUTH=CRAM-MD5]"],
+    "mariadb": ["is not allowed to connect to this MariaDB server", "5.5.52-MariaDB", "5.5.5-10.0.34-MariaDB"],
+    "mysql": ["is not allowed to connect to this MySQL server"]
+}
+```
+
+You can collect the data and find services from [shodan.io](https://shodan.io), or use `discovery()` on your network and find out which port/service is `UNKNOWN`. then grab some signatures and add it to the framework.
+
+```python
+In [1]: from lib.payload.scanner.service.engine import discovery
+
+In [2]: discovery("127.0.0.1")
+Out[2]:
+{80: 'http',
+ 443: 'http/ssl',
+ 445: 'UNKNOWN',
+ 902: 'UNKNOWN',
+ 912: 'UNKNOWN',
+ 2179: 'UNKNOWN',
+ 3306: 'mariadb',
+ 6000: 'UNKNOWN'}
+```
+
