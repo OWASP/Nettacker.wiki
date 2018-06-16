@@ -8,6 +8,7 @@
 - [Database](#database)
   * [SQLite configuration](#sqlite-configuration)
   * [MySQL configuration](#mysql-configuration)
+- [Maltego Transforms](#maltego-transforms)
 
 By using `--help`/`-h` switch you can get the help menu (`python nettacker.py --help`). As you are seeing the help menu and other messages are also available in multi-languages in OWASP Nettacker. We are supporting 20 languages at the time(`el`, `fr`, `en`, `nl`, `ps`, `tr`, `de`, `ko`, `it`, `ja`, `fa`, `hy`, `ar`, `zh-cn`, `vi`, `ru`, `hi`, `ur`, `id`, `es`, `iw`).
 
@@ -652,5 +653,30 @@ After this configuration,
 sql_mode = "STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
 ```
 - Restart MySQL
+# Maltego transforms
+Nettacker currently supports local maltego transforms. We have the support for all the scanning, vulnerability scans and brute force transforms that are currently available in nettacker module. The usage is pretty easy and the transforms are pretty intuitive. Maltego is an awesome tool gathers information and displays it in a format, which is conducive to the human eyes pattern spotting. Maltego is based around entities (email address, domain name, person, phone number, etc) and transforms (queries) to pull information and match up the connections.
+- To use nettacker local transforms, we need the maltego software. You can download it from the official [website](https://www.paterva.com/web7/downloads.php). 
+- In the `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms.conf` file please specify your directory for `OWASP-Nettacker` as `home-directory`. Here is an example:
+> home-directory = /home/wizard/OWASP-Nettacker/
+- After this you need to import the entities into your maltego software.  Click here ![image](https://user-images.githubusercontent.com/21990986/41500155-6b084d2a-71aa-11e8-8a54-8a55ef900500.png).
+- After this in the menu select the `entities.mtz` file located in `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms/resources/maltego`
+![image](https://user-images.githubusercontent.com/21990986/41500173-b7200202-71aa-11e8-894a-7d0fb817d23a.png)
+- Once the entities are imported, you need to create all the entities. From the `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/` folder run the following command `canari create-profile nettacker_transforms -w {ABSOLUTE PATH OF DIRECTORY}/OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src`. This will create a `nettacker_transforms.mtz` file inside `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/`. 
+* After this import this file into the maltego software. 
+    * Click here:  
+![image](https://user-images.githubusercontent.com/21990986/41500221-68d1920e-71ab-11e8-957e-0c8314855453.png) \
+    * Select the file:  
+![image](https://user-images.githubusercontent.com/21990986/41500229-803f76e0-71ab-11e8-80fc-e181ebd7f1d7.png) \
+    * Select all the options or less if you want to exclude some modules  
+![image](https://user-images.githubusercontent.com/21990986/41500241-c755674c-71ab-11e8-9f39-1e1624589ef7.png) \
+    * Click finish to finish import.
+- After this drag and drop the nettacker scan entity to an empty graph (can be opened by CTRL+T).
+- Right click the graph to see this menu:
+
+![image](https://user-images.githubusercontent.com/21990986/41481077-49069720-70ee-11e8-8da2-ee50ed17af08.png)
+- Select whatever operation you want to perform and it will perform the operation for you.
+- Here is an example of subdomain scan:
+![image](https://user-images.githubusercontent.com/21990986/41480909-ae8627c4-70ed-11e8-9cda-ea35cc048de3.png)
+
 
 Let me know if you have any more questions.
