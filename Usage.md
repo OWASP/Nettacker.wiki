@@ -670,7 +670,10 @@ Nettacker currently supports local maltego transforms. We have the support for a
     * Select all the options or less if you want to exclude some modules  
 ![image](https://user-images.githubusercontent.com/21990986/41500241-c755674c-71ab-11e8-9f39-1e1624589ef7.png) \
     * Click finish to finish import.
-- After this drag and drop the nettacker scan entity to an empty graph (can be opened by CTRL+T).
+- After this drag and drop the nettacker scan or brute entity to an empty graph (can be opened by CTRL+T).
+- Double click the entity to open this menu:  
+![image](https://user-images.githubusercontent.com/21990986/41481249-dce1f9a8-70ee-11e8-9e18-56bf0292e454.png)  
+Enter the corresponding inputs into the menu.
 - Right click the graph to see this menu:
 
 ![image](https://user-images.githubusercontent.com/21990986/41481077-49069720-70ee-11e8-8da2-ee50ed17af08.png)
