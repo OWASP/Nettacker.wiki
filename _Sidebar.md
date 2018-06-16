@@ -15,6 +15,7 @@
   - [Target inputs Option](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#target-inputs-option)
   - [API and WebUI](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#api-and-webui)
   - [Database](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#database)
+  - [Maltego Transforms](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#maltego-transforms)
 
 * [[Media]]
   - [Simple Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media#simple-usage)
