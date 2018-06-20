@@ -30,9 +30,9 @@ A login page - we shall knock on its door soon. But now: Shall we see if we can 
 
 Cool. Now, comrades, let us go back to the gates of the login page on port 80...
 
-Shall we write our own fuzzer to brute force our way into this login page? Why not... [Link]
+Shall we write our own fuzzer to brute force our way into this login page? Why not... https://drive.google.com/open?id=1aFgKrdzhV6jb9HDi7LvrM9fjCd8n_hly
 
-Now that we are in, let's see what else is lurking in these dark corners. Notice the URL. Shall we fuzz and see if exploration in the numerical realm gets us anywhere? Why not... [Link]
+Now that we are in, let's see what else is lurking in these dark corners. Notice the URL. Shall we fuzz and see if exploration in the numerical realm gets us anywhere? Why not... https://drive.google.com/open?id=1bG01UT5_VApHFLLf3FD8VV1o_lu_pRC1
 
 Ok, we now have the IP address of an internal docker and access to the WebUI of Nettacker installed there. Let's play.
 
