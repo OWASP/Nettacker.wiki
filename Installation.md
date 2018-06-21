@@ -6,7 +6,7 @@ You can install OWASP Nettacker by using
 - [PyPI](#pypi)
 
 ## Requirements
-* Please be sure these packages are installed on your machine `libcurl4-openssl-dev libssl-dev`, in case if it's still has error, you may install `pkgconfig python-dev openssl-dev libffi-dev musl-dev make gcc git curl-dev librtmp libxml2-dev libxslt-dev` using your package manager (`yaourt` , `apt`, `apt-get`, etc.)
+* Please be sure these packages are installed on your machine `libcurl4-openssl-dev libssl-dev`, in case if it's still has error, you may install `python-dev` or `python3-dev` and `pkgconfig openssl-dev libffi-dev musl-dev make gcc git curl-dev librtmp libxml2-dev libxslt-dev` using your package manager (`yaourt` , `apt`, `apt-get`, etc.)
 
 ## GitHub
 * Install from GitHub using git `git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`.
