@@ -41,7 +41,7 @@ If you've installed the packages above and still cannot run OWASP Nettacker with
 
 You can run the software without fully installing, by using `python nettacker.py`. Remember to install the requirements first, by executing `pip install -r requirements.txt`
 
-* Do you have some errors? use the Dockerfile!
+* If you have some errors use the Dockerfile!
 * First install the docker. Then run:
 
 `docker build . -t owaspnettacker`
@@ -226,7 +226,9 @@ owaspnettacker      latest              f793144987cb        2 minutes ago       
 
 C:\Users\Zombie\Documents\GitHub\OWASP-Nettacker>
 ```
-* run image by using `docker run -it owaspnettacker /bin/sh`
+
+* Run the image like this: `docker run -it owaspnettacker /bin/sh`
+
 
 ```
 C:\Users\Zombie\Documents\GitHub\OWASP-Nettacker>docker run -it owaspnettacker /bin/sh
