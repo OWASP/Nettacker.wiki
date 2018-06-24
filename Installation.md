@@ -10,7 +10,7 @@ Please be sure these packages are installed on your machine:
 * `libcurl4-openssl-dev` 
 * `libssl-dev`
 
-Open a console any package manager (`yaourt` , `apt`, `apt-get`, `brew`) for the installation. For example: 
+Open a console and use any package manager (`yaourt` , `apt`, `apt-get`, `brew`) for the installation. For example: 
 
 `apt-get install libssl-dev`
 
