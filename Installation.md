@@ -218,7 +218,9 @@ SECURITY WARNING: You are building a Docker image from Windows against a non-Win
 
 C:\Users\Zombie\Documents\GitHub\OWASP-Nettacker>
 ```
-* with command `docker images` you can see the created image named `owaspnettacker`
+
+* With the command `docker images` you can see the created image, named `owaspnettacker`.
+
 ```
 C:\Users\Zombie\Documents\GitHub\OWASP-Nettacker>docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
