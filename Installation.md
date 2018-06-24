@@ -5,25 +5,46 @@ You can install OWASP Nettacker by using
 - [Docker](#docker)
 - [PyPI](#pypi)
 
-## Requirements
-* Please be sure these packages are installed on your machine `libcurl4-openssl-dev libssl-dev`, in case if it's still has error, you may install `python-dev` or `python3-dev` and `pkgconfig openssl-dev libffi-dev musl-dev make gcc git curl-dev librtmp libxml2-dev libxslt-dev` using your package manager (`yaourt` , `apt`, `apt-get`, etc.)
+## Prerequisites
+Please be sure these packages are installed on your machine:
+* `libcurl4-openssl-dev` 
+* `libssl-dev`
+
+Open a console any package manager (`yaourt` , `apt`, `apt-get`, `brew`) for the installation. For example: 
+
+`apt-get install libssl-dev`
+
+OR 
+
+`sudo apt-get install libssl-dev`
+
+If you've installed the packages above and still cannot run OWASP Nettacker without errors, you could install these:
+* `python-dev` 
+* `python3-dev`
+* `pkgconfig openssl-dev libffi-dev musl-dev make gcc git curl-dev librtmp libxml2-dev libxslt-dev` 
 
 ## GitHub
-* Install from GitHub using git `git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`.
+* Install from GitHub using git:
+ `git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`
 
 ## Zip
-* Download the [source code](https://github.com/zdresearch/OWASP-Nettacker/archive/master.zip), uncompress the file and go to the extracted directory and run `pip install -r requirements.txt && python setup.py install`
+* Download the [source code](https://github.com/zdresearch/OWASP-Nettacker/archive/master.zip). 
+* Uncompress the file: 
+`unzip master.zip`
+* Go to the extracted directory (OWASP-Nettacker-master) and run this:
+`pip install -r requirements.txt && python setup.py install`
 
 ## Docker
-* use `nettacker` command to run OWASP Nettacker in your command line interface after installation.
+* Use `nettacker` command to run OWASP Nettacker in your command line interface after installation.
 
-
-You may also run `nettacker.py` without installing (`python nettacker.py`), just keep in mind you must install the requirements by executing `pip install -r requirements.txt`
-
+You can run the software without fully installing, by using `python nettacker.py`, just keep in mind you must first install the requirements by executing `pip install -r requirements.txt`
 
 * Do you have some errors? use the Dockerfile!
 * First install the docker, and follow these commands...
 * `docker build . -t owaspnettacker`
+
+The output should be similar to this: 
+
 ```
 C:\Users\Zombie\Documents\GitHub\OWASP-Nettacker>docker build . -t owaspnettacker
 Sending build context to Docker daemon  165.4MB
@@ -257,8 +278,8 @@ LICENSE                   nettacker.py              setup.py
 /usr/src/owaspnettacker #
 ```
 
-## PyPI
-* Use PyPI `pip install OWASP-Nettacker` **(Not available until the first release!)**
+## PyPI **(Not available until the first release!)**
+* Use PyPI by running this command: 
+`pip install OWASP-Nettacker` 
 
-
-If you want any help or question, feel free to contact us through our mailing list or create an [issue](https://github.com/zdresearch/OWASP-Nettacker/issues/new).
+If you need help or have a question, feel free to contact us through our mailing list or create an [issue](https://github.com/zdresearch/OWASP-Nettacker/issues/new).
