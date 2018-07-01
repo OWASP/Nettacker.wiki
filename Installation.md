@@ -8,12 +8,12 @@
 
 ### Supported Platforms
 
-OWASP Nettacker can run on Windows Linux, and macOS operating systems. It is compatible with both Python 2 and Python 3. 
+OWASP Nettacker runs on Windows Linux, and macOS operating systems. It is compatible with both Python 2 and Python 3. 
 
 
 ### Dependencies
 
-Before installing this software, please be sure these packages are already installed on your machine:
+Before installing this software, please verify that these packages are already installed on your machine:
 * `libcurl4-openssl-dev` 
 * `libssl-dev`
 
@@ -25,7 +25,7 @@ OR
 
 `sudo apt-get install libssl-dev`
 
-If you've installed the packages above and still cannot run OWASP Nettacker without errors, you could install these:
+If you've installed the packages above and still cannot run OWASP Nettacker without errors, you might need to install these:
 * `python-dev` 
 * `python3-dev`
 * `pkgconfig openssl-dev libffi-dev musl-dev make gcc git curl-dev librtmp libxml2-dev libxslt-dev` 
