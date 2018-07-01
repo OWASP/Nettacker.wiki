@@ -299,7 +299,7 @@ LICENSE                   nettacker.py              setup.py
 If you're done, proceed to [verifying and running your installation](#after-installation).
 
 ## PyPI 
-## **(Not available until the first release!)**
+<span style='color:red'> **(Not available until the first release!)** </span>
 * Use PyPI by running this command: 
 `pip install OWASP-Nettacker` 
 
