@@ -306,7 +306,8 @@ LICENSE                   nettacker.py              setup.py
 * Use PyPI by running this command: 
 `pip install OWASP-Nettacker` 
 
-## After Installation
+## Post-installation
+###What to do after installing
 
 You can run the software without fully installing, by using `python nettacker.py`. Remember to install the requirements first, by executing `pip install -r requirements.txt`
 
