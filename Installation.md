@@ -1,12 +1,19 @@
 **Contents**:
 
-* [Prerequisites for installation](#prerequisites)
+* [Before Installation](#before-installation)
 * [Installation methods](#installation)
 * [After Installation](#after-installation)
 
-## Prerequisites
+## Before Installation
 
-Before installing OWASP Nettacker, please be sure these packages are already installed on your machine:
+### Supported Platforms
+
+OWASP Nettacker can run on Windows Linux, and macOS operating systems. It is compatible with both Python 2 and Python 3. 
+
+
+### Dependencies
+
+Before installing this software, please be sure these packages are already installed on your machine:
 * `libcurl4-openssl-dev` 
 * `libssl-dev`
 
