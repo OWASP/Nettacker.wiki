@@ -1,8 +1,8 @@
 ## Contents 
 
-Prerequisites for installation
-Installation methods
-Verifying and running your new installation
+* Prerequisites for installation
+* Installation methods
+* Verifying and running your new installation
 
 
 
@@ -12,7 +12,7 @@ Before installing, please be sure these packages are already installed on your m
 * `libcurl4-openssl-dev` 
 * `libssl-dev`
 
-Open a console and use any package manager (`yaourt` , `apt`, `apt-get`, `brew`) for the installation. For example: 
+Open your command line interface (You might call it a terminal or a console, we'll use CLI after this) and use any package manager (`yaourt` , `apt`, `apt-get`, `brew`) for the installation. For example: 
 
 `apt-get install libssl-dev`
 
@@ -33,11 +33,11 @@ You can install OWASP Nettacker by using one of the following options:
 - [GitHub](#github)
 - [Zip](#zip)
 - [Docker](#docker)
-- [PyPI](#pypi)(** Not available until the 1.0 release **)
+- [PyPI](#pypi) (**Not available until the 1.0 release**)
 
 
 ### GitHub
-* To install directly from GitHub using git, execute this command:
+To install directly from GitHub using git, execute this command:
 
 `git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`
 
@@ -45,10 +45,10 @@ If you're done, proceed to [verifying and running your installation](#After Inst
 
 ### Zip
 To install from a zip file, follow these steps:
-* Download the [source code](https://github.com/zdresearch/OWASP-Nettacker/archive/master.zip). 
-* Uncompress the file: 
+1. Download the [source code](https://github.com/zdresearch/OWASP-Nettacker/archive/master.zip). 
+1. Uncompress the file: 
 `unzip master.zip`
-* In your command line interface, go to the extracted directory (OWASP-Nettacker-master) and run this command:
+1. In your command line interface, go to the extracted directory (OWASP-Nettacker-master) and run this command:
 
 `pip install -r requirements.txt && python setup.py install`
 
