@@ -335,8 +335,10 @@ To see a help directory, with a list of available commands, run this:
 
 `nettacker --help`
 
+You will see relatively long output, and it will be an up-to-date list of commands for the version you installed. 
 
 You can run the software without fully installing, by changing to the nettacker  using `python nettacker.py`. Remember to install the requirements first, by executing `pip install -r requirements.txt`
 
+If you're ready to move on with using OWASP Nettacker, continue to the Usage section in the right-hand menu at the [top of this page](#Installation).
 
 If you need help or have a question, feel free to contact us through our mailing list or create an [issue](https://github.com/zdresearch/OWASP-Nettacker/issues/new).
