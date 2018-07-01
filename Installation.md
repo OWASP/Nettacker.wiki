@@ -41,7 +41,7 @@ To install directly from GitHub using git, execute this command:
 
 `git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`
 
-If you're done, proceed to [verifying and running your installation](#post-installation).
+If you're done, proceed to [verifying and running your installation](#after-installation).
 
 ### Zip
 To install from a zip file, follow these steps:
@@ -306,8 +306,7 @@ LICENSE                   nettacker.py              setup.py
 * Use PyPI by running this command: 
 `pip install OWASP-Nettacker` 
 
-## Post-installation
-###What to do after installing
+## After Installation
 
 You can run the software without fully installing, by using `python nettacker.py`. Remember to install the requirements first, by executing `pip install -r requirements.txt`
 
