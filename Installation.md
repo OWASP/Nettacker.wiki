@@ -1,4 +1,4 @@
-## Contents 
+**Contents**:
 
 * [Prerequisites for installation](#prerequisites)
 * [Installation methods](#installation)
