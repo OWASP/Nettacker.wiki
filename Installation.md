@@ -299,7 +299,8 @@ LICENSE                   nettacker.py              setup.py
 If you're done, proceed to [verifying and running your installation](#after-installation).
 
 ## PyPI 
-<span style='color:red'> **(Not available until the first release!)** </span>
+ **(Not available until the first release!)**
+
 * Use PyPI by running this command: 
 `pip install OWASP-Nettacker` 
 
@@ -307,11 +308,35 @@ If you're done, proceed to [verifying and running your installation](#after-inst
 
 Use the `nettacker` command to run OWASP Nettacker in your command line interface after installation. For example: 
 
-'nettacker' 
+`nettacker --version`
+
+The above command should result in output similar to this: 
+```
+  
+   ______          __      _____ _____  
+  / __ \ \        / /\    / ____|  __ \ 
+ | |  | \ \  /\  / /  \  | (___ | |__) |
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1  
+  \____/   \/  \/_/    \_\_____/|_|     SAME
+                          _   _      _   _             _            
+                         | \ | |    | | | |           | |            
+  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
+  owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
+  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
+                                               
+    
+
+[+] you are running OWASP Nettacker version 0.0.1 with code name SAME
+```
+
+To see a help directory, with a list of available commands, run this: 
+
+`nettacker --help`
+
 
 You can run the software without fully installing, by changing to the nettacker  using `python nettacker.py`. Remember to install the requirements first, by executing `pip install -r requirements.txt`
-
-
 
 
 If you need help or have a question, feel free to contact us through our mailing list or create an [issue](https://github.com/zdresearch/OWASP-Nettacker/issues/new).
