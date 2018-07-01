@@ -1,10 +1,8 @@
 ## Contents 
 
-* Prerequisites for installation
-* Installation methods
-* Verifying and running your new installation
-
-
+* [Prerequisites for installation](#prerequisites)
+* [Installation methods](#installation)
+* [After Installation](#after-installation)
 
 ## Prerequisites
 
@@ -52,13 +50,10 @@ To install from a zip file, follow these steps:
 
 `pip install -r requirements.txt && python setup.py install`
 
+If you're done, proceed to [verifying and running your installation](#after-installation).
+
 ### Docker
-To install from Docker, follow these steps: 
-
-
-
-* If you have some errors use the Dockerfile!
-* First install the docker. Then run:
+To install from Docker, run this command:
 
 `docker build . -t owaspnettacker`
 
@@ -301,6 +296,8 @@ LICENSE                   nettacker.py              setup.py
 /usr/src/owaspnettacker #
 ```
 
+If you're done, proceed to [verifying and running your installation](#after-installation).
+
 ## PyPI 
 ## **(Not available until the first release!)**
 * Use PyPI by running this command: 
@@ -308,9 +305,13 @@ LICENSE                   nettacker.py              setup.py
 
 ## After Installation
 
-You can run the software without fully installing, by using `python nettacker.py`. Remember to install the requirements first, by executing `pip install -r requirements.txt`
+Use the `nettacker` command to run OWASP Nettacker in your command line interface after installation. For example: 
 
-* Use the `nettacker` command to run OWASP Nettacker in your command line interface after installation.
+'nettacker' 
+
+You can run the software without fully installing, by changing to the nettacker  using `python nettacker.py`. Remember to install the requirements first, by executing `pip install -r requirements.txt`
+
+
 
 
 If you need help or have a question, feel free to contact us through our mailing list or create an [issue](https://github.com/zdresearch/OWASP-Nettacker/issues/new).
