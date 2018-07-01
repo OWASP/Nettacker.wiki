@@ -41,7 +41,7 @@ To install directly from GitHub using git, execute this command:
 
 `git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`
 
-If you're done, proceed to [verifying and running your installation](#After).
+If you're done, proceed to [verifying and running your installation](#After-Installation).
 
 ### Zip
 To install from a zip file, follow these steps:
