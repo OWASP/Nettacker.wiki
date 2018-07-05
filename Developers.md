@@ -664,7 +664,7 @@ There are many services which are unknown yet in this scanner, and we need to fi
 
 To add signatures, you may take a look at the conditions in [engine.py](https://github.com/zdresearch/OWASP-Nettacker/blob/master/lib/payload/scanner/service/engine.py#L23).
 
-there are two types of conditions, first one is `and` conditions. it contains an array of conditions, conditions type could be a string or an array. if the condition type is the string, then it must be in the response data, if it's array, one of the strings in the array must be in the response data. for instance:
+there are three types of conditions, first one is `and` conditions. it contains an array of conditions, conditions type could be a string or an array. if the condition type is the string, then it must be in the response data, if it's array, one of the strings in the array must be in the response data. for instance:
 ```python
 [True and True [True or False or True] and True]
 ```
@@ -707,7 +707,18 @@ ports_services_or_condition = {
     "mysql": ["is not allowed to connect to this MySQL server"]
 }
 ```
-
+The third type of condition is regex matching. There are some services that have a distinctive regex pattern. For eg:
+`5.5.10-MariaDB, 5.5.11-MariaDB, etc` can be covered by the regex `[\d.]+[\d][\d]-MariaDB`. This way you can save time  writing a thing over and over again, but please make sure that your regex is valid. It can be confirmed by compiling the regex using python or using an online tool, otherwise it will be ignored!!  
+a real life example:
+```python
+ports_services_regex = {
+    "http": ["HTTP\/[\d.]+\s+[\d]+", ],  # checks for any pattern of type HTTP/1.0 200 OK, etc.
+    "ftp": ["FTP\/[\d.]+\s+[\d]+"],  # similar to above in HTTP
+    "ssh": ["SSH-([\d.]+)-OpenSSH_([\w._-]+)[ -]{1,2}Debian[ -_](.*ubuntu.*)", ],
+    "mysql": [".\0\0\0\xff..Host .* is not allowed to connect to this MySQL server$", ],
+    "mariadb": ["[\d.]+[\d][\d]-MariaDB", ],
+}
+```
 You can collect the data and find services from [shodan.io](https://shodan.io), or use `discovery()` on your network and find out which port/service is `UNKNOWN`. then grab some signatures and add it to the framework.
 
 ```python
