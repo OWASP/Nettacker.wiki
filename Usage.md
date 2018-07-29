@@ -10,7 +10,10 @@
   * [MySQL configuration](#mysql-configuration)
 - [Maltego Transforms](#maltego-transforms)
 
-By using `--help`/`-h` switch you can get the help menu (`python nettacker.py --help`). As you are seeing the help menu and other messages are also available in multi-languages in OWASP Nettacker. We are supporting 20 languages at the time(`el`, `fr`, `en`, `nl`, `ps`, `tr`, `de`, `ko`, `it`, `ja`, `fa`, `hy`, `ar`, `zh-cn`, `vi`, `ru`, `hi`, `ur`, `id`, `es`, `iw`).
+By using `--help`/`-h` switch you can read the help menu:
+ `python nettacker.py --help`
+
+
 
 * Note: Help menu is not updated in this section!
 
@@ -208,9 +211,14 @@ API:
 Please read license and agreements https://github.com/zdresearch/OWASP-Nettacker
 ```
 
-You can also use other languages!
+## Language Selection
 
-* Your terminal/cmd must support Unicode to use other languages. Google "How to use Farsi on cmd/terminal"
+You can choose from 21 languages when using Nettacker. Use the language flag: 
+`$ nettacker -L fa`
+
+The sample above uses the `-L` flag and sets the output language to Farsi, indicated by the "fa". Farsi and 20 other languages are available, as listed in the command line help: `el`, `fr`, `en`, `nl`, `ps`, `tr`, `de`, `ko`, `it`, `ja`, `fa`, `hy`, `ar`, `zh-cn`, `vi`, `ru`, `hi`, `ur`, `id`, `es`, `iw`.
+
+* Your terminal/cmd must support Unicode to use other languages. Google "How to use Farsi on cmd/terminal."
 * You can fix Persian (Farsi) and other Unicode languages RTL and Chars with [bicon](https://www.google.com/search?q=Persian+support+with+bicon&oq=Persian+support+with+bicon&aqs=chrome..69i57.178j0j7&sourceid=chrome&ie=UTF-8) in terminal/windows bash.
 ```
 $ python nettacker.py --help -L fa
@@ -320,7 +328,7 @@ Method:
 
 # Target inputs Option
 
-* OWASP Nettacker supports several types of targets which could be `IPv4`, `IPv4_Range`, `IPv4_CIDR`, `DOMAIN`, `HTTP` (which may be useful for some of the modules)
+* OWASP Nettacker supports several types of targets, including `IPv4`, `IPv4_Range`, `IPv4_CIDR`, `DOMAIN`, and `HTTP` (which may be useful for some of the modules).
 
 ## Command Examples
 ```
@@ -333,14 +341,14 @@ http://owasp.org
 https://owasp.org
 ```
 
-* Targets can be read from a list by using `-l` or `--target-list` command line or you can also split them with a `,` if you don't want to use a text list.
+* Targets can be read from a list by using the `-l` or `--target-list` command or you can split them with a comma if you don't want to use a text list.
 
 ```
 python nettacker.py -i 192.168.1.1,192.168.1.2-192.168.1.10,127.0.0.1,owasp.org,192.168.2.1/24 -m port_scan -g 20-100 -t 10
 python nettacker.py -l targets.txt -m all -x port_scan -g 20-100 -t 5 -u root -p 123456,654321,123123
 ```
 
-* Here are some more command line examples
+* Here are some more command line examples:
 ```
 python nettacker.py -i 192.168.1.1/24 -m port_scan -t 10 -M 35 -g 20-100 --graph d3_tree_v2_graph -o result.html
 python nettacker.py -i 192.168.1.1/24 -m port_scan -t 10 -M 35 -g 20-100 -o file.html --graph jit_circle_v1_graph
@@ -348,32 +356,32 @@ python nettacker.py -i 192.168.1.1/24 -m all -t 10 -M 35 -g 20-100 -o result.jso
 python nettacker.py -i 192.168.1.1/24 -m all -x ssh_brute -t 10 -M 35 -g 20-100 -o file.txt -U users.txt -P passwords.txt -T 3 -w 2
 ```
 
-* OWASP Nettacker can also scan subdomains by using this command (`-s`)
+* OWASP Nettacker can also scan subdomains by using this command: `-s`
 
 ```
 python nettacker.py -i owasp.org -s -m port_scan -t 10 -M 35 -g 20-100 --graph d3_tree_v2_graph
 ```
 
-* If you use `-r` command, it will scan IP range automaticlly by getting the range from RIPE database online.
+* If you use `-r` command, it will scan the IP range automaticlly by getting the range from the RIPE database online.
 ```
 python nettacker.py -i owasp.org -s -r -m port_scan -t 10 -M 35 -g 20-100 --graph d3_tree_v2_graph
 python nettacker.py -i nettackerwebsiteblabla.com,owasp.org,192.168.1.1 -s -r -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt
 ```
 
-* Notice: if host scan was finished, and couldn't get any result nothing will be listed in result output file unless you change verbosity mod to 1-5 
+* Note: If host scan finishes, and couldn't get any result nothing will be listed in result output file unless you change the verbosity mode to a value from 1 to 5.
 
 ```
 python nettacker.py -i 192.168.1.1/24 -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt -v 1
 ```
 
-* use `*` pattern for selecting modules
+* Use `*` pattern for selecting modules
 
 ```
 python nettacker.py -i 192.168.1.1/24 -m *_scan
 python nettacker.py -i 192.168.1.1/24 -m *_scan,*_vuln
 ```
 
-* use profiles for using all modules inside a given profile
+* Use profiles for using all modules inside a given profile
 
 ```
 python nettacker.py -i 192.168.1.1/24 --profile information_gathering
@@ -381,7 +389,7 @@ python nettacker.py -i 192.168.1.1/24 --profile information_gathering,vulnerabil
 python nettacker.py -i 192.168.1.1/24 --profile all
 ```
 
-* use `-W`,`--wizard` to use the framework in an easy way! (Press `enter` to choose default answer`)
+* Use `-W`,`--wizard` to use the framework in an easy way! (Press `enter` to choose default answer`)
 ```
 $ python nettacker.py -W
 
@@ -433,7 +441,8 @@ python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan -T 5 --socks-proxy s
 python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan -T 5 --socks-proxy socks5://username:password@127.0.0.1:9050
 ```
 
-* separate inputs for every module by using `--method-args`, get the list with `--method-args-list`
+* Separate inputs for every module by using `--method-args`
+* Get the list with `--method-args-list`
 ```
 python nettacker.py --method-args-list
 
@@ -464,7 +473,7 @@ python nettacker.py --method-args-list
 [+] ftp_brute --> ftp_brute_users, ftp_brute_passwds, ftp_brute_ports
 ```
 * and then use them.
-* Notice: don't use `-g` command in the command line if you want change ports.
+* Note: Don't use `-g` command in the command line if you want change ports.
 
 ```
 python nettacker.py -i 127.0.0.1 -m tcp_connect_port_scan,dir_scan --method-args "dir_scan_ports=443"
@@ -490,7 +499,7 @@ def get_profiles():
 
 ```
 
-* You may want to change the default values (`timeout`, `socks proxy`, `target`, `ports`) or anything that could be set with the command line.To do that, you will have to edit them in config.py `get_config` function in the main directory in JSON style.
+* You may want to change the default values (`timeout`, `socks proxy`, `target`, `ports`) or anything that could be set with the command line.To do that, you will have to edit them in the config.py `get_config` function in the main directory in JSON style.
 
 ```python
 def get_config():
