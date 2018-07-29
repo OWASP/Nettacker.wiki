@@ -10,12 +10,12 @@
   * [MySQL configuration](#mysql-configuration)
 - [Maltego Transforms](#maltego-transforms)
 
-By using `--help`/`-h` switch you can read the help menu:
+By using the `--help`/`-h` switch you can read the help menu in the CLI:
  `python nettacker.py --help`
 
 
 
-* Note: Help menu is not updated in this section!
+* Note: This example may not reflect the latest version.
 
 ```
 
@@ -216,9 +216,9 @@ Please read license and agreements https://github.com/zdresearch/OWASP-Nettacker
 You can choose from 21 languages when using Nettacker. Use the language flag: 
 `$ nettacker -L fa`
 
-The sample above uses the `-L` flag and sets the output language to Farsi, indicated by the "fa". Farsi and 20 other languages are available, as listed in the command line help: `el`, `fr`, `en`, `nl`, `ps`, `tr`, `de`, `ko`, `it`, `ja`, `fa`, `hy`, `ar`, `zh-cn`, `vi`, `ru`, `hi`, `ur`, `id`, `es`, `iw`.
+The `-L` is the language flag and in this case sets the output language to Farsi, indicated by the `fa`. Farsi and 20 other languages are available, as listed in the command line help: `el`, `fr`, `en`, `nl`, `ps`, `tr`, `de`, `ko`, `it`, `ja`, `fa`, `hy`, `ar`, `zh-cn`, `vi`, `ru`, `hi`, `ur`, `id`, `es`, `iw`.
 
-* Your terminal/cmd must support Unicode to use other languages. Google "How to use Farsi on cmd/terminal."
+* Your CLI must support Unicode to make use of multiple languages. Search the web for "How to use Farsi on cmd/terminal."
 * You can fix Persian (Farsi) and other Unicode languages RTL and Chars with [bicon](https://www.google.com/search?q=Persian+support+with+bicon&oq=Persian+support+with+bicon&aqs=chrome..69i57.178j0j7&sourceid=chrome&ie=UTF-8) in terminal/windows bash.
 ```
 $ python nettacker.py --help -L fa
@@ -362,13 +362,13 @@ python nettacker.py -i 192.168.1.1/24 -m all -x ssh_brute -t 10 -M 35 -g 20-100 
 python nettacker.py -i owasp.org -s -m port_scan -t 10 -M 35 -g 20-100 --graph d3_tree_v2_graph
 ```
 
-* If you use `-r` command, it will scan the IP range automaticlly by getting the range from the RIPE database online.
+* If you use `-r` command, it will scan the IP range automatically by getting the range from the RIPE database online.
 ```
 python nettacker.py -i owasp.org -s -r -m port_scan -t 10 -M 35 -g 20-100 --graph d3_tree_v2_graph
 python nettacker.py -i nettackerwebsiteblabla.com,owasp.org,192.168.1.1 -s -r -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt
 ```
 
-* Note: If host scan finishes, and couldn't get any result nothing will be listed in result output file unless you change the verbosity mode to a value from 1 to 5.
+* Note: If host scan finishes, and couldn't get any result nothing will be listed in the output file unless you change the verbosity mode to a value from 1 to 5.
 
 ```
 python nettacker.py -i 192.168.1.1/24 -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt -v 1
@@ -587,7 +587,8 @@ def _api_config():
         "api_db_name": _paths()["home_path"] + "/database.sqlite3"
     }
 ```
-As you can see, the API key will be a random MD5 everytime you run the API, to change options through the commandline, it's not necessary to modify this config, just run the command!
+As you can see, the API key will be a random MD5 hash every time you run the API. You don't need to set the key. 
+
 
 ## API Options
 ```
@@ -654,32 +655,33 @@ return {
         "PORT": "3306 or some other custom port"
     }
 ```
-After this configuration,
-- Open the configuration file of mysql(`/etc/mysql/my.cnf` in case of linux) as a sudo user
-- Add this to the end of the file :
+After this configuration:
+1. Open the configuration file of mysql(`/etc/mysql/my.cnf` in case of linux) as a sudo user
+2. Add this to the end of the file :
 ``` 
 [mysqld]  
 sql_mode = "STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
 ```
-- Restart MySQL
+3.  Restart MySQL
+
 # Maltego transforms
-Nettacker currently supports local maltego transforms. We have the support for all the scanning, vulnerability scans and brute force transforms that are currently available in nettacker module. The usage is pretty easy and the transforms are pretty intuitive. Maltego is an awesome tool gathers information and displays it in a format, which is conducive to the human eyes pattern spotting. Maltego is based around entities (email address, domain name, person, phone number, etc) and transforms (queries) to pull information and match up the connections.
-- To use nettacker local transforms, we need the maltego software. You can download it from the official [website](https://www.paterva.com/web7/downloads.php). 
+Nettacker currently supports local Maltego transforms. It has support for all the scanning, vulnerability scans and brute force transforms that are currently available in the Nettacker module. The usage is pretty easy and the transforms are pretty intuitive. Maltego is an awesome tool gathers information and displays it in a format, which is conducive to the human eyes pattern spotting. Maltego is based around entities (email address, domain name, person, phone number, etc) and transforms (queries) to pull information and match up the connections.
+- To use Nettacker local transforms, we need the Maltego software. You can download it from the official [website](https://www.paterva.com/web7/downloads.php). 
 - In the `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms.conf` file please specify your directory for `OWASP-Nettacker` as `home-directory`. Here is an example:
 > home-directory = /home/wizard/OWASP-Nettacker/
-- After this you need to import the entities into your maltego software.  Click here ![image](https://user-images.githubusercontent.com/21990986/41500155-6b084d2a-71aa-11e8-8a54-8a55ef900500.png).
+- After this you need to import the entities into your Maltego software.  Click here ![image](https://user-images.githubusercontent.com/21990986/41500155-6b084d2a-71aa-11e8-8a54-8a55ef900500.png).
 - After this in the menu select the `entities.mtz` file located in `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms/resources/maltego`
 ![image](https://user-images.githubusercontent.com/21990986/41500173-b7200202-71aa-11e8-894a-7d0fb817d23a.png)
 - Once the entities are imported, you need to create all the entities. From the `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/` folder run the following command `canari create-profile nettacker_transforms -w {ABSOLUTE PATH OF DIRECTORY}/OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src`. This will create a `nettacker_transforms.mtz` file inside `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/`. 
 * After this import this file into the maltego software. 
     * Click here:  
-![image](https://user-images.githubusercontent.com/21990986/41500221-68d1920e-71ab-11e8-957e-0c8314855453.png) \
+![image](https://user-images.githubusercontent.com/21990986/41500221-68d1920e-71ab-11e8-957e-0c8314855453.png) 
     * Select the file:  
-![image](https://user-images.githubusercontent.com/21990986/41500229-803f76e0-71ab-11e8-80fc-e181ebd7f1d7.png) \
+![image](https://user-images.githubusercontent.com/21990986/41500229-803f76e0-71ab-11e8-80fc-e181ebd7f1d7.png) 
     * Select all the options or less if you want to exclude some modules  
-![image](https://user-images.githubusercontent.com/21990986/41500241-c755674c-71ab-11e8-9f39-1e1624589ef7.png) \
+![image](https://user-images.githubusercontent.com/21990986/41500241-c755674c-71ab-11e8-9f39-1e1624589ef7.png) 
     * Click finish to finish import.
-- After this drag and drop the nettacker scan or brute entity to an empty graph (can be opened by CTRL+T).
+- After this drag and drop the Nettacker scan or brute entity to an empty graph (can be opened by CTRL+T).
 - Double click the entity to open this menu:  
 ![image](https://user-images.githubusercontent.com/21990986/41481249-dce1f9a8-70ee-11e8-9e18-56bf0292e454.png)  
 Enter the corresponding inputs into the menu.
