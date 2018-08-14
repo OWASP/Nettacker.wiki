@@ -14,7 +14,7 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 
 ### Contributors
 * [Vahid Behzadan](mailto:behzadan@ksu.edu)
-* [Mohammad Reza Zamiri)(mailto:mr.zamiri@ieee.org)
+* [Mohammad Reza Zamiri](mailto:mr.zamiri@ieee.org)
 * [Mojtaba MasoumPour](mailto:mojtaba6892@gmail.com)
 * [Ehsan Nezami](mailto:ehsan.empire1@gmail.com)
 * [camel32bit](https://github.com/camel32bit)
