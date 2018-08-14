@@ -48,6 +48,4 @@ _________________________
 
 * [[Events]] - Events and News
 
-* [[Presentations]] - Presentations used in Conferences
-
 * [[Contributors]] - Contributors & Developers
