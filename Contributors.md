@@ -7,12 +7,10 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 * [Abbas Naderi Afooshteh](mailto:abiusx@owasp.org)
 * [Sri Harsha Gajavalli](mailto:sriharsha.g15@iiits.in)
 
-### GSoC Interns
+### Contributors
 * [Shaddy Garg](mailto:shaddygarg1@gmail.com)
 * [Pradeep Jairamani](mailto:pradeepjairamani22@gmail.com)
 * [Hannah Brand](mailto:bran0793@umn.edu)
-
-### Contributors
 * [Vahid Behzadan](mailto:behzadan@ksu.edu)
 * [Mohammad Reza Zamiri](mailto:mr.zamiri@ieee.org)
 * [Mojtaba MasoumPour](mailto:mojtaba6892@gmail.com)
@@ -26,6 +24,6 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 * [Tikam Singh Alma](mailto:timonalma81@gmail.com)
 * [Jecky](mailto:ht974@nyu.edu)
 * [VictorSuraj](https://github.com/VictorSuraj)
-
+* [Clarence Cromwell](mailto:clarencewcromwell@gmail.com)
 
 Feel free to send me an e-mail to modify this page!
