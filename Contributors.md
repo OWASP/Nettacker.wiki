@@ -25,6 +25,6 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 * [Jecky](mailto:ht974@nyu.edu)
 * [VictorSuraj](https://github.com/VictorSuraj)
 * [Clarence Cromwell](mailto:clarencewcromwell@gmail.com)
-* **[FULL LIST](https://github.com/zdresearch/OWASP-Nettacker/graphs/contributors)
+* **[FULL LIST](https://github.com/zdresearch/OWASP-Nettacker/graphs/contributors)**
 
 Feel free to send me an e-mail to modify this page!
