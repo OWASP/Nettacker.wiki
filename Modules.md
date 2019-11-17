@@ -58,3 +58,15 @@ Nettacker Modules can be of type Scan (scan for something), Vuln (check for some
 * '**x_powered_by_vuln**'
 * '**xdebug_rce_vuln**'
 * '**XSS_protection_vuln**'
+
+## Brute Force modules
+
+* '**ftp_brute**',
+* '**http_basic_auth_brute**'
+* '**http_form_brute**',
+* '**http_ntlm_brute**'
+* '**smtp_brute**'
+* '**ssh_brute**',
+* '**telnet_brute**'
+* '**wp_xmlrpc_brute**'
+* '**wp_xmlrpc_bruteforce_vuln**'
