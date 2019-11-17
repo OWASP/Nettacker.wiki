@@ -2,7 +2,7 @@
 
 Nettacker Modules can be of type Scan (scan for something), Vuln (check for some vulnerability) and Brute (Brute force) 
 
-# Scan Modules
+## Scan Modules
 
 * '**admin_scan**'  - Scan the target for various Admin folders such as /admin /phpmyadmin /cmsadmin /wp-admin etc
 * '**cms_detection_scan**' - Scan the target and try to detect the CMS (Wordpress, Drupal or Joomla) using response figerprinting
@@ -25,3 +25,36 @@ Nettacker Modules can be of type Scan (scan for something), Vuln (check for some
 * '**wp_theme_scan**' - Scan the target for popular WordPress themes
 * '**wp_timthumbs_scan**' - Scan the target for WordPress TimThumb.php script in various possible locations
 * '**wp_user_enum_scan**' - Scan the target WordPress site and Enumerate Users
+
+## Vuln Modules
+
+* '**apache_struts_vuln**'
+* '**Bftpd_double_free_vuln**'
+* '**Bftpd_memory_leak_vuln**'
+* '**Bftpd_parsecmd_overflow_vuln**'
+* '**Bftpd_remote_dos_vuln**'
+* '**CCS_injection_vuln**'
+* '**clickjacking_vuln**'
+* '**content_security_policy_vuln**'
+* '**content_type_options_vuln**'
+* '**heartbleed_vuln**'
+* '**http_cors_vuln**'
+* '**options_method_enabled_vuln**'
+* '**ProFTPd_bypass_sqli_protection_vuln**'
+* '**ProFTPd_cpu_consumption_vuln**'
+* '**ProFTPd_directory_traversal_vuln**'
+* '**ProFTPd_exec_arbitary_vuln**'
+* '**ProFTPd_heap_overflow_vuln**'
+* '**ProFTPd_integer_overflow_vuln**'
+* '**ProFTPd_memory_leak_vuln**'
+* '**ProFTPd_restriction_bypass_vuln**'
+* '**self_signed_certificate_vuln**'
+* '**server_version_vuln**'
+* '**ssl_certificate_expired_vuln**'
+* '**weak_signature_algorithm_vuln**'
+* '**wordpress_dos_cve_2018_6389_vuln**'
+* '**wp_xmlrpc_bruteforce_vuln**'
+* '**wp_xmlrpc_pingback_vuln**'
+* '**x_powered_by_vuln**'
+* '**xdebug_rce_vuln**'
+* '**XSS_protection_vuln**'
