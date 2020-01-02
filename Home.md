@@ -6,6 +6,9 @@
 
 - [Introduction](#introduction)
   * [Links](#links)
+- [[Installation|Installation]]
+- [[Usage|Usage]]
+
 
 OWASP Nettacker is an open source software in Python language which lets you automated penetration testing and automated Information Gathering. This software can be run on Windows/Linux/OSX under Python.
 
