@@ -48,16 +48,16 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 * '**ProFTPd_integer_overflow_vuln**'
 * '**ProFTPd_memory_leak_vuln**'
 * '**ProFTPd_restriction_bypass_vuln**'
-* '**self_signed_certificate_vuln**'
-* '**server_version_vuln**'
-* '**ssl_certificate_expired_vuln**'
-* '**weak_signature_algorithm_vuln**'
-* '**wordpress_dos_cve_2018_6389_vuln**'
-* '**wp_xmlrpc_bruteforce_vuln**'
-* '**wp_xmlrpc_pingback_vuln**'
-* '**x_powered_by_vuln**'
-* '**xdebug_rce_vuln**'
-* '**XSS_protection_vuln**'
+* '**self_signed_certificate_vuln**' -check SSL for self-signed certificate
+* '**server_version_vuln**' - check if the web server is leaking server banner in 'Server' response header
+* '**ssl_certificate_expired_vuln**' - check if SSL certificate has expired 
+* '**weak_signature_algorithm_vuln**'- check if SSL certificate is signed using SHA-1
+* '**wordpress_dos_cve_2018_6389_vuln**' - check if Wordpress is vulnerable to CVE-2018-6389 Denial Of Service (DOS) 
+* '**wp_xmlrpc_bruteforce_vuln**' - check if Wordpress is vulnerable to credential Brute Force via XMLRPC wp.getUsersBlogs
+* '**wp_xmlrpc_pingback_vuln**' - check if Wordpress is vulnerable to XMLRPC pingback 
+* '**x_powered_by_vuln**' - check if the web server is leaking server configuration in 'X-Powered-By' response header
+* '**xdebug_rce_vuln**' - checks if web server is running XDebug version 2.5.5 vulnerable to RCE
+* '**XSS_protection_vuln**' - check if header 'X-XSS-Protection' header is set to '1; mode=block'
 
 ## Brute Force modules
 
