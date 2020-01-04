@@ -1,6 +1,6 @@
 # Nettacker Modules aka 'Methods'
 
-Nettacker Modules can be of type Scan (scan for something), Vuln (check for some vulnerability) and Brute (Brute force) 
+OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check for some vulnerability) and Brute (Brute force) 
 
 ## Scan Modules
 
@@ -28,18 +28,18 @@ Nettacker Modules can be of type Scan (scan for something), Vuln (check for some
 
 ## Vuln Modules
 
-* '**apache_struts_vuln**' - check for CVE-2017-5638
-* '**Bftpd_double_free_vuln**' - check for CVE-2007-2010
-* '**Bftpd_memory_leak_vuln**' - check for CVE-2017-16892
-* '**Bftpd_parsecmd_overflow_vuln**'- check for CVE-2007-2051
-* '**Bftpd_remote_dos_vuln**' - check for CVE-2009-4593
-* '**CCS_injection_vuln**'
-* '**clickjacking_vuln**'
-* '**content_security_policy_vuln**'
-* '**content_type_options_vuln**'
-* '**heartbleed_vuln**'
-* '**http_cors_vuln**'
-* '**options_method_enabled_vuln**'
+* '**apache_struts_vuln**' - check Apache Struts for CVE-2017-5638
+* '**Bftpd_double_free_vuln**' - check bftpd for CVE-2007-2010
+* '**Bftpd_memory_leak_vuln**' - check bftpd for CVE-2017-16892
+* '**Bftpd_parsecmd_overflow_vuln**'- check bftpd for CVE-2007-2051
+* '**Bftpd_remote_dos_vuln**' - check bftpd for CVE-2009-4593
+* '**CCS_injection_vuln**' - check SSL for Change Cipher Spec (CCS Injection) CVE-2014-0224
+* '**clickjacking_vuln**' - check the web server for missing 'X-Frame-Options' header (clickjacking protection)
+* '**content_security_policy_vuln**' - check the web server for missing 'Content-Security-Policy' header
+* '**content_type_options_vuln**' - check the web server for missing 'X-Content-Type-Options'=nosniff header
+* '**heartbleed_vuln**' - check SSL for Heartbleed vulnerability (CVE-2014-0160)
+* '**http_cors_vuln**' - check the web server for overly-permissive CORS (header 'Access-Control-Allow-Origin'=*)
+* '**options_method_enabled_vuln**' - check if OPTIONS method is enabled on the web server
 * '**ProFTPd_bypass_sqli_protection_vuln**'
 * '**ProFTPd_cpu_consumption_vuln**'
 * '**ProFTPd_directory_traversal_vuln**'
