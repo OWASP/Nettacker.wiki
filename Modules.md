@@ -1,6 +1,9 @@
 # Nettacker Modules aka 'Methods'
 
 OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check for some vulnerability) and Brute (Brute force) 
+- [Scan Modules](#scan-modules)
+- [Vuln Modules](#vuln-modules)
+- [Brute Modules](#brute-modules)
 
 ## Scan Modules
 
@@ -59,14 +62,14 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 * '**xdebug_rce_vuln**' - checks if web server is running XDebug version 2.5.5 vulnerable to RCE
 * '**XSS_protection_vuln**' - check if header 'X-XSS-Protection' header is set to '1; mode=block'
 
-## Brute Force modules
+## Brute Modules
 
 If no extra users/passwords parameters are specified the following default usernames will be used or brute force checks: ["admin", "root", "test", "ftp", "anonymous", "user", "support", "1"] with the following passwords: ["admin", "root", "test", "ftp", "anonymous", "user", "1", "12345",123456", "124567", "12345678", "123456789", "1234567890", "admin1", "password!@#", "support", "1qaz2wsx", "qweasd", "qwerty", "!QAZ2wsx","password1", "1qazxcvbnm", "zxcvbnm", "iloveyou", "password", "p@ssw0rd","admin123", ""]
 
 * '**ftp_brute**' - try to brute force FTP users. 
 * '**http_basic_auth_brute**' - try to brute for HTTP Basic Auth users. 
 * '**http_form_brute**' - try to brute force using HTTP form - assuming that the form has 'username' and 'password' fields
-* '**http_ntlm_brute**' - try to brute force using NTML
+* '**http_ntlm_brute**' - try to brute force using HTTP NTLM
 * '**smtp_brute**' - - try to brute force SMTP (ports ["25", "465", "587"])
 * '**ssh_brute**' - try to brute force SSH (port 22)
 * '**telnet_brute**' - try to brute force via telnet (port23) (expects "login" and "Password" prompt)
