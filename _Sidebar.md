@@ -18,6 +18,11 @@
   - [Database](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#database)
   - [Maltego Transforms](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#maltego-transforms)
 
+* [[Modules]]
+   - [[Scan Modules|Modules#scan-modules]]
+   - [[Vuln Modules|Modules#vuln-modules]]
+   - [[Brute Modules|Modules#brute-modules]]
+
 * [[Media]]
   - [Simple Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media#simple-usage)
   - [API Usage](https://github.com/zdresearch/OWASP-Nettacker/wiki/Media#api-usage)
