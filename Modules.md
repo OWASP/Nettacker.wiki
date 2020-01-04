@@ -40,15 +40,15 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 * '**heartbleed_vuln**' - check SSL for Heartbleed vulnerability (CVE-2014-0160)
 * '**http_cors_vuln**' - check the web server for overly-permissive CORS (header 'Access-Control-Allow-Origin'=*)
 * '**options_method_enabled_vuln**' - check if OPTIONS method is enabled on the web server
-* '**ProFTPd_bypass_sqli_protection_vuln**'
-* '**ProFTPd_cpu_consumption_vuln**'
-* '**ProFTPd_directory_traversal_vuln**'
-* '**ProFTPd_exec_arbitary_vuln**'
-* '**ProFTPd_heap_overflow_vuln**'
-* '**ProFTPd_integer_overflow_vuln**'
-* '**ProFTPd_memory_leak_vuln**'
-* '**ProFTPd_restriction_bypass_vuln**'
-* '**self_signed_certificate_vuln**' -check SSL for self-signed certificate
+* '**ProFTPd_bypass_sqli_protection_vuln**' - check ProFTPd for CVE-2009-0543
+* '**ProFTPd_cpu_consumption_vuln**' - check ProFTPd for CVE-2008-7265
+* '**ProFTPd_directory_traversal_vuln**' - check ProFTPd for CVE-2010-3867
+* '**ProFTPd_exec_arbitary_vuln**' - check ProFTPd for CVE-2011-4130
+* '**ProFTPd_heap_overflow_vuln**' - check ProFTPd for CVE-2010-4652
+* '**ProFTPd_integer_overflow_vuln**' - check ProFTPd for CVE-2011-1137
+* '**ProFTPd_memory_leak_vuln**' - check ProFTPd for CVE-2001-0136
+* '**ProFTPd_restriction_bypass_vuln**' - check ProFTPd for CVE-2009-3639
+* '**self_signed_certificate_vuln**' - check for self-signed SSL certificate
 * '**server_version_vuln**' - check if the web server is leaking server banner in 'Server' response header
 * '**ssl_certificate_expired_vuln**' - check if SSL certificate has expired 
 * '**weak_signature_algorithm_vuln**'- check if SSL certificate is signed using SHA-1
@@ -61,7 +61,7 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 
 ## Brute Force modules
 
-* '**ftp_brute**',
+* '**ftp_brute**' 
 * '**http_basic_auth_brute**'
 * '**http_form_brute**',
 * '**http_ntlm_brute**'
@@ -69,4 +69,3 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 * '**ssh_brute**',
 * '**telnet_brute**'
 * '**wp_xmlrpc_brute**'
-* '**wp_xmlrpc_bruteforce_vuln**'
