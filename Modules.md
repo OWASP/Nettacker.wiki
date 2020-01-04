@@ -28,11 +28,11 @@ Nettacker Modules can be of type Scan (scan for something), Vuln (check for some
 
 ## Vuln Modules
 
-* '**apache_struts_vuln**'
-* '**Bftpd_double_free_vuln**'
-* '**Bftpd_memory_leak_vuln**'
-* '**Bftpd_parsecmd_overflow_vuln**'
-* '**Bftpd_remote_dos_vuln**'
+* '**apache_struts_vuln**' - check for CVE-2017-5638
+* '**Bftpd_double_free_vuln**' - check for CVE-2007-2010
+* '**Bftpd_memory_leak_vuln**' - check for CVE-2017-16892
+* '**Bftpd_parsecmd_overflow_vuln**'- check for CVE-2007-2051
+* '**Bftpd_remote_dos_vuln**' - check for CVE-2009-4593
 * '**CCS_injection_vuln**'
 * '**clickjacking_vuln**'
 * '**content_security_policy_vuln**'
