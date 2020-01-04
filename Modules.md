@@ -10,7 +10,7 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 * '**drupal_modules_scan**' - Scan the target for popular Drupal modules
 * '**drupal_theme_scan**' - Scan the target for popular Drupal themes
 * '**drupal_version_scan**' - Scan the target and identify the Drupal version
-* '**icmp_scan**' - Ping the target and log the response if it responds. Useful for checking pingable hosts
+* '**icmp_scan**' - Ping the target and log the response time if it responds.
 * '**joomla_template_scan**' - Scan the target for Joomla templates (identify Joomla sites)
 * '**joomla_user_enum_scan**' - Scan the target and enumerate Joomla users
 * '**joomla_version_scan**' - Scan the target and identify the Joomla version
@@ -61,11 +61,13 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 
 ## Brute Force modules
 
-* '**ftp_brute**' 
-* '**http_basic_auth_brute**'
-* '**http_form_brute**',
-* '**http_ntlm_brute**'
-* '**smtp_brute**'
-* '**ssh_brute**',
-* '**telnet_brute**'
-* '**wp_xmlrpc_brute**'
+If no extra users/passwords parameters are specified the following default usernames will be used or brute force checks: ["admin", "root", "test", "ftp", "anonymous", "user", "support", "1"] with the following passwords: ["admin", "root", "test", "ftp", "anonymous", "user", "1", "12345",123456", "124567", "12345678", "123456789", "1234567890", "admin1", "password!@#", "support", "1qaz2wsx", "qweasd", "qwerty", "!QAZ2wsx","password1", "1qazxcvbnm", "zxcvbnm", "iloveyou", "password", "p@ssw0rd","admin123", ""]
+
+* '**ftp_brute**' - try to brute force FTP users. 
+* '**http_basic_auth_brute**' - try to brute for HTTP Basic Auth users. 
+* '**http_form_brute**' - try to brute force using HTTP form - assuming that the form has 'username' and 'password' fields
+* '**http_ntlm_brute**' - try to brute force using NTML
+* '**smtp_brute**' - - try to brute force SMTP (ports ["25", "465", "587"])
+* '**ssh_brute**' - try to brute force SSH (port 22)
+* '**telnet_brute**' - try to brute force via telnet (port23) (expects "login" and "Password" prompt)
+* '**wp_xmlrpc_brute**' - try to brute force Wordpress users using XMLRPC and wp.getUsersBlogs method
