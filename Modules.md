@@ -37,6 +37,7 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 * '**Bftpd_parsecmd_overflow_vuln**'- check bftpd for CVE-2007-2051
 * '**Bftpd_remote_dos_vuln**' - check bftpd for CVE-2009-4593
 * '**CCS_injection_vuln**' - check SSL for Change Cipher Spec (CCS Injection) CVE-2014-0224
+* '**citrix_cve_2019_19781_vuln**' - check the target for Citrix CVE-2019-19781 vulnerability 
 * '**clickjacking_vuln**' - check the web server for missing 'X-Frame-Options' header (clickjacking protection)
 * '**content_security_policy_vuln**' - check the web server for missing 'Content-Security-Policy' header
 * '**content_type_options_vuln**' - check the web server for missing 'X-Content-Type-Options'=nosniff header
