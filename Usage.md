@@ -63,7 +63,7 @@ Engine:
   -V, --version         show software version
   -c, --update          check for update
   -o LOG_IN_FILE, --output LOG_IN_FILE
-                        save all logs in file (results.txt, results.html,
+                        save all logs in file (results.txt, results.csv, results.html,
                         results.json)
   --graph GRAPH_FLAG    build a graph of all activities and information, you
                         must use HTML output. available graphs:
