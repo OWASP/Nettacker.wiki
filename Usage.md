@@ -18,23 +18,20 @@ By using the `--help`/`-h` switch you can read the help menu in the CLI:
 * Note: This example may not reflect the latest version.
 
 ```
-
-
-
-   ______          __      _____ _____
-  / __ \ \        / /\    / ____|  __ \
+   ______          __      _____ _____  
+  / __ \ \        / /\    / ____|  __ \ 
  | |  | \ \  /\  / /  \  | (___ | |__) |
- | |  | |\ \/  \/ / /\ \  \___ \|  ___/
- | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1  
   \____/   \/  \/_/    \_\_____/|_|     SAME
-                          _   _      _   _             _
-                         | \ | |    | | | |           | |
-  github.com/viraintel   |  \| | ___| |_| |_ __ _  ___| | _____ _ __
+                          _   _      _   _             _            
+                         | \ | |    | | | |           | |            
+  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
   owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
-  viraintel.com          | |\  |  __/ |_| || (_| | (__|   <  __/ |
-                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|
-
-
+  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
+                                               
+    
 
 usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                  [--graph GRAPH_FLAG] [-h] [-W] [--profile PROFILE]
@@ -50,29 +47,31 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                  [--api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS]
                  [--api-access-log]
                  [--api-access-log-filename API_ACCESS_LOG_FILENAME]
+                 [--api-cert API_CERT] [--api-cert-key API_CERT_KEY]
 
 Engine:
   Engine input options
 
   -L LANGUAGE, --language LANGUAGE
-                        select a language ['el', 'fr', 'en', 'nl', 'ps', 'tr',
-                        'de', 'ko', 'it', 'ja', 'fa', 'hy', 'ar', 'zh-cn',
-                        'vi', 'ru', 'hi', 'ur', 'id', 'es']
+                        select a language ['ru', 'fr', 'hy', 'nl', 'zh-cn',
+                        'ko', 'de', 'tr', 'it', 'iw', 'id', 'fa', 'hi', 'en',
+                        'vi', 'el', 'ur', 'ar', 'ja', 'es', 'ps']
   -v VERBOSE_LEVEL, --verbose VERBOSE_LEVEL
                         verbose mode level (0-5) (default 0)
   -V, --version         show software version
   -c, --update          check for update
   -o LOG_IN_FILE, --output LOG_IN_FILE
-                        save all logs in file (results.txt, results.csv, results.html,
-                        results.json)
+                        save all logs in file (results.txt, results.csv,
+                        results.html, results.json)
   --graph GRAPH_FLAG    build a graph of all activities and information, you
                         must use HTML output. available graphs:
-                        ['d3_tree_v1_graph', 'd3_tree_v2_graph',
-                        'jit_circle_v1_graph']
+                        ['jit_circle_v1_graph', 'd3_tree_v1_graph',
+                        'd3_tree_v2_graph']
   -h, --help            Show Nettacker Help Menu
   -W, --wizard          start wizard mode
-  --profile PROFILE     select profile ['info', 'scan', 'vulnerability',
-                        'brute', 'vuln', 'information_gathering', 'all']
+  --profile PROFILE     select profile ['info', 'vuln', 'joomla', 'wordpress',
+                        'scan', 'vulnerability', 'information_gathering',
+                        'wp', 'brute', 'all']
 
 Target:
   Target input options
@@ -86,73 +85,79 @@ Method:
   Scan method options
 
   -m SCAN_METHOD, --method SCAN_METHOD
-                        choose scan method ['ftp_brute',
-                        'http_basic_auth_brute', 'http_form_brute',
-                        'http_ntlm_brute', 'smtp_brute', 'ssh_brute',
-                        'telnet_brute', 'wp_xmlrpc_brute', 'admin_scan',
-                        'cms_detection_scan', 'dir_scan', 'icmp_scan',
-                        'joomla_template_scan', 'joomla_version_scan',
-                        'pma_scan', 'port_scan', 'sender_policy_scan',
-                        'subdomain_scan', 'viewdns_reverse_ip_lookup_scan',
-                        'wappalyzer_scan', 'wordpress_version_scan',
-                        'wp_plugin_scan', 'wp_theme_scan',
-                        'wp_timthumbs_scan', 'wp_user_enum_scan',
-                        'apache_struts_vuln', 'Bftpd_double_free_vuln',
-                        'Bftpd_memory_leak_vuln',
-                        'Bftpd_parsecmd_overflow_vuln',
-                        'Bftpd_remote_dos_vuln', 'CCS_injection_vuln',
-                        'clickjacking_vuln', 'content_security_policy_vuln',
-                        'content_type_options_vuln', 'heartbleed_vuln',
-                        'http_cors_vuln', 'options_method_enabled_vuln',
+                        choose scan method ['content_type_options_vuln',
+                        'Bftpd_remote_dos_vuln',
                         'ProFTPd_bypass_sqli_protection_vuln',
-                        'ProFTPd_cpu_consumption_vuln',
-                        'ProFTPd_directory_traversal_vuln',
-                        'ProFTPd_exec_arbitary_vuln',
+                        'content_security_policy_vuln', 'CCS_injection_vuln',
+                        'clickjacking_vuln', 'server_version_vuln',
+                        'ProFTPd_memory_leak_vuln', 'xdebug_rce_vuln',
+                        'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
+                        'x_powered_by_vuln', 'apache_struts_vuln',
+                        'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
+                        'self_signed_certificate_vuln',
+                        'citrix_cve_2019_19781_vuln',
+                        'Bftpd_double_free_vuln',
+                        'weak_signature_algorithm_vuln',
+                        'ssl_certificate_expired_vuln',
+                        'wordpress_dos_cve_2018_6389_vuln',
+                        'ProFTPd_restriction_bypass_vuln',
+                        'wp_xmlrpc_bruteforce_vuln',
                         'ProFTPd_heap_overflow_vuln',
                         'ProFTPd_integer_overflow_vuln',
-                        'ProFTPd_memory_leak_vuln',
-                        'ProFTPd_restriction_bypass_vuln',
-                        'self_signed_certificate_vuln', 'server_version_vuln',
-                        'ssl_certificate_expired_vuln',
-                        'weak_signature_algorithm_vuln',
-                        'wordpress_dos_cve_2018_6389_vuln',
-                        'wp_xmlrpc_bruteforce_vuln',
-                        'wp_xmlrpc_pingback_vuln', 'XSS_protection_vuln',
-                        'x_powered_by_vuln', 'all']
+                        'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
+                        'Bftpd_memory_leak_vuln',
+                        'options_method_enabled_vuln',
+                        'wp_xmlrpc_pingback_vuln',
+                        'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
+                        'ftp_brute', 'http_basic_auth_brute', 'smtp_brute',
+                        'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
+                        'http_form_brute', 'joomla_template_scan',
+                        'wp_theme_scan', 'wp_timthumbs_scan', 'pma_scan',
+                        'joomla_user_enum_scan', 'drupal_theme_scan',
+                        'viewdns_reverse_ip_lookup_scan',
+                        'joomla_version_scan', 'wordpress_version_scan',
+                        'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
+                        'dir_scan', 'port_scan', 'wappalyzer_scan',
+                        'subdomain_scan', 'wp_user_enum_scan',
+                        'cms_detection_scan', 'admin_scan',
+                        'drupal_modules_scan', 'sender_policy_scan', 'all']
   -x EXCLUDE_METHOD, --exclude EXCLUDE_METHOD
-                        choose scan method to exclude ['ftp_brute',
-                        'http_basic_auth_brute', 'http_form_brute',
-                        'http_ntlm_brute', 'smtp_brute', 'ssh_brute',
-                        'telnet_brute', 'wp_xmlrpc_brute', 'admin_scan',
-                        'cms_detection_scan', 'dir_scan', 'icmp_scan',
-                        'joomla_template_scan', 'joomla_version_scan',
-                        'pma_scan', 'port_scan', 'sender_policy_scan',
-                        'subdomain_scan', 'viewdns_reverse_ip_lookup_scan',
-                        'wappalyzer_scan', 'wordpress_version_scan',
-                        'wp_plugin_scan', 'wp_theme_scan',
-                        'wp_timthumbs_scan', 'wp_user_enum_scan',
-                        'apache_struts_vuln', 'Bftpd_double_free_vuln',
-                        'Bftpd_memory_leak_vuln',
-                        'Bftpd_parsecmd_overflow_vuln',
-                        'Bftpd_remote_dos_vuln', 'CCS_injection_vuln',
-                        'clickjacking_vuln', 'content_security_policy_vuln',
-                        'content_type_options_vuln', 'heartbleed_vuln',
-                        'http_cors_vuln', 'options_method_enabled_vuln',
+                        choose scan method to exclude
+                        ['content_type_options_vuln', 'Bftpd_remote_dos_vuln',
                         'ProFTPd_bypass_sqli_protection_vuln',
-                        'ProFTPd_cpu_consumption_vuln',
-                        'ProFTPd_directory_traversal_vuln',
-                        'ProFTPd_exec_arbitary_vuln',
+                        'content_security_policy_vuln', 'CCS_injection_vuln',
+                        'clickjacking_vuln', 'server_version_vuln',
+                        'ProFTPd_memory_leak_vuln', 'xdebug_rce_vuln',
+                        'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
+                        'x_powered_by_vuln', 'apache_struts_vuln',
+                        'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
+                        'self_signed_certificate_vuln',
+                        'citrix_cve_2019_19781_vuln',
+                        'Bftpd_double_free_vuln',
+                        'weak_signature_algorithm_vuln',
+                        'ssl_certificate_expired_vuln',
+                        'wordpress_dos_cve_2018_6389_vuln',
+                        'ProFTPd_restriction_bypass_vuln',
+                        'wp_xmlrpc_bruteforce_vuln',
                         'ProFTPd_heap_overflow_vuln',
                         'ProFTPd_integer_overflow_vuln',
-                        'ProFTPd_memory_leak_vuln',
-                        'ProFTPd_restriction_bypass_vuln',
-                        'self_signed_certificate_vuln', 'server_version_vuln',
-                        'ssl_certificate_expired_vuln',
-                        'weak_signature_algorithm_vuln',
-                        'wordpress_dos_cve_2018_6389_vuln',
-                        'wp_xmlrpc_bruteforce_vuln',
-                        'wp_xmlrpc_pingback_vuln', 'XSS_protection_vuln',
-                        'x_powered_by_vuln']
+                        'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
+                        'Bftpd_memory_leak_vuln',
+                        'options_method_enabled_vuln',
+                        'wp_xmlrpc_pingback_vuln',
+                        'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
+                        'ftp_brute', 'http_basic_auth_brute', 'smtp_brute',
+                        'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
+                        'http_form_brute', 'joomla_template_scan',
+                        'wp_theme_scan', 'wp_timthumbs_scan', 'pma_scan',
+                        'joomla_user_enum_scan', 'drupal_theme_scan',
+                        'viewdns_reverse_ip_lookup_scan',
+                        'joomla_version_scan', 'wordpress_version_scan',
+                        'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
+                        'dir_scan', 'port_scan', 'wappalyzer_scan',
+                        'subdomain_scan', 'wp_user_enum_scan',
+                        'cms_detection_scan', 'admin_scan',
+                        'drupal_modules_scan', 'sender_policy_scan']
   -u USERS, --usernames USERS
                         username(s) list, separate with ","
   -U USERS_LIST, --users-list USERS_LIST
@@ -164,7 +169,7 @@ Method:
   -g PORTS, --ports PORTS
                         port(s) list, separate with ","
   -T TIMEOUT_SEC, --timeout TIMEOUT_SEC
-                        read passwords(s) from file
+                        read password(s) from file
   -w TIME_SLEEP, --time-sleep TIME_SLEEP
                         time to sleep between each request
   -r, --range           scan all IPs in the range
@@ -206,6 +211,9 @@ API:
   --api-access-log      generate API access log
   --api-access-log-filename API_ACCESS_LOG_FILENAME
                         API access log filename
+  --api-cert API_CERT   API CERTIFICATE
+  --api-cert-key API_CERT_KEY
+                        API CERTIFICATE Key
 
 
 Please read license and agreements https://github.com/zdresearch/OWASP-Nettacker
@@ -223,8 +231,6 @@ The `-L` is the language flag and in this case sets the output language to Farsi
 ```
 $ python nettacker.py --help -L fa
 
-
-    
    ______          __      _____ _____  
   / __ \ \        / /\    / ____|  __ \ 
  | |  | \ \  /\  / /  \  | (___ | |__) |
@@ -233,12 +239,13 @@ $ python nettacker.py --help -L fa
   \____/   \/  \/_/    \_\_____/|_|     SAME
                           _   _      _   _             _            
                          | \ | |    | | | |           | |            
-  github.com/viraintel   |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
+  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
   owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
-  viraintel.com          | |\  |  __/ |_| || (_| | (__|   <  __/ |   
+  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
                          |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
                                                
     
+
 usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                  [--graph GRAPH_FLAG] [-h] [-W] [--profile PROFILE]
                  [-i TARGETS] [-l TARGETS_LIST] [-m SCAN_METHOD]
@@ -247,12 +254,21 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                  [-r] [-s] [-t THREAD_NUMBER] [-M THREAD_NUMBER_HOST]
                  [-R SOCKS_PROXY] [--retries RETRIES] [--ping-before-scan]
                  [--method-args METHODS_ARGS] [--method-args-list]
+                 [--start-api] [--api-host API_HOST] [--api-port API_PORT]
+                 [--api-debug-mode] [--api-access-key API_ACCESS_KEY]
+                 [--api-client-white-list]
+                 [--api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS]
+                 [--api-access-log]
+                 [--api-access-log-filename API_ACCESS_LOG_FILENAME]
+                 [--api-cert API_CERT] [--api-cert-key API_CERT_KEY]
+
 انجین:
   گزینه های ورودی انجین
+
   -L LANGUAGE, --language LANGUAGE
-                        لطفا یک زبان انتخاب کنید ['el', 'fr', 'en', 'nl',
-                        'ps', 'tr', 'de', 'ko', 'it', 'ja', 'fa', 'hy', 'ar',
-                        'zh-cn', 'vi', 'ru', 'hi', 'ur', 'id', 'es']
+                        یک زبان انتخاب کنید ['ru', 'fr', 'hy', 'nl', 'zh-cn',
+                        'ko', 'de', 'tr', 'it', 'iw', 'id', 'fa', 'hi', 'en',
+                        'vi', 'el', 'ur', 'ar', 'ja', 'es', 'ps']
   -v VERBOSE_LEVEL, --verbose VERBOSE_LEVEL
                         سطح حالت پرگویی (0-5) (پیشفرض 0)
   -V, --version         نمایش ورژن نرم افزار
@@ -262,31 +278,99 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                         results.json)
   --graph GRAPH_FLAG    ساخت گراف از همه فعالیت ها و اطلاعات، شما باید از
                         خروجی HTML استفاده کنید. گراف های در دسترس:
-                        ['d3_tree_v1_graph', 'd3_tree_v2_graph',
-                        'jit_circle_v1_graph']
-  -h, --help            نشان دادن منوی راهنمای Nettacker
+                        ['jit_circle_v1_graph', 'd3_tree_v1_graph',
+                        'd3_tree_v2_graph']
+  -h, --help            نشان دادن منوی کمک Nettacker
   -W, --wizard          شروع به حالت ویزارد مود
-  --profile PROFILE     انتخاب پروفایل ['vulnerabilities',
-                        'information_gathering', 'all']
+  --profile PROFILE     انتخاب پروفایل ['info', 'vuln', 'joomla', 'wordpress',
+                        'scan', 'vulnerability', 'information_gathering',
+                        'wp', 'brute', 'all']
+
 هدف:
   گزینه های ورودی هدف
+
   -i TARGETS, --targets TARGETS
                         لیست هدف (ها)، با "," جدا کنید
   -l TARGETS_LIST, --targets-list TARGETS_LIST
                         خواندن هدف (ها) از فایل
-Method:
+
+متود:
   گزینه های متود های اسکن
+
   -m SCAN_METHOD, --method SCAN_METHOD
-                        متود اسکن را انتخاب کنید ['ftp_brute', 'smtp_brute',
-                        'ssh_brute', 'dir_scan', 'subdomain_scan',
-                        'tcp_connect_port_scan',
-                        'viewdns_reverse_ip_lookup_scan', 'heartbleed_vuln',
-                        'all']
+                        متود اسکن را انتخاب کنید ['content_type_options_vuln',
+                        'Bftpd_remote_dos_vuln',
+                        'ProFTPd_bypass_sqli_protection_vuln',
+                        'content_security_policy_vuln', 'CCS_injection_vuln',
+                        'clickjacking_vuln', 'server_version_vuln',
+                        'ProFTPd_memory_leak_vuln', 'xdebug_rce_vuln',
+                        'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
+                        'x_powered_by_vuln', 'apache_struts_vuln',
+                        'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
+                        'self_signed_certificate_vuln',
+                        'citrix_cve_2019_19781_vuln',
+                        'Bftpd_double_free_vuln',
+                        'weak_signature_algorithm_vuln',
+                        'ssl_certificate_expired_vuln',
+                        'wordpress_dos_cve_2018_6389_vuln',
+                        'ProFTPd_restriction_bypass_vuln',
+                        'wp_xmlrpc_bruteforce_vuln',
+                        'ProFTPd_heap_overflow_vuln',
+                        'ProFTPd_integer_overflow_vuln',
+                        'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
+                        'Bftpd_memory_leak_vuln',
+                        'options_method_enabled_vuln',
+                        'wp_xmlrpc_pingback_vuln',
+                        'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
+                        'ftp_brute', 'http_basic_auth_brute', 'smtp_brute',
+                        'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
+                        'http_form_brute', 'joomla_template_scan',
+                        'wp_theme_scan', 'wp_timthumbs_scan', 'pma_scan',
+                        'joomla_user_enum_scan', 'drupal_theme_scan',
+                        'viewdns_reverse_ip_lookup_scan',
+                        'joomla_version_scan', 'wordpress_version_scan',
+                        'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
+                        'dir_scan', 'port_scan', 'wappalyzer_scan',
+                        'subdomain_scan', 'wp_user_enum_scan',
+                        'cms_detection_scan', 'admin_scan',
+                        'drupal_modules_scan', 'sender_policy_scan', 'all']
   -x EXCLUDE_METHOD, --exclude EXCLUDE_METHOD
-                        انتخاب متود اسکن استثنا ['ftp_brute', 'smtp_brute',
-                        'ssh_brute', 'dir_scan', 'subdomain_scan',
-                        'tcp_connect_port_scan',
-                        'viewdns_reverse_ip_lookup_scan', 'heartbleed_vuln']
+                        انتخاب متود اسکن استثنا ['content_type_options_vuln',
+                        'Bftpd_remote_dos_vuln',
+                        'ProFTPd_bypass_sqli_protection_vuln',
+                        'content_security_policy_vuln', 'CCS_injection_vuln',
+                        'clickjacking_vuln', 'server_version_vuln',
+                        'ProFTPd_memory_leak_vuln', 'xdebug_rce_vuln',
+                        'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
+                        'x_powered_by_vuln', 'apache_struts_vuln',
+                        'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
+                        'self_signed_certificate_vuln',
+                        'citrix_cve_2019_19781_vuln',
+                        'Bftpd_double_free_vuln',
+                        'weak_signature_algorithm_vuln',
+                        'ssl_certificate_expired_vuln',
+                        'wordpress_dos_cve_2018_6389_vuln',
+                        'ProFTPd_restriction_bypass_vuln',
+                        'wp_xmlrpc_bruteforce_vuln',
+                        'ProFTPd_heap_overflow_vuln',
+                        'ProFTPd_integer_overflow_vuln',
+                        'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
+                        'Bftpd_memory_leak_vuln',
+                        'options_method_enabled_vuln',
+                        'wp_xmlrpc_pingback_vuln',
+                        'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
+                        'ftp_brute', 'http_basic_auth_brute', 'smtp_brute',
+                        'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
+                        'http_form_brute', 'joomla_template_scan',
+                        'wp_theme_scan', 'wp_timthumbs_scan', 'pma_scan',
+                        'joomla_user_enum_scan', 'drupal_theme_scan',
+                        'viewdns_reverse_ip_lookup_scan',
+                        'joomla_version_scan', 'wordpress_version_scan',
+                        'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
+                        'dir_scan', 'port_scan', 'wappalyzer_scan',
+                        'subdomain_scan', 'wp_user_enum_scan',
+                        'cms_detection_scan', 'admin_scan',
+                        'drupal_modules_scan', 'sender_policy_scan']
   -u USERS, --usernames USERS
                         لیست نام کاربری (ها)، با "," جدا شود
   -U USERS_LIST, --users-list USERS_LIST
@@ -301,8 +385,8 @@ Method:
                         خواندن کلمه عبور (ها) از فایل
   -w TIME_SLEEP, --time-sleep TIME_SLEEP
                         زمان مکث بین هر درخواست
-  -r, --range           اسکن کل آی پی ها در رنج
-  -s, --sub-domains     یافتن و اسکن کردن ساب دامین ها
+  -r, --range           اسکن تمام آی پی ها در رنج
+  -s, --sub-domains     پیدا کردن و اسکن کردن ساب دامین ها
   -t THREAD_NUMBER, --thread-connection THREAD_NUMBER
                         تعداد ریسه ها برای ارتباطات با یک هاست
   -M THREAD_NUMBER_HOST, --thread-hostscan THREAD_NUMBER_HOST
@@ -321,7 +405,31 @@ Method:
                         =test,admin&ftp_brute_passwds=read_from_file:/tmp/pass
                         .txt&ftp_brute_port=21"
   --method-args-list    لیست کردن کل args مربوط به متود ها
-لطفا مجوز و موافقت نامه را مطالعه فرمایید https://github.com/viraintel/OWASP-Nettacker
+
+API:
+  API گزینه های
+
+  --start-api           شروع سرویس API
+  --api-host API_HOST   آدرس هاست API
+  --api-port API_PORT   شماره درگاه API
+  --api-debug-mode      حالت اشکال زدایی API
+  --api-access-key API_ACCESS_KEY
+                        کلید دسترسی API
+  --api-client-white-list
+                        اجازه دادن فقط به لیست سفید هاست ها برای ارتباط با API
+  --api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS
+                        تعریف کردن لیست سفید، با "," جدا کنید (مثال:
+                        127.0.0.1, 192.168.1.1/24, 10.0.0.1-10.0.0.255)
+  --api-access-log      تولید لیست دسترسی به API
+  --api-access-log-filename API_ACCESS_LOG_FILENAME
+                        اسم فایل لیست دسترسی به API
+  --api-cert API_CERT   API CERTIFICATE
+  --api-cert-key API_CERT_KEY
+                        API CERTIFICATE Key
+
+
+لطفا مجوز و موافقت نامه را مطالعه فرمایید https://github.com/zdresearch/OWASP-Nettacker
+
 ```
 
 ***
@@ -540,26 +648,35 @@ def get_config():
 # API and WebUI
 API and WebUI are new interfaces through which you can send your commands to Nettacker. Technically WebUI was developed based on the present API to demonstrate an example of the current API and can be used as another easier interface. To start using this feature, simply run `python nettacker.py --start-api`.
 ```
-
-   ______          __      _____ _____
-  / __ \ \        / /\    / ____|  __ \
+   ______          __      _____ _____  
+  / __ \ \        / /\    / ____|  __ \ 
  | |  | \ \  /\  / /  \  | (___ | |__) |
- | |  | |\ \/  \/ / /\ \  \___ \|  ___/
- | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1  
   \____/   \/  \/_/    \_\_____/|_|     SAME
-                          _   _      _   _             _
-                         | \ | |    | | | |           | |
-  github.com/viraintel   |  \| | ___| |_| |_ __ _  ___| | _____ _ __
+                          _   _      _   _             _            
+                         | \ | |    | | | |           | |            
+  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
   owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
-  viraintel.com          | |\  |  __/ |_| || (_| | (__|   <  __/ |
-                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|
+  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
+                                               
+    
 
-
-
- * API Key: 203c113633fdd806d0316fdcb09f9daf
- * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+ * API Key: ec5e067581f29a28d8c8bbfc6e548f02
+ * Serving Flask app "api.engine" (lazy loading)
+ * Environment: production
+   WARNING: This is a development server. Do not use it in a production deployment.
+   Use a production WSGI server instead.
+ * Debug mode: off
+ * Running on https://127.0.0.1:5000/ (Press CTRL+C to quit)
 
 ```
+
+As you can see, the API key will be a random MD5 hash every time you run the API. You don't need to set the key.
+You can also add your own SSL certificate and the key to run the API on an https connection.
+
+```python nettacker.py --start-api --api-cert ~/cert.crt --api-cert-key ~/key.pem```
 
 You can modify the default API config by editing the `core.config.py`.
 
@@ -584,11 +701,8 @@ def _api_config():
             "enabled": False,
             "filename": "nettacker_api_access.log"
         },
-        "api_db_name": _paths()["home_path"] + "/database.sqlite3"
     }
 ```
-As you can see, the API key will be a random MD5 hash every time you run the API. You don't need to set the key. 
-
 
 ## API Options
 ```
@@ -606,11 +720,16 @@ As you can see, the API key will be a random MD5 hash every time you run the API
   --api-access-log      generate API access log
   --api-access-log-filename API_ACCESS_LOG_FILENAME
                         API access log filename
+  --api-cert API_CERT   API CERTIFICATE
+  --api-cert-key API_CERT_KEY
+                        API CERTIFICATE Key
+
 ```
 
 ## API Examples
 
 ```
+python nettacker.py --start-api --api-cert ~/cert.crt --api-cert-key ~/key.pem
 python nettacker.py --start-api --api-access-key mysecretkey
 python nettacker.py --start-api --api-client-white-list
 python nettacker.py --start-api --api-client-white-list --api-client-white-list-ips 127.0.0.1,192.168.0.1/24,10.0.0.1-10.0.0.255
@@ -624,7 +743,7 @@ python nettacker.py --start-api --api-access-log --api-port 8080 --api-debug-mod
 
 * For further information on how to use the RESTful API please visit the [API page](https://github.com/zdresearch/OWASP-Nettacker/wiki/API).
 
-![](https://user-images.githubusercontent.com/7676267/39006688-118f7f0c-4419-11e8-874a-c417f0bd9081.gif)
+![](https://github.com/aman566/DiceGameJS/blob/master/Screencast-from-Tuesday-09-June-2020-02-32-32-IST-_online-video-cutter.com_.gif)
 
 # Database
 OWASP Nettacker, currently supports two databases:
