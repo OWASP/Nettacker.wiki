@@ -113,8 +113,8 @@ Method:
                         'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
                         'http_form_brute', 'joomla_template_scan',
                         'wp_theme_scan', 'wp_timthumbs_scan', 'pma_scan',
-                        'joomla_user_enum_scan', 'drupal_theme_scan',
-                        'viewdns_reverse_ip_lookup_scan',
+                        'shodan_scan', 'joomla_user_enum_scan',
+                        'drupal_theme_scan', 'viewdns_reverse_ip_lookup_scan',
                         'joomla_version_scan', 'wordpress_version_scan',
                         'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
                         'dir_scan', 'port_scan', 'wappalyzer_scan',
@@ -150,8 +150,8 @@ Method:
                         'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
                         'http_form_brute', 'joomla_template_scan',
                         'wp_theme_scan', 'wp_timthumbs_scan', 'pma_scan',
-                        'joomla_user_enum_scan', 'drupal_theme_scan',
-                        'viewdns_reverse_ip_lookup_scan',
+                        'shodan_scan', 'joomla_user_enum_scan',
+                        'drupal_theme_scan', 'viewdns_reverse_ip_lookup_scan',
                         'joomla_version_scan', 'wordpress_version_scan',
                         'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
                         'dir_scan', 'port_scan', 'wappalyzer_scan',
@@ -214,6 +214,8 @@ API:
   --api-cert API_CERT   API CERTIFICATE
   --api-cert-key API_CERT_KEY
                         API CERTIFICATE Key
+
+[X] Cannot specify the target(s)
 
 
 Please read license and agreements https://github.com/zdresearch/OWASP-Nettacker
@@ -326,8 +328,8 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                         'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
                         'http_form_brute', 'joomla_template_scan',
                         'wp_theme_scan', 'wp_timthumbs_scan', 'pma_scan',
-                        'joomla_user_enum_scan', 'drupal_theme_scan',
-                        'viewdns_reverse_ip_lookup_scan',
+                        'shodan_scan', 'joomla_user_enum_scan',
+                        'drupal_theme_scan', 'viewdns_reverse_ip_lookup_scan',
                         'joomla_version_scan', 'wordpress_version_scan',
                         'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
                         'dir_scan', 'port_scan', 'wappalyzer_scan',
@@ -363,8 +365,8 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                         'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
                         'http_form_brute', 'joomla_template_scan',
                         'wp_theme_scan', 'wp_timthumbs_scan', 'pma_scan',
-                        'joomla_user_enum_scan', 'drupal_theme_scan',
-                        'viewdns_reverse_ip_lookup_scan',
+                        'shodan_scan', 'joomla_user_enum_scan',
+                        'drupal_theme_scan', 'viewdns_reverse_ip_lookup_scan',
                         'joomla_version_scan', 'wordpress_version_scan',
                         'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
                         'dir_scan', 'port_scan', 'wappalyzer_scan',
@@ -429,7 +431,6 @@ API:
 
 
 لطفا مجوز و موافقت نامه را مطالعه فرمایید https://github.com/zdresearch/OWASP-Nettacker
-
 ```
 
 ***
@@ -481,6 +482,33 @@ python nettacker.py -i nettackerwebsiteblabla.com,owasp.org,192.168.1.1 -s -r -m
 ```
 python nettacker.py -i 192.168.1.1/24 -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt -v 1
 ```
+### Using Shodan:
+The shodan scan module searches for domain Name, IP, CIDR.
+The shodan scan modules includes the following extraction: [ip+port,Data upto 200 bytes,Country name,Organisation name,cpe values,hostname, if any,CVEs and their cvss score].
+
+Explanation of the working of shodan_scan module:
+This module will run by adding extra switch --method-args.
+```
+python nettacker.py -i pintasuper.com -m shodan_scan --method-args "shodan_api_key=XXX&shodan_query_override=country:in port:6443"
+```
+In the above example the nettacker will find all the open kubernetes services in india.
+
+If no shodan_query_override is given in the --method-args option then shodan will run on -i switch's target.
+For ex:
+```
+python nettacker.py -i pintasuper.com -m shodan_scan --method-args "shodan_api_key=XXX"
+```
+In case of CIDR, Ex:
+```
+python nettacker.py -i 10.0.0.0/8 -m shodan_scan --method-args "shodan_api_key=XXX&shodan_query_override=country:in port:8080"
+```
+The above command will search for all tomacat servers running in india in the CIDR range of 10.0.0.0/8
+In the above commands you can change the **shodan_query_override** value to the query you want to search in the Shodan Database. Ex:
+`shodan_query_override=access-control-allow-origin`
+`shodan_query_override=Server:Apache`
+The results in nettacker will vary according to the given API(Different shodan API plans will differ the results in nettacker).
+
+
 
 * Use `*` pattern for selecting modules
 
@@ -556,29 +584,81 @@ python nettacker.py --method-args-list
 
 
 
-   ______          __      _____ _____
-  / __ \ \        / /\    / ____|  __ \
+   ______          __      _____ _____  
+  / __ \ \        / /\    / ____|  __ \ 
  | |  | \ \  /\  / /  \  | (___ | |__) |
- | |  | |\ \/  \/ / /\ \  \___ \|  ___/
- | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1  
   \____/   \/  \/_/    \_\_____/|_|     SAME
-                          _   _      _   _             _
-                         | \ | |    | | | |           | |
-  github.com/viraintel   |  \| | ___| |_| |_ __ _  ___| | _____ _ __
+                          _   _      _   _             _            
+                         | \ | |    | | | |           | |            
+  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
   owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
-  viraintel.com          | |\  |  __/ |_| || (_| | (__|   <  __/ |
-                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|
+  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
+                                               
+    
 
-
-
-[+] tcp_connect_port_scan --> tcp_connect_port_scan_ports
-[+] viewdns_reverse_ip_lookup_scan -->
-[+] dir_scan --> dir_scan_ports, dir_scan_random_agent, dir_scan_http_method, dir_scan_list
-[+] ssh_brute --> ssh_brute_users, ssh_brute_passwds, ssh_brute_ports
+[+] Bftpd_remote_dos_vuln --> bftpd_vuln_ports
+[+] drupal_theme_scan --> drupal_theme_ports
+[+] content_security_policy_vuln --> csp_vuln_ports
+[+] port_scan --> port_scan_ports, port_scan_stealth, udp_scan
+[+] icmp_scan --> 
+[+] CCS_injection_vuln --> CCS_injection_vuln_ports
 [+] smtp_brute --> smtp_brute_ports, smtp_brute_split_user_set_pass, smtp_brute_users, smtp_brute_split_user_set_pass_prefix, smtp_brute_passwds
-[+] subdomain_scan --> subdomain_scan_use_ptrarchive, subdomain_scan_use_comodo_crt, subdomain_scan_use_dnsdumpster, subdomain_scan_use_virustotal, subdomain_scan_use_netcraft, subdomain_scan_use_threatcrowd
+[+] ProFTPd_restriction_bypass_vuln --> Proftpd_vuln_ports
+[+] wp_xmlrpc_brute --> wp_users, wp_xmlrpc_brute_ports, wp_passwds
+[+] x_powered_by_vuln --> xpb_vuln_ports
 [+] heartbleed_vuln --> heartbleed_vuln_ports
+[+] ProFTPd_integer_overflow_vuln --> Proftpd_vuln_ports
+[+] admin_scan --> admin_scan_http_method, admin_scan_list, admin_scan_random_agent
+[+] drupal_modules_scan --> drupal_modules_ports
+[+] subdomain_scan --> subdomain_scan_use_ptrarchive, subdomain_scan_use_google_dig, subdomain_scan_use_cert_spotter, subdomain_scan_use_comodo_crt, subdomain_scan_use_dnsdumpster, subdomain_scan_use_virustotal, subdomain_scan_time_limit_seconds, subdomain_scan_use_netcraft, subdomain_scan_use_threatcrowd
+[+] sender_policy_scan --> joomla_version_ports
+[+] cms_detection_scan --> cms_detection_ports
+[+] ProFTPd_heap_overflow_vuln --> Proftpd_vuln_ports
+[+] joomla_template_scan --> joomla_template_ports
 [+] ftp_brute --> ftp_brute_users, ftp_brute_passwds, ftp_brute_ports
+[+] http_cors_vuln --> http_cors_vuln_ports
+[+] joomla_version_scan --> joomla_version_ports
+[+] server_version_vuln --> svd_vuln_ports
+[+] wp_plugin_scan --> wp_plugin_scan_http_method, wp_plugin_scan_random_agent
+[+] http_basic_auth_brute --> http_basic_auth_brute_ports, http_basic_auth_brute_users, http_basic_auth_brute_passwds
+[+] ssl_certificate_expired_vuln --> SSL_certificate_vuln_ports
+[+] telnet_brute --> telnet_brute_passwds, telnet_brute_ports, telnet_brute_users
+[+] ProFTPd_directory_traversal_vuln --> Proftpd_vuln_ports
+[+] ProFTPd_exec_arbitary_vuln --> Proftpd_vuln_ports
+[+] drupal_version_scan --> drupal_version_ports
+[+] wp_user_enum_scan --> wp_user_enum_ports
+[+] shodan_scan --> shodan_api_key, shodan_results, shodan_query_override
+[+] Bftpd_parsecmd_overflow_vuln --> bftpd_vuln_ports
+[+] XSS_protection_vuln --> xss_vuln_ports
+[+] wordpress_dos_cve_2018_6389_vuln --> wordpress_dos_cve_2018_6389_vuln_random_agent, wordpress_dos_cve_2018_6389_vuln_no_limit
+[+] content_type_options_vuln --> cto_vuln_ports
+[+] ssh_brute --> ssh_brute_users, ssh_brute_passwds, ssh_brute_ports
+[+] self_signed_certificate_vuln --> self_signed_vuln_ports
+[+] xdebug_rce_vuln --> xdebug_vuln_ports
+[+] http_form_brute --> http_form_brute_ports, http_form_brute_users, http_form_brute_passwds
+[+] ProFTPd_memory_leak_vuln --> Proftpd_vuln_ports
+[+] clickjacking_vuln --> clickjacking_vuln_ports
+[+] citrix_cve_2019_19781_vuln --> citrix_cve_2019_19781_vuln_ports
+[+] ProFTPd_bypass_sqli_protection_vuln --> Proftpd_vuln_ports
+[+] weak_signature_algorithm_vuln --> weak_encryption_vuln_ports
+[+] Bftpd_memory_leak_vuln --> bftpd_vuln_ports
+[+] wappalyzer_scan --> 
+[+] wp_xmlrpc_bruteforce_vuln --> xmlrpc_bruteforce_vuln_ports
+[+] wp_xmlrpc_pingback_vuln --> xmlrpc_pingback_vuln_ports
+[+] options_method_enabled_vuln --> ome_vuln_ports
+[+] pma_scan --> pma_scan_random_agent, pma_scan_http_method, pma_scan_list
+[+] joomla_user_enum_scan --> joomla_user_enum_ports
+[+] Bftpd_double_free_vuln --> bftpd_vuln_ports
+[+] wp_theme_scan --> wp_theme_scan_http_method, wp_theme_scan_random_agent
+[+] apache_struts_vuln --> struts_vuln_ports
+[+] wp_timthumbs_scan --> wp_timthumb_scan_random_agent, wp_timthumb_scan_http_method
+[+] dir_scan --> dir_scan_random_agent, dir_scan_http_method, dir_scan_list
+[+] wordpress_version_scan --> wordpress_version_ports
+[+] viewdns_reverse_ip_lookup_scan --> 
+[+] ProFTPd_cpu_consumption_vuln --> Proftpd_vuln_ports
 ```
 * and then use them.
 * Note: Don't use `-g` command in the command line if you want change ports.
