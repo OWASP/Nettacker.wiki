@@ -20,6 +20,7 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 * '**pma_scan**' - Scan the target for PHP MyAdmin presence
 * '**port_scan**' - Scan the target for open ports identifying the popular services using signatures (.e.g SSH on port 2222)
 * '**sender_policy_scan**' - Scan the target domains/subdomains for SPF policy settings
+* '**shodan_scan**' - Scan the target domains/subdomains/IP in Shodan. Put your Shodan API key i "shodan_api_key" method arg, "shodan_query_override" to run any Shodan query overriding the Nettacker target
 * '**subdomain_scan**' - Scan the target for subdomains (target must be a domain e.g. owasp.org)
 * '**viewdns_reverse_ip_lookup_scan**' - Identify which sites/domains are hosted on the target host using ViewDNS.info
 * '**wappalyzer_scan**' - Scan the target and try to identify the technologies and libraries used using Wappalyzer
@@ -41,6 +42,7 @@ OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check fo
 * '**clickjacking_vuln**' - check the web server for missing 'X-Frame-Options' header (clickjacking protection)
 * '**content_security_policy_vuln**' - check the web server for missing 'Content-Security-Policy' header
 * '**content_type_options_vuln**' - check the web server for missing 'X-Content-Type-Options'=nosniff header
+* '**f5_cve_2020_5902_vuln**' - check the target for F5 RCE CVE-2020-5902 vulnerability 
 * '**heartbleed_vuln**' - check SSL for Heartbleed vulnerability (CVE-2014-0160)
 * '**http_cors_vuln**' - check the web server for overly-permissive CORS (header 'Access-Control-Allow-Origin'=*)
 * '**options_method_enabled_vuln**' - check if OPTIONS method is enabled on the web server
