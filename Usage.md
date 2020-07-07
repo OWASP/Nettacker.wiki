@@ -467,6 +467,13 @@ python nettacker.py -i 192.168.1.1/24 -m all -x ssh_brute -t 10 -M 35 -g 20-100 
 ```
 python nettacker.py -i eng.uber.com -m whatcms_scan --method-args whatcms_api_key=XXXX
 ```
+* Finding CVE 2020-5902:
+```
+python nettacker.py -i <CIDR/IP/Domain> -m f5_cve_2020_5902
+python nettacker.py -l <List of IP/CIDR/Domain> -m f5_cve_2020_5902
+python nettacker.py -i <CIDR/IP/Domain> -m f5_cve_2020_5902 -s
+```
+
 * OWASP Nettacker can also scan subdomains by using this command: `-s`
 
 ```
