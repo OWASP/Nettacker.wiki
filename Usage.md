@@ -18,7 +18,7 @@ By using the `--help`/`-h` switch you can read the help menu in the CLI:
 * Note: This example may not reflect the latest version.
 
 ```
-    ______          __      _____ _____  
+   ______          __      _____ _____  
   / __ \ \        / /\    / ____|  __ \ 
  | |  | \ \  /\  / /  \  | (___ | |__) |
  | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
@@ -90,7 +90,8 @@ Method:
                         'ProFTPd_bypass_sqli_protection_vuln',
                         'content_security_policy_vuln', 'CCS_injection_vuln',
                         'clickjacking_vuln', 'server_version_vuln',
-                        'ProFTPd_memory_leak_vuln', 'xdebug_rce_vuln',
+                        'ProFTPd_memory_leak_vuln',
+                        'vbulletin_cve_2019_16759_vuln', 'xdebug_rce_vuln',
                         'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
                         'x_powered_by_vuln', 'apache_struts_vuln',
                         'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
@@ -105,7 +106,7 @@ Method:
                         'ProFTPd_heap_overflow_vuln',
                         'ProFTPd_integer_overflow_vuln',
                         'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
-                        'f5_cve_2020_5902_vuln','Bftpd_memory_leak_vuln',
+                        'f5_cve_2020_5902_vuln', 'Bftpd_memory_leak_vuln',
                         'options_method_enabled_vuln',
                         'wp_xmlrpc_pingback_vuln',
                         'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
@@ -127,7 +128,8 @@ Method:
                         'ProFTPd_bypass_sqli_protection_vuln',
                         'content_security_policy_vuln', 'CCS_injection_vuln',
                         'clickjacking_vuln', 'server_version_vuln',
-                        'ProFTPd_memory_leak_vuln', 'xdebug_rce_vuln',
+                        'ProFTPd_memory_leak_vuln',
+                        'vbulletin_cve_2019_16759_vuln', 'xdebug_rce_vuln',
                         'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
                         'x_powered_by_vuln', 'apache_struts_vuln',
                         'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
@@ -303,7 +305,8 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                         'ProFTPd_bypass_sqli_protection_vuln',
                         'content_security_policy_vuln', 'CCS_injection_vuln',
                         'clickjacking_vuln', 'server_version_vuln',
-                        'ProFTPd_memory_leak_vuln', 'xdebug_rce_vuln',
+                        'ProFTPd_memory_leak_vuln',
+                        'vbulletin_cve_2019_16759_vuln', 'xdebug_rce_vuln',
                         'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
                         'x_powered_by_vuln', 'apache_struts_vuln',
                         'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
@@ -340,7 +343,8 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
                         'ProFTPd_bypass_sqli_protection_vuln',
                         'content_security_policy_vuln', 'CCS_injection_vuln',
                         'clickjacking_vuln', 'server_version_vuln',
-                        'ProFTPd_memory_leak_vuln', 'xdebug_rce_vuln',
+                        'ProFTPd_memory_leak_vuln',
+                        'vbulletin_cve_2019_16759_vuln', 'xdebug_rce_vuln',
                         'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
                         'x_powered_by_vuln', 'apache_struts_vuln',
                         'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
@@ -555,9 +559,9 @@ $ python nettacker.py -W
 [+] please enter the targets | Default[None] > 
 [+] please enter the thread number | Default[100] > 
 [+] please enter thread numbers for scan hosts | Default[5] > 
-[+] please enter the output filename | Default[/home/am4n/.owasp-nettacker/results/results_2020_07_05_20_04_28_mnubmgkzbf.html] > 
-[+] please enter the scan methods | choices[content_type_options_vuln, Bftpd_remote_dos_vuln, ProFTPd_bypass_sqli_protection_vuln, content_security_policy_vuln, CCS_injection_vuln, clickjacking_vuln, server_version_vuln, ProFTPd_memory_leak_vuln, xdebug_rce_vuln, ProFTPd_directory_traversal_vuln, heartbleed_vuln, x_powered_by_vuln, apache_struts_vuln, http_cors_vuln, Bftpd_parsecmd_overflow_vuln, self_signed_certificate_vuln, citrix_cve_2019_19781_vuln, Bftpd_double_free_vuln, weak_signature_algorithm_vuln, ssl_certificate_expired_vuln, wordpress_dos_cve_2018_6389_vuln, ProFTPd_restriction_bypass_vuln, wp_xmlrpc_bruteforce_vuln, ProFTPd_heap_overflow_vuln, ProFTPd_integer_overflow_vuln, ProFTPd_exec_arbitary_vuln, XSS_protection_vuln, Bftpd_memory_leak_vuln, options_method_enabled_vuln, wp_xmlrpc_pingback_vuln, ProFTPd_cpu_consumption_vuln, wp_xmlrpc_brute, ftp_brute, http_basic_auth_brute, smtp_brute, telnet_brute, http_ntlm_brute, ssh_brute, http_form_brute, joomla_template_scan, wp_theme_scan, whatcms_scan, wp_timthumbs_scan, pma_scan, shodan_scan, joomla_user_enum_scan, drupal_theme_scan, viewdns_reverse_ip_lookup_scan, joomla_version_scan, wordpress_version_scan, drupal_version_scan, wp_plugin_scan, icmp_scan, dir_scan, port_scan, wappalyzer_scan, subdomain_scan, wp_user_enum_scan, cms_detection_scan, admin_scan, drupal_modules_scan, sender_policy_scan, all] | Default[None] > 
-[+] please enter the scan methods to exclude | choices[content_type_options_vuln, Bftpd_remote_dos_vuln, ProFTPd_bypass_sqli_protection_vuln, content_security_policy_vuln, CCS_injection_vuln, clickjacking_vuln, server_version_vuln, ProFTPd_memory_leak_vuln, xdebug_rce_vuln, ProFTPd_directory_traversal_vuln, heartbleed_vuln, x_powered_by_vuln, apache_struts_vuln, http_cors_vuln, Bftpd_parsecmd_overflow_vuln, self_signed_certificate_vuln, citrix_cve_2019_19781_vuln, Bftpd_double_free_vuln, weak_signature_algorithm_vuln, ssl_certificate_expired_vuln, wordpress_dos_cve_2018_6389_vuln, ProFTPd_restriction_bypass_vuln, wp_xmlrpc_bruteforce_vuln, ProFTPd_heap_overflow_vuln, ProFTPd_integer_overflow_vuln, ProFTPd_exec_arbitary_vuln, XSS_protection_vuln, Bftpd_memory_leak_vuln, options_method_enabled_vuln, wp_xmlrpc_pingback_vuln, ProFTPd_cpu_consumption_vuln, wp_xmlrpc_brute, ftp_brute, http_basic_auth_brute, smtp_brute, telnet_brute, http_ntlm_brute, ssh_brute, http_form_brute, joomla_template_scan, wp_theme_scan, whatcms_scan, wp_timthumbs_scan, pma_scan, shodan_scan, joomla_user_enum_scan, drupal_theme_scan, viewdns_reverse_ip_lookup_scan, joomla_version_scan, wordpress_version_scan, drupal_version_scan, wp_plugin_scan, icmp_scan, dir_scan, port_scan, wappalyzer_scan, subdomain_scan, wp_user_enum_scan, cms_detection_scan, admin_scan, drupal_modules_scan, sender_policy_scan] | Default[None] > 
+[+] please enter the output filename | Default[/home/am4n/.owasp-nettacker/results/results_2020_08_13_14_58_52_sdfvhlxvin.html] > 
+[+] please enter the scan methods | choices[content_type_options_vuln, Bftpd_remote_dos_vuln, ProFTPd_bypass_sqli_protection_vuln, content_security_policy_vuln, CCS_injection_vuln, clickjacking_vuln, server_version_vuln, ProFTPd_memory_leak_vuln, vbulletin_cve_2019_16759_vuln, xdebug_rce_vuln, ProFTPd_directory_traversal_vuln, heartbleed_vuln, x_powered_by_vuln, apache_struts_vuln, http_cors_vuln, Bftpd_parsecmd_overflow_vuln, self_signed_certificate_vuln, citrix_cve_2019_19781_vuln, Bftpd_double_free_vuln, weak_signature_algorithm_vuln, ssl_certificate_expired_vuln, wordpress_dos_cve_2018_6389_vuln, ProFTPd_restriction_bypass_vuln, wp_xmlrpc_bruteforce_vuln, ProFTPd_heap_overflow_vuln, ProFTPd_integer_overflow_vuln, ProFTPd_exec_arbitary_vuln, XSS_protection_vuln, f5_cve_2020_5902_vuln, Bftpd_memory_leak_vuln, options_method_enabled_vuln, wp_xmlrpc_pingback_vuln, ProFTPd_cpu_consumption_vuln, wp_xmlrpc_brute, ftp_brute, http_basic_auth_brute, smtp_brute, telnet_brute, http_ntlm_brute, ssh_brute, http_form_brute, joomla_template_scan, wp_theme_scan, whatcms_scan, wp_timthumbs_scan, pma_scan, shodan_scan, joomla_user_enum_scan, drupal_theme_scan, viewdns_reverse_ip_lookup_scan, joomla_version_scan, wordpress_version_scan, drupal_version_scan, wp_plugin_scan, icmp_scan, dir_scan, port_scan, wappalyzer_scan, subdomain_scan, wp_user_enum_scan, cms_detection_scan, admin_scan, drupal_modules_scan, sender_policy_scan, all] | Default[None] > 
+[+] please enter the scan methods to exclude | choices[content_type_options_vuln, Bftpd_remote_dos_vuln, ProFTPd_bypass_sqli_protection_vuln, content_security_policy_vuln, CCS_injection_vuln, clickjacking_vuln, server_version_vuln, ProFTPd_memory_leak_vuln, vbulletin_cve_2019_16759_vuln, xdebug_rce_vuln, ProFTPd_directory_traversal_vuln, heartbleed_vuln, x_powered_by_vuln, apache_struts_vuln, http_cors_vuln, Bftpd_parsecmd_overflow_vuln, self_signed_certificate_vuln, citrix_cve_2019_19781_vuln, Bftpd_double_free_vuln, weak_signature_algorithm_vuln, ssl_certificate_expired_vuln, wordpress_dos_cve_2018_6389_vuln, ProFTPd_restriction_bypass_vuln, wp_xmlrpc_bruteforce_vuln, ProFTPd_heap_overflow_vuln, ProFTPd_integer_overflow_vuln, ProFTPd_exec_arbitary_vuln, XSS_protection_vuln, f5_cve_2020_5902_vuln, Bftpd_memory_leak_vuln, options_method_enabled_vuln, wp_xmlrpc_pingback_vuln, ProFTPd_cpu_consumption_vuln, wp_xmlrpc_brute, ftp_brute, http_basic_auth_brute, smtp_brute, telnet_brute, http_ntlm_brute, ssh_brute, http_form_brute, joomla_template_scan, wp_theme_scan, whatcms_scan, wp_timthumbs_scan, pma_scan, shodan_scan, joomla_user_enum_scan, drupal_theme_scan, viewdns_reverse_ip_lookup_scan, joomla_version_scan, wordpress_version_scan, drupal_version_scan, wp_plugin_scan, icmp_scan, dir_scan, port_scan, wappalyzer_scan, subdomain_scan, wp_user_enum_scan, cms_detection_scan, admin_scan, drupal_modules_scan, sender_policy_scan] | Default[None] > 
 [+] please enter the usernames | Default[None] > 
 [+] please enter the passwords | Default[None] > 
 [+] please enter the timeout seconds | Default[3.0] > 
@@ -588,8 +592,7 @@ python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan -T 5 --socks-proxy s
 python nettacker.py --method-args-list
 
 
-
-    ______          __      _____ _____  
+   ______          __      _____ _____  
   / __ \ \        / /\    / ____|  __ \ 
  | |  | \ \  /\  / /  \  | (___ | |__) |
  | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
@@ -604,7 +607,6 @@ python nettacker.py --method-args-list
                                                
     
 
-[!] cannot get lib.brute.http_ntlm.engine module args
 [+] Bftpd_remote_dos_vuln --> bftpd_vuln_ports
 [+] drupal_theme_scan --> drupal_theme_ports
 [+] content_security_policy_vuln --> csp_vuln_ports
@@ -612,17 +614,19 @@ python nettacker.py --method-args-list
 [+] icmp_scan --> 
 [+] CCS_injection_vuln --> CCS_injection_vuln_ports
 [+] smtp_brute --> smtp_brute_ports, smtp_brute_split_user_set_pass, smtp_brute_users, smtp_brute_split_user_set_pass_prefix, smtp_brute_passwds
+[+] f5_cve_2020_5902_vuln --> f5_cve_2020_5902_vuln_ports
 [+] ProFTPd_restriction_bypass_vuln --> Proftpd_vuln_ports
 [+] wp_xmlrpc_brute --> wp_users, wp_xmlrpc_brute_ports, wp_passwds
 [+] x_powered_by_vuln --> xpb_vuln_ports
 [+] heartbleed_vuln --> heartbleed_vuln_ports
 [+] ProFTPd_integer_overflow_vuln --> Proftpd_vuln_ports
+[+] cms_detection_scan --> cms_detection_ports
 [+] admin_scan --> admin_scan_http_method, admin_scan_list, admin_scan_random_agent
 [+] drupal_modules_scan --> drupal_modules_ports
-[+] subdomain_scan --> subdomain_scan_use_ptrarchive, subdomain_scan_use_google_dig, subdomain_scan_use_cert_spotter, subdomain_scan_use_comodo_crt, subdomain_scan_use_dnsdumpster, subdomain_scan_use_virustotal, subdomain_scan_time_limit_seconds, subdomain_scan_use_netcraft, subdomain_scan_use_threatcrowd
+[+] vbulletin_cve_2019_16759_vuln --> vbulletin_cve_2019_16759_vuln_ports
 [+] sender_policy_scan --> joomla_version_ports
 [+] joomla_version_scan --> joomla_version_ports
-[+] cms_detection_scan --> cms_detection_ports
+[+] subdomain_scan --> subdomain_scan_use_ptrarchive, subdomain_scan_use_google_dig, subdomain_scan_use_cert_spotter, subdomain_scan_use_comodo_crt, subdomain_scan_use_dnsdumpster, subdomain_scan_use_virustotal, subdomain_scan_time_limit_seconds, subdomain_scan_use_netcraft, subdomain_scan_use_threatcrowd
 [+] ProFTPd_heap_overflow_vuln --> Proftpd_vuln_ports
 [+] joomla_template_scan --> joomla_template_ports
 [+] ftp_brute --> ftp_brute_users, ftp_brute_passwds, ftp_brute_ports
@@ -640,6 +644,7 @@ python nettacker.py --method-args-list
 [+] shodan_scan --> shodan_api_key, shodan_results, shodan_query_override
 [+] Bftpd_parsecmd_overflow_vuln --> bftpd_vuln_ports
 [+] XSS_protection_vuln --> xss_vuln_ports
+[+] http_ntlm_brute --> http_ntlm_brute_users, http_ntlm_brute_passwds, http_ntlm_brute_ports
 [+] wordpress_dos_cve_2018_6389_vuln --> wordpress_dos_cve_2018_6389_vuln_random_agent, wordpress_dos_cve_2018_6389_vuln_no_limit
 [+] content_type_options_vuln --> cto_vuln_ports
 [+] ssh_brute --> ssh_brute_users, ssh_brute_passwds, ssh_brute_ports
