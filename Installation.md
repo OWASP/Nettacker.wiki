@@ -94,6 +94,8 @@ nettacker_1  |  * Running on https://0.0.0.0:5000/ (Press CTRL+C to quit)
 
 ```
 
+Now you can access Nettacker WebUI from https://127.0.0.1:5000 or use your command line.
+
 ```
 batman@batmans-MacBook-Pro ~/Documents/GitHub/Nettacker (docker) $ docker exec -it nettacker_nettacker_1 python nettacker.py --help
 /usr/local/lib/python2.7/site-packages/paramiko/transport.py:33: CryptographyDeprecationWarning: Python 2 is no longer supported by the Python core team. Support for it is now deprecated in cryptography, and will be removed in a future release.
