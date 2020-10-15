@@ -94,7 +94,7 @@ nettacker_1  |  * Running on https://0.0.0.0:5000/ (Press CTRL+C to quit)
 
 ```
 
-Now you can access Nettacker WebUI from https://127.0.0.1:5000 or use your command line.
+Now you can access Nettacker WebUI from https://127.0.0.1:5000 or while the docker is running, open a new terminal and use your command line.
 
 ```
 batman@batmans-MacBook-Pro ~/Documents/GitHub/Nettacker (docker) $ docker exec -it nettacker_nettacker_1 python nettacker.py --help
