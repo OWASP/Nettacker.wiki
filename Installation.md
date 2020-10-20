@@ -44,16 +44,16 @@ You can install OWASP Nettacker by using one of the following options:
 ### GitHub
 To install directly from GitHub using git, execute this command:
 
-`git clone https://github.com/zdresearch/OWASP-Nettacker.git && cd OWASP-Nettacker && pip install -r requirements.txt && python setup.py install`
+`git clone https://github.com/OWASP/Nettacker.git && cd Nettacker && pip install -r requirements.txt && python setup.py install`
 
 If you're done, proceed to ["After Installation"](#after-installation).
 
 ### Zip
 To install from a zip file, follow these steps:
-1. Download the [source code](https://github.com/zdresearch/OWASP-Nettacker/archive/master.zip). 
+1. Download the [source code](https://github.com/OWASP/Nettacker/archive/master.zip). 
 1. Uncompress the file: 
 `unzip master.zip`
-1. In your CLI, go to the extracted directory (OWASP-Nettacker-master) and run this command:
+1. In your CLI, go to the extracted directory (Nettacker-master) and run this command:
 
 `pip install -r requirements.txt && python setup.py install`
 
@@ -142,7 +142,7 @@ If you're done, proceed to ["After Installation"](#after-installation).
  **(Not available until the first release!)**
 
 * Use PyPI by running this command: 
-`pip install OWASP-Nettacker` 
+`pip install OWASP-Nettacker`  (not yet working)
 
 ## After Installation
 
@@ -181,4 +181,4 @@ You can run the software without fully installing, by changing to the nettacker 
 
 If you're ready to move on with using OWASP Nettacker, continue to the Usage section in the right-hand menu at the [top of this page](#prerequisites).
 
-If you need help or have a question, feel free to contact us through our mailing list or create an [issue](https://github.com/zdresearch/OWASP-Nettacker/issues/new).
+If you need help or have a question, feel free to contact us through our mailing list or create an [issue](https://github.com/OWASP/Nettacker/issues/new).
