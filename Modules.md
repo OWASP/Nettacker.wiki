@@ -1,6 +1,6 @@
 # Nettacker Modules aka 'Methods'
 
-OWASP Nettacker Modules can be of type Scan (scan for something), Vuln (check for some vulnerability) and Brute (Brute force) 
+OWASP Nettacker Modules can be of type **Scan** (scan for something), **Vuln** (check for some vulnerability) and **Brute** (Brute force) 
 - [Scan Modules](#scan-modules)
 - [Ports Scanned by Nettacker](#ports-scanned-by-nettacker)
 - [Vuln Modules](#vuln-modules)
