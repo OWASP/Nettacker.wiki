@@ -10,6 +10,8 @@
 
 OWASP Nettacker runs on Windows Linux, and macOS operating systems. It is compatible with both Python 2 and Python 3. 
 
+Currently supported versions of Python are Python 2.7 and Python 3.6. If you are running more recent versions of Python e.g. 3.8/3.9 you might get some warnings/errors. These are currently being worked on.
+
 
 ### Dependencies
 
