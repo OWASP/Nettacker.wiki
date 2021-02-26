@@ -32,6 +32,13 @@ If you've installed the packages above and still cannot run OWASP Nettacker with
 * `python3-dev`
 * `pkgconfig openssl-dev libffi-dev musl-dev make gcc git curl-dev librtmp libxml2-dev libxslt-dev` 
 
+Also make sure that you have the latest version of PIP by running:
+
+`pip install --upgrade pip`
+
+on Windows you might need to do it like this:
+
+`python -m pip install --upgrade pip`
 
 ## Installation 
 
