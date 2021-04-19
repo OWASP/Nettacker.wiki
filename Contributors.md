@@ -1,4 +1,4 @@
-People who helped to create the OWASP Nettacker. You can see the complete list of Developers on [OpenHub](https://www.openhub.net/p/OWASP-Nettacker/contributors) and [GitHub](https://github.com/zdresearch/OWASP-Nettacker/graphs/contributors) contributors.
+People who helped to create the OWASP Nettacker. You can see the complete list of Developers on [OpenHub](https://www.openhub.net/p/OWASP-Nettacker/contributors) and [GitHub](https://github.com/OWASP/Nettacker/graphs/contributors) contributors.
 
 ### Leaders & Mentors
 * [Ali Razmjoo Qalaei](mailto:ali.razmjoo@owasp.org)
@@ -6,6 +6,8 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 * [Johanna Curiel](mailto:johanna.curiel@owasp.org)
 * [Abbas Naderi Afooshteh](mailto:abiusx@owasp.org)
 * [Sri Harsha Gajavalli](mailto:sriharsha.g15@iiits.in)
+* [Sam Stepanyan](https://github.com/securestep9)
+
 
 ### Contributors
 * [Shaddy Garg](mailto:shaddygarg1@gmail.com)
@@ -25,7 +27,10 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 * [Jecky](mailto:ht974@nyu.edu)
 * [VictorSuraj](https://github.com/VictorSuraj)
 * [Clarence Cromwell](mailto:clarencewcromwell@gmail.com)
-* [Sam Stepanyan](https://github.com/securestep9)
-* **[FULL LIST](https://github.com/zdresearch/OWASP-Nettacker/graphs/contributors)**
+* [Aman Gupta](mailto:aman.gupta@owasp.org)
+* [Kunal Khandelwal](mailto:khandelwal.kunal4@gmail.com)
+* [Pinaki Mondal aka 0xInfection](https://github.com/0xInfection) 
+* [Divyansh Jain](https://github.com/itsdivyanshjain
+* **[FULL LIST](https://github.com/OWASP/Nettacker/graphs/contributors)**
 
 Feel free to send me an e-mail to modify this page!
