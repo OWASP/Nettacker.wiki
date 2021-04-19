@@ -30,7 +30,7 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 * [Aman Gupta](mailto:aman.gupta@owasp.org)
 * [Kunal Khandelwal](mailto:khandelwal.kunal4@gmail.com)
 * [Pinaki Mondal aka 0xInfection](https://github.com/0xInfection) 
-* [Divyansh Jain](https://github.com/itsdivyanshjain
+* [Divyansh Jain](https://github.com/itsdivyanshjain)
 * **[FULL LIST](https://github.com/OWASP/Nettacker/graphs/contributors)**
 
 Feel free to send me an e-mail to modify this page!
