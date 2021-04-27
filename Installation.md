@@ -18,6 +18,8 @@ Currently supported versions of Python are Python 2.7 and Python 3.6. If you are
 Before installing this software, please verify that these packages are already installed on your machine:
 * `libcurl4-openssl-dev` 
 * `libssl-dev`
+* `python-dev` 
+* `python3-dev`
 * `libpq-dev`
 
 Open your command line interface (You might call it a terminal or a console, we'll use *CLI* after this) and use any package manager (`yaourt` , `apt`, `apt-get`, `brew`) for the installation. For example: 
