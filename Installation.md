@@ -18,6 +18,7 @@ Currently supported versions of Python are Python 2.7 and Python 3.6. If you are
 Before installing this software, please verify that these packages are already installed on your machine:
 * `libcurl4-openssl-dev` 
 * `libssl-dev`
+* `libpq-dev`
 
 Open your command line interface (You might call it a terminal or a console, we'll use *CLI* after this) and use any package manager (`yaourt` , `apt`, `apt-get`, `brew`) for the installation. For example: 
 
@@ -30,6 +31,7 @@ OR
 If you've installed the packages above and still cannot run OWASP Nettacker without errors, you might need to install these:
 * `python-dev` 
 * `python3-dev`
+* `libpq-dev`
 * `pkgconfig openssl-dev libffi-dev musl-dev make gcc git curl-dev librtmp libxml2-dev libxslt-dev` 
 
 Also make sure that you have the latest version of PIP by running:
