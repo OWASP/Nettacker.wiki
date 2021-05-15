@@ -875,6 +875,22 @@ sql_mode = "STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_
 ```
 3.  Restart MySQL
 
+## Postgres Configuration
+
+The Postgres database can be configured in core/config.py file under the _database_config() function. Here is a sample configuration:
+`
+return {
+        "DB": "postgreas",
+        "DATABASE": "nettacker" # Name of db
+        "USERNAME": "username",
+        "PASSWORD": "password",
+        "HOST": "localhost or some other host",
+        "PORT": "5432 or some other custom port"
+    }
+`
+After this configuration please comment out the following line in database/db.py   `connect_args={'check_same_thread': False}` 
+
+
 # Maltego transforms
 Nettacker currently supports local Maltego transforms. It has support for all the scanning, vulnerability scans and brute force transforms that are currently available in the Nettacker module. The usage is pretty easy and the transforms are pretty intuitive. Maltego is an awesome tool gathers information and displays it in a format, which is conducive to the human eyes pattern spotting. Maltego is based around entities (email address, domain name, person, phone number, etc) and transforms (queries) to pull information and match up the connections.
 - To use Nettacker local transforms, we need the Maltego software. You can download it from the official [website](https://www.paterva.com/web7/downloads.php). 
