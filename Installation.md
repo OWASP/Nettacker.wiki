@@ -8,9 +8,9 @@
 
 ### Supported Platforms
 
-OWASP Nettacker runs on Windows Linux, and macOS operating systems. It is compatible with both Python 2 and Python 3. 
+OWASP Nettacker runs on Windows Linux, and macOS operating systems. It is compatible with both Python 2(Nettacker versions 0.0.1 and 0.0.2) and Python 3. 
 
-Currently supported versions of Python are Python 2.7 and Python 3.6. If you are running more recent versions of Python e.g. 3.8/3.9 you might get some warnings/errors. These are currently being worked on.
+Currently supported/tests versions of Python are Python 2.7 and Python 3.6. If you are running more recent versions of Python e.g. 3.9.1+ you might get some warnings/errors. These are currently being worked on.
 
 
 ### Dependencies
@@ -44,6 +44,7 @@ on Windows you might need to do it like this:
 
 `python -m pip install --upgrade pip`
 
+
 ## Installation 
 
 You can install OWASP Nettacker by using one of the following options:
@@ -60,6 +61,7 @@ To install directly from GitHub using git, execute this command:
 `git clone https://github.com/OWASP/Nettacker.git && cd Nettacker && pip install -r requirements.txt && python setup.py install`
 
 If you're done, proceed to ["After Installation"](#after-installation).
+
 
 ### Zip
 To install from a zip file, follow these steps:
@@ -155,7 +157,10 @@ If you're done, proceed to ["After Installation"](#after-installation).
  **(Not available until the first release!)**
 
 * Use PyPI by running this command: 
-`pip install OWASP-Nettacker`  (not yet working)
+<strike>`pip install OWASP-Nettacker`</strike>  (not yet working)
+
+### Installing Nettacker on KALI Linux
+check out the video [here](https://www.youtube.com/watch?v=Ksi-EXHIO6o)
 
 ## After Installation
 
