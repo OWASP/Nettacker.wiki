@@ -33,4 +33,6 @@ People who helped to create the OWASP Nettacker. You can see the complete list o
 * [Divyansh Jain](https://github.com/itsdivyanshjain)
 * **[FULL LIST](https://github.com/OWASP/Nettacker/graphs/contributors)**
 
-Feel free to send me an e-mail to modify this page!
+
+
+The OWASP Nettacker Project Team is very grateful to Google's Summer of Code (GSoC - summerofcode.withgoogle.com) and to all GSoC students who helped to enhance Nettacker while working during their summer break!
