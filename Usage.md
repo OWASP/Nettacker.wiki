@@ -11,67 +11,53 @@
 - [Maltego Transforms](#maltego-transforms)
 
 By using the `--help`/`-h` switch you can read the help menu in the CLI:
- `python nettacker.py --help`
+ `python3 nettacker.py --help`
 
 
 
 * Note: This example may not reflect the latest version.
 
 ```
-   ______          __      _____ _____  
-  / __ \ \        / /\    / ____|  __ \ 
+   ______          __      _____ _____
+  / __ \ \        / /\    / ____|  __ \
  | |  | \ \  /\  / /  \  | (___ | |__) |
- | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
- | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1  
-  \____/   \/  \/_/    \_\_____/|_|     SAME
-                          _   _      _   _             _            
-                         | \ | |    | | | |           | |            
-  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.0.2
+  \____/   \/  \/_/    \_\_____/|_|     BIST
+                          _   _      _   _             _
+                         | \ | |    | | | |           | |
+  github.com/OWASP       |  \| | ___| |_| |_ __ _  ___| | _____ _ __
   owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
-  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
-                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
-                                               
-    
+  z3r0d4y.com            | |\  |  __/ |_| || (_| | (__|   <  __/ |
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|
 
-usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
-                 [--graph GRAPH_FLAG] [-h] [-W] [--profile PROFILE]
-                 [-i TARGETS] [-l TARGETS_LIST] [-m SCAN_METHOD]
-                 [-x EXCLUDE_METHOD] [-u USERS] [-U USERS_LIST] [-p PASSWDS]
-                 [-P PASSWDS_LIST] [-g PORTS] [-T TIMEOUT_SEC] [-w TIME_SLEEP]
-                 [-r] [-s] [-t THREAD_NUMBER] [-M THREAD_NUMBER_HOST]
-                 [-R SOCKS_PROXY] [--retries RETRIES] [--ping-before-scan]
-                 [--method-args METHODS_ARGS] [--method-args-list]
-                 [--start-api] [--api-host API_HOST] [--api-port API_PORT]
-                 [--api-debug-mode] [--api-access-key API_ACCESS_KEY]
-                 [--api-client-white-list]
-                 [--api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS]
-                 [--api-access-log]
-                 [--api-access-log-filename API_ACCESS_LOG_FILENAME]
-                 [--api-cert API_CERT] [--api-cert-key API_CERT_KEY]
+
+
+
+usage: Nettacker [-L LANGUAGE] [-v] [-V] [-o REPORT_PATH_FILENAME] [--graph GRAPH_NAME] [-h] [-i TARGETS]
+                 [-l TARGETS_LIST] [-m SELECTED_MODULES] [--modules-extra-args MODULES_EXTRA_ARGS]
+                 [--show-all-modules] [--profile PROFILES] [--show-all-profiles] [-x EXCLUDED_MODULES]
+                 [-u USERNAMES] [-U USERNAMES_LIST] [-p PASSWORDS] [-P PASSWORDS_LIST] [-g PORTS]
+                 [--user-agent USER_AGENT] [-T TIMEOUT] [-w TIME_SLEEP_BETWEEN_REQUESTS] [-r] [-s]
+                 [-t THREAD_PER_HOST] [-M PARALLEL_MODULE_SCAN] [--set-hardware-usage SET_HARDWARE_USAGE]
+                 [-R SOCKS_PROXY] [--retries RETRIES] [--ping-before-scan] [--start-api]
+                 [--api-host API_HOSTNAME] [--api-port API_PORT] [--api-debug-mode]
+                 [--api-access-key API_ACCESS_KEY] [--api-client-whitelisted-ips API_CLIENT_WHITELISTED_IPS]
+                 [--api-access-log API_ACCESS_LOG] [--api-cert API_CERT] [--api-cert-key API_CERT_KEY]
 
 Engine:
   Engine input options
 
   -L LANGUAGE, --language LANGUAGE
-                        select a language ['ru', 'fr', 'hy', 'nl', 'zh-cn',
-                        'ko', 'de', 'tr', 'it', 'iw', 'id', 'fa', 'hi', 'en',
-                        'vi', 'el', 'ur', 'ar', 'ja', 'es', 'ps']
-  -v VERBOSE_LEVEL, --verbose VERBOSE_LEVEL
-                        verbose mode level (0-5) (default 0)
+                        select a language ['id', 'it', 'hy', 'el', 'ar', 'ur', 'hi', 'vi', 'ps', 'nl', 'tr',
+                        'iw', 'zh-cn', 'ja', 'es', 'ru', 'fa', 'fr', 'en', 'ko', 'de']
+  -v, --verbose         verbose mode level (0-5) (default 0)
   -V, --version         show software version
-  -c, --update          check for update
-  -o LOG_IN_FILE, --output LOG_IN_FILE
-                        save all logs in file (results.txt, results.csv,
-                        results.html, results.json)
-  --graph GRAPH_FLAG    build a graph of all activities and information, you
-                        must use HTML output. available graphs:
-                        ['jit_circle_v1_graph', 'd3_tree_v1_graph',
-                        'd3_tree_v2_graph']
+  -o REPORT_PATH_FILENAME, --output REPORT_PATH_FILENAME
+                        save all logs in file (results.txt, results.csv, results.html, results.json)
+  --graph GRAPH_NAME    build a graph of all activities and information, you must use HTML output. available
+                        graphs: ['d3_tree_v2_graph', 'd3_tree_v1_graph']
   -h, --help            Show Nettacker Help Menu
-  -W, --wizard          start wizard mode
-  --profile PROFILE     select profile ['info', 'vuln', 'joomla', 'wordpress',
-                        'scan', 'vulnerability', 'information_gathering',
-                        'wp', 'brute', 'all']
 
 Target:
   Target input options
@@ -84,142 +70,80 @@ Target:
 Method:
   Scan method options
 
-  -m SCAN_METHOD, --method SCAN_METHOD
-                        choose scan method ['content_type_options_vuln',
-                        'Bftpd_remote_dos_vuln',
-                        'ProFTPd_bypass_sqli_protection_vuln',
-                        'content_security_policy_vuln', 'CCS_injection_vuln',
-                        'clickjacking_vuln', 'server_version_vuln',
-                        'ProFTPd_memory_leak_vuln',
-                        'vbulletin_cve_2019_16759_vuln', 'xdebug_rce_vuln',
-                        'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
-                        'x_powered_by_vuln', 'apache_struts_vuln',
-                        'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
-                        'self_signed_certificate_vuln',
-                        'citrix_cve_2019_19781_vuln',
-                        'Bftpd_double_free_vuln',
-                        'weak_signature_algorithm_vuln',
-                        'ssl_certificate_expired_vuln',
-                        'wordpress_dos_cve_2018_6389_vuln',
-                        'ProFTPd_restriction_bypass_vuln',
-                        'wp_xmlrpc_bruteforce_vuln',
-                        'ProFTPd_heap_overflow_vuln',
-                        'ProFTPd_integer_overflow_vuln',
-                        'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
-                        'f5_cve_2020_5902_vuln', 'Bftpd_memory_leak_vuln',
-                        'options_method_enabled_vuln',
-                        'wp_xmlrpc_pingback_vuln',
-                        'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
-                        'ftp_brute', 'http_basic_auth_brute', 'smtp_brute',
-                        'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
-                        'http_form_brute', 'joomla_template_scan',
-                        'wp_theme_scan', 'whatcms_scan', 'wp_timthumbs_scan',
-                        'pma_scan', 'shodan_scan', 'joomla_user_enum_scan',
-                        'drupal_theme_scan', 'viewdns_reverse_ip_lookup_scan',
-                        'joomla_version_scan', 'wordpress_version_scan',
-                        'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
-                        'dir_scan', 'port_scan', 'wappalyzer_scan',
-                        'subdomain_scan', 'wp_user_enum_scan',
-                        'cms_detection_scan', 'admin_scan',
-                        'drupal_modules_scan', 'sender_policy_scan', 'all']
-  -x EXCLUDE_METHOD, --exclude EXCLUDE_METHOD
-                        choose scan method to exclude
-                        ['content_type_options_vuln', 'Bftpd_remote_dos_vuln',
-                        'ProFTPd_bypass_sqli_protection_vuln',
-                        'content_security_policy_vuln', 'CCS_injection_vuln',
-                        'clickjacking_vuln', 'server_version_vuln',
-                        'ProFTPd_memory_leak_vuln',
-                        'vbulletin_cve_2019_16759_vuln', 'xdebug_rce_vuln',
-                        'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
-                        'x_powered_by_vuln', 'apache_struts_vuln',
-                        'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
-                        'self_signed_certificate_vuln',
-                        'citrix_cve_2019_19781_vuln',
-                        'Bftpd_double_free_vuln',
-                        'weak_signature_algorithm_vuln',
-                        'ssl_certificate_expired_vuln',
-                        'wordpress_dos_cve_2018_6389_vuln',
-                        'ProFTPd_restriction_bypass_vuln',
-                        'wp_xmlrpc_bruteforce_vuln',
-                        'ProFTPd_heap_overflow_vuln',
-                        'ProFTPd_integer_overflow_vuln',
-                        'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
-                        'f5_cve_2020_5902_vuln', 'Bftpd_memory_leak_vuln',
-                        'options_method_enabled_vuln',
-                        'wp_xmlrpc_pingback_vuln',
-                        'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
-                        'ftp_brute', 'http_basic_auth_brute', 'smtp_brute',
-                        'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
-                        'http_form_brute', 'joomla_template_scan',
-                        'wp_theme_scan', 'whatcms_scan', 'wp_timthumbs_scan',
-                        'pma_scan', 'shodan_scan', 'joomla_user_enum_scan',
-                        'drupal_theme_scan', 'viewdns_reverse_ip_lookup_scan',
-                        'joomla_version_scan', 'wordpress_version_scan',
-                        'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
-                        'dir_scan', 'port_scan', 'wappalyzer_scan',
-                        'subdomain_scan', 'wp_user_enum_scan',
-                        'cms_detection_scan', 'admin_scan',
-                        'drupal_modules_scan', 'sender_policy_scan']
-  -u USERS, --usernames USERS
+  -m SELECTED_MODULES, --modules SELECTED_MODULES
+                        choose modules ['http_options_enabled_vuln', 'clickjacking_vuln',
+                        'wp_xmlrpc_bruteforce_vuln', 'graphql_vuln', 'content_security_policy_vuln',
+                        'xdebug_rce_vuln', 'x_powered_by_vuln', 'wp_xmlrpc_pingback_vuln', 'http_cors_vuln',
+                        'f5_cve_2020_5902_vuln', '...', 'all'] to see full list use --show-all-modules
+  --modules-extra-args MODULES_EXTRA_ARGS
+                        add extra args to pass to modules (e.g. --modules-extra-args
+                        "x_api_key=123&xyz_passwd=abc"
+  --show-all-modules    show all modules and their information
+  --profile PROFILES    select profile ['vuln', 'vulnerability', 'http', 'low_severity', 'medium_severity',
+                        'wordpress', 'wp', 'information_gathering', 'graphql', 'csp', 'critical_severity',
+                        'cve', 'f5', 'takeover', 'high_severity', 'citrix', 'apache_struts', 'vbulletin',
+                        'msexchange', 'brute', 'brute_force', 'telnet', 'ssh', 'smtp', 'ftp', 'scan',
+                        'backup', 'infortmation', 'info', 'reverse_lookup', 'drupal', 'all']
+  --show-all-profiles   show all profiles and their information
+  -x EXCLUDED_MODULES, --exclude-modules EXCLUDED_MODULES
+                        choose scan method to exclude ['http_options_enabled_vuln', 'clickjacking_vuln',
+                        'wp_xmlrpc_bruteforce_vuln', 'graphql_vuln', 'content_security_policy_vuln',
+                        'xdebug_rce_vuln', 'x_powered_by_vuln', 'wp_xmlrpc_pingback_vuln', 'http_cors_vuln',
+                        'f5_cve_2020_5902_vuln', '...']
+  -u USERNAMES, --usernames USERNAMES
                         username(s) list, separate with ","
-  -U USERS_LIST, --users-list USERS_LIST
+  -U USERNAMES_LIST, --users-list USERNAMES_LIST
                         read username(s) from file
-  -p PASSWDS, --passwords PASSWDS
+  -p PASSWORDS, --passwords PASSWORDS
                         password(s) list, separate with ","
-  -P PASSWDS_LIST, --passwords-list PASSWDS_LIST
+  -P PASSWORDS_LIST, --passwords-list PASSWORDS_LIST
                         read password(s) from file
   -g PORTS, --ports PORTS
                         port(s) list, separate with ","
-  -T TIMEOUT_SEC, --timeout TIMEOUT_SEC
+  --user-agent USER_AGENT
+                        Select a user agent to send with HTTP requests or enter "random_user_agent" to
+                        randomize the User-Agent in the requests.
+  -T TIMEOUT, --timeout TIMEOUT
                         read password(s) from file
-  -w TIME_SLEEP, --time-sleep TIME_SLEEP
+  -w TIME_SLEEP_BETWEEN_REQUESTS, --time-sleep-between-requests TIME_SLEEP_BETWEEN_REQUESTS
                         time to sleep between each request
   -r, --range           scan all IPs in the range
   -s, --sub-domains     find and scan subdomains
-  -t THREAD_NUMBER, --thread-connection THREAD_NUMBER
+  -t THREAD_PER_HOST, --thread-per-host THREAD_PER_HOST
                         thread numbers for connections to a host
-  -M THREAD_NUMBER_HOST, --thread-hostscan THREAD_NUMBER_HOST
-                        thread numbers for scan hosts
+  -M PARALLEL_MODULE_SCAN, --parallel-module-scan PARALLEL_MODULE_SCAN
+                        parallel module scan for hosts
+  --set-hardware-usage SET_HARDWARE_USAGE
+                        Set hardware usage while scanning. (low, normal, high, maximum)
   -R SOCKS_PROXY, --socks-proxy SOCKS_PROXY
-                        outgoing connections proxy (socks). example socks5:
-                        127.0.0.1:9050, socks://127.0.0.1:9050
-                        socks5://127.0.0.1:9050 or socks4:
-                        socks4://127.0.0.1:9050, authentication:
-                        socks://username: password@127.0.0.1,
-                        socks4://username:password@127.0.0.1,
-                        socks5://username:password@127.0.0.1
+                        outgoing connections proxy (socks). example socks5: 127.0.0.1:9050,
+                        socks://127.0.0.1:9050 socks5://127.0.0.1:9050 or socks4: socks4://127.0.0.1:9050,
+                        authentication: socks://username: password@127.0.0.1,
+                        socks4://username:password@127.0.0.1, socks5://username:password@127.0.0.1
   --retries RETRIES     Retries when the connection timeout (default 3)
   --ping-before-scan    ping before scan the host
-  --method-args METHODS_ARGS
-                        enter methods inputs, example: ftp_brute_users=test,ad
-                        min&ftp_brute_passwds=read_from_file:/tmp/pass.txt&ftp
-                        _brute_port=21
-  --method-args-list    list all methods args
 
 API:
   API options
 
   --start-api           start the API service
-  --api-host API_HOST   API host address
+  --api-host API_HOSTNAME
+                        API host address
   --api-port API_PORT   API port number
   --api-debug-mode      API debug mode
   --api-access-key API_ACCESS_KEY
                         API access key
-  --api-client-white-list
-                        just allow white list hosts to connect to the API
-  --api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS
-                        define white list hosts, separate with , (examples:
-                        127.0.0.1, 192.168.0.1/24, 10.0.0.1-10.0.0.255)
-  --api-access-log      generate API access log
-  --api-access-log-filename API_ACCESS_LOG_FILENAME
+  --api-client-whitelisted-ips API_CLIENT_WHITELISTED_IPS
+                        define white list hosts, separate with , (examples: 127.0.0.1, 192.168.0.1/24,
+                        10.0.0.1-10.0.0.255)
+  --api-access-log API_ACCESS_LOG
                         API access log filename
   --api-cert API_CERT   API CERTIFICATE
   --api-cert-key API_CERT_KEY
                         API CERTIFICATE Key
 
-[X] Cannot specify the target(s)
 
-Please read license and agreements https://github.com/zdresearch/OWASP-Nettacker
+Please read license and agreements https://github.com/OWASP/Nettacker%
 ```
 
 ## Language Selection
@@ -233,60 +157,47 @@ The `-L` is the language flag and in this case sets the output language to Farsi
 * You can fix Persian (Farsi) and other Unicode languages RTL and Chars with [bicon](https://www.google.com/search?q=Persian+support+with+bicon&oq=Persian+support+with+bicon&aqs=chrome..69i57.178j0j7&sourceid=chrome&ie=UTF-8) in terminal/windows bash.
 ```
 $ python nettacker.py --help -L fa
-   ______          __      _____ _____  
-  / __ \ \        / /\    / ____|  __ \ 
- | |  | \ \  /\  / /  \  | (___ | |__) |
- | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
- | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1  
-  \____/   \/  \/_/    \_\_____/|_|     SAME
-                          _   _      _   _             _            
-                         | \ | |    | | | |           | |            
-  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
-  owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
-  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
-                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
-                                               
-    
 
-usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
-                 [--graph GRAPH_FLAG] [-h] [-W] [--profile PROFILE]
-                 [-i TARGETS] [-l TARGETS_LIST] [-m SCAN_METHOD]
-                 [-x EXCLUDE_METHOD] [-u USERS] [-U USERS_LIST] [-p PASSWDS]
-                 [-P PASSWDS_LIST] [-g PORTS] [-T TIMEOUT_SEC] [-w TIME_SLEEP]
-                 [-r] [-s] [-t THREAD_NUMBER] [-M THREAD_NUMBER_HOST]
-                 [-R SOCKS_PROXY] [--retries RETRIES] [--ping-before-scan]
-                 [--method-args METHODS_ARGS] [--method-args-list]
-                 [--start-api] [--api-host API_HOST] [--api-port API_PORT]
-                 [--api-debug-mode] [--api-access-key API_ACCESS_KEY]
-                 [--api-client-white-list]
-                 [--api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS]
-                 [--api-access-log]
-                 [--api-access-log-filename API_ACCESS_LOG_FILENAME]
-                 [--api-cert API_CERT] [--api-cert-key API_CERT_KEY]
+   ______          __      _____ _____
+  / __ \ \        / /\    / ____|  __ \
+ | |  | \ \  /\  / /  \  | (___ | |__) |
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.0.2
+  \____/   \/  \/_/    \_\_____/|_|     BIST
+                          _   _      _   _             _
+                         | \ | |    | | | |           | |
+  github.com/OWASP       |  \| | ___| |_| |_ __ _  ___| | _____ _ __
+  owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
+  z3r0d4y.com            | |\  |  __/ |_| || (_| | (__|   <  __/ |
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|
+
+
+
+
+usage: Nettacker [-L LANGUAGE] [-v] [-V] [-o REPORT_PATH_FILENAME] [--graph GRAPH_NAME] [-h] [-i TARGETS]
+                 [-l TARGETS_LIST] [-m SELECTED_MODULES] [--modules-extra-args MODULES_EXTRA_ARGS]
+                 [--show-all-modules] [--profile PROFILES] [--show-all-profiles] [-x EXCLUDED_MODULES]
+                 [-u USERNAMES] [-U USERNAMES_LIST] [-p PASSWORDS] [-P PASSWORDS_LIST] [-g PORTS]
+                 [--user-agent USER_AGENT] [-T TIMEOUT] [-w TIME_SLEEP_BETWEEN_REQUESTS] [-r] [-s]
+                 [-t THREAD_PER_HOST] [-M PARALLEL_MODULE_SCAN] [--set-hardware-usage SET_HARDWARE_USAGE]
+                 [-R SOCKS_PROXY] [--retries RETRIES] [--ping-before-scan] [--start-api]
+                 [--api-host API_HOSTNAME] [--api-port API_PORT] [--api-debug-mode]
+                 [--api-access-key API_ACCESS_KEY] [--api-client-whitelisted-ips API_CLIENT_WHITELISTED_IPS]
+                 [--api-access-log API_ACCESS_LOG] [--api-cert API_CERT] [--api-cert-key API_CERT_KEY]
 
 انجین:
   گزینه های ورودی انجین
 
   -L LANGUAGE, --language LANGUAGE
-                        یک زبان انتخاب کنید ['ru', 'fr', 'hy', 'nl', 'zh-cn',
-                        'ko', 'de', 'tr', 'it', 'iw', 'id', 'fa', 'hi', 'en',
-                        'vi', 'el', 'ur', 'ar', 'ja', 'es', 'ps']
-  -v VERBOSE_LEVEL, --verbose VERBOSE_LEVEL
-                        سطح حالت پرگویی (0-5) (پیشفرض 0)
+                        یک زبان انتخاب کنید ['id', 'it', 'hy', 'el', 'ar', 'ur', 'hi', 'vi', 'ps', 'nl', 'tr',
+                        'iw', 'zh-cn', 'ja', 'es', 'ru', 'fa', 'fr', 'en', 'ko', 'de']
+  -v, --verbose         سطح حالت پرگویی (0-5) (پیشفرض 0)
   -V, --version         نمایش ورژن نرم افزار
-  -c, --update          چک کردن جهت آپدیت
-  -o LOG_IN_FILE, --output LOG_IN_FILE
-                        ذخیره کردن کل لاگ ها در فایل (result.txt، result.html،
-                        results.json)
-  --graph GRAPH_FLAG    ساخت گراف از همه فعالیت ها و اطلاعات، شما باید از
-                        خروجی HTML استفاده کنید. گراف های در دسترس:
-                        ['jit_circle_v1_graph', 'd3_tree_v1_graph',
-                        'd3_tree_v2_graph']
+  -o REPORT_PATH_FILENAME, --output REPORT_PATH_FILENAME
+                        ذخیره کردن کل لاگ ها در فایل (result.txt، result.html، results.json)
+  --graph GRAPH_NAME    ساخت گراف از همه فعالیت ها و اطلاعات، شما باید از خروجی HTML استفاده کنید. گراف های در
+                        دسترس: ['d3_tree_v2_graph', 'd3_tree_v1_graph']
   -h, --help            نشان دادن منوی کمک Nettacker
-  -W, --wizard          شروع به حالت ویزارد مود
-  --profile PROFILE     انتخاب پروفایل ['info', 'vuln', 'joomla', 'wordpress',
-                        'scan', 'vulnerability', 'information_gathering',
-                        'wp', 'brute', 'all']
 
 هدف:
   گزینه های ورودی هدف
@@ -299,140 +210,80 @@ usage: Nettacker [-L LANGUAGE] [-v VERBOSE_LEVEL] [-V] [-c] [-o LOG_IN_FILE]
 متود:
   گزینه های متود های اسکن
 
-  -m SCAN_METHOD, --method SCAN_METHOD
-                        متود اسکن را انتخاب کنید ['content_type_options_vuln',
-                        'Bftpd_remote_dos_vuln',
-                        'ProFTPd_bypass_sqli_protection_vuln',
-                        'content_security_policy_vuln', 'CCS_injection_vuln',
-                        'clickjacking_vuln', 'server_version_vuln',
-                        'ProFTPd_memory_leak_vuln',
-                        'vbulletin_cve_2019_16759_vuln', 'xdebug_rce_vuln',
-                        'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
-                        'x_powered_by_vuln', 'apache_struts_vuln',
-                        'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
-                        'self_signed_certificate_vuln',
-                        'citrix_cve_2019_19781_vuln',
-                        'Bftpd_double_free_vuln',
-                        'weak_signature_algorithm_vuln',
-                        'ssl_certificate_expired_vuln',
-                        'wordpress_dos_cve_2018_6389_vuln',
-                        'ProFTPd_restriction_bypass_vuln',
-                        'wp_xmlrpc_bruteforce_vuln',
-                        'ProFTPd_heap_overflow_vuln',
-                        'ProFTPd_integer_overflow_vuln',
-                        'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
-                        'f5_cve_2020_5902_vuln', 'Bftpd_memory_leak_vuln',
-                        'options_method_enabled_vuln',
-                        'wp_xmlrpc_pingback_vuln',
-                        'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
-                        'ftp_brute', 'http_basic_auth_brute', 'smtp_brute',
-                        'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
-                        'http_form_brute', 'joomla_template_scan',
-                        'wp_theme_scan', 'whatcms_scan', 'wp_timthumbs_scan',
-                        'pma_scan', 'shodan_scan', 'joomla_user_enum_scan',
-                        'drupal_theme_scan', 'viewdns_reverse_ip_lookup_scan',
-                        'joomla_version_scan', 'wordpress_version_scan',
-                        'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
-                        'dir_scan', 'port_scan', 'wappalyzer_scan',
-                        'subdomain_scan', 'wp_user_enum_scan',
-                        'cms_detection_scan', 'admin_scan',
-                        'drupal_modules_scan', 'sender_policy_scan', 'all']
-  -x EXCLUDE_METHOD, --exclude EXCLUDE_METHOD
-                        انتخاب متود اسکن استثنا ['content_type_options_vuln',
-                        'Bftpd_remote_dos_vuln',
-                        'ProFTPd_bypass_sqli_protection_vuln',
-                        'content_security_policy_vuln', 'CCS_injection_vuln',
-                        'clickjacking_vuln', 'server_version_vuln',
-                        'ProFTPd_memory_leak_vuln',
-                        'vbulletin_cve_2019_16759_vuln', 'xdebug_rce_vuln',
-                        'ProFTPd_directory_traversal_vuln', 'heartbleed_vuln',
-                        'x_powered_by_vuln', 'apache_struts_vuln',
-                        'http_cors_vuln', 'Bftpd_parsecmd_overflow_vuln',
-                        'self_signed_certificate_vuln',
-                        'citrix_cve_2019_19781_vuln',
-                        'Bftpd_double_free_vuln',
-                        'weak_signature_algorithm_vuln',
-                        'ssl_certificate_expired_vuln',
-                        'wordpress_dos_cve_2018_6389_vuln',
-                        'ProFTPd_restriction_bypass_vuln',
-                        'wp_xmlrpc_bruteforce_vuln',
-                        'ProFTPd_heap_overflow_vuln',
-                        'ProFTPd_integer_overflow_vuln',
-                        'ProFTPd_exec_arbitary_vuln', 'XSS_protection_vuln',
-                        'f5_cve_2020_5902_vuln', 'Bftpd_memory_leak_vuln',
-                        'options_method_enabled_vuln',
-                        'wp_xmlrpc_pingback_vuln',
-                        'ProFTPd_cpu_consumption_vuln', 'wp_xmlrpc_brute',
-                        'ftp_brute', 'http_basic_auth_brute', 'smtp_brute',
-                        'telnet_brute', 'http_ntlm_brute', 'ssh_brute',
-                        'http_form_brute', 'joomla_template_scan',
-                        'wp_theme_scan', 'whatcms_scan', 'wp_timthumbs_scan',
-                        'pma_scan', 'shodan_scan', 'joomla_user_enum_scan',
-                        'drupal_theme_scan', 'viewdns_reverse_ip_lookup_scan',
-                        'joomla_version_scan', 'wordpress_version_scan',
-                        'drupal_version_scan', 'wp_plugin_scan', 'icmp_scan',
-                        'dir_scan', 'port_scan', 'wappalyzer_scan',
-                        'subdomain_scan', 'wp_user_enum_scan',
-                        'cms_detection_scan', 'admin_scan',
-                        'drupal_modules_scan', 'sender_policy_scan']
-  -u USERS, --usernames USERS
+  -m SELECTED_MODULES, --modules SELECTED_MODULES
+                        متود اسکن را انتخاب کنید ['http_options_enabled_vuln', 'clickjacking_vuln',
+                        'wp_xmlrpc_bruteforce_vuln', 'graphql_vuln', 'content_security_policy_vuln',
+                        'xdebug_rce_vuln', 'x_powered_by_vuln', 'wp_xmlrpc_pingback_vuln', 'http_cors_vuln',
+                        'f5_cve_2020_5902_vuln', '...', 'all']
+  --modules-extra-args MODULES_EXTRA_ARGS
+                        add extra args to pass to modules (e.g. --modules-extra-args
+                        "x_api_key=123&xyz_passwd=abc"
+  --show-all-modules    show all modules and their information
+  --profile PROFILES    انتخاب پروفایل ['vuln', 'vulnerability', 'http', 'low_severity', 'medium_severity',
+                        'wordpress', 'wp', 'information_gathering', 'graphql', 'csp', 'critical_severity',
+                        'cve', 'f5', 'takeover', 'high_severity', 'citrix', 'apache_struts', 'vbulletin',
+                        'msexchange', 'brute', 'brute_force', 'telnet', 'ssh', 'smtp', 'ftp', 'scan',
+                        'backup', 'infortmation', 'info', 'reverse_lookup', 'drupal', 'all']
+  --show-all-profiles   show all profiles and their information
+  -x EXCLUDED_MODULES, --exclude-modules EXCLUDED_MODULES
+                        انتخاب متود اسکن استثنا ['http_options_enabled_vuln', 'clickjacking_vuln',
+                        'wp_xmlrpc_bruteforce_vuln', 'graphql_vuln', 'content_security_policy_vuln',
+                        'xdebug_rce_vuln', 'x_powered_by_vuln', 'wp_xmlrpc_pingback_vuln', 'http_cors_vuln',
+                        'f5_cve_2020_5902_vuln', '...']
+  -u USERNAMES, --usernames USERNAMES
                         لیست نام کاربری (ها)، با "," جدا شود
-  -U USERS_LIST, --users-list USERS_LIST
+  -U USERNAMES_LIST, --users-list USERNAMES_LIST
                         خواندن نام کاربری (ها) از لیست
-  -p PASSWDS, --passwords PASSWDS
+  -p PASSWORDS, --passwords PASSWORDS
                         لیست کلمه عبور (ها)، با "," جدا شود
-  -P PASSWDS_LIST, --passwords-list PASSWDS_LIST
+  -P PASSWORDS_LIST, --passwords-list PASSWORDS_LIST
                         خواندن کلمه عبور (ها) از فایل
   -g PORTS, --ports PORTS
                         لیست درگاه (ها)، با "," جدا شود
-  -T TIMEOUT_SEC, --timeout TIMEOUT_SEC
+  --user-agent USER_AGENT
+                        Select a user agent to send with HTTP requests or enter "random_user_agent" to
+                        randomize the User-Agent in the requests.
+  -T TIMEOUT, --timeout TIMEOUT
                         خواندن کلمه عبور (ها) از فایل
-  -w TIME_SLEEP, --time-sleep TIME_SLEEP
+  -w TIME_SLEEP_BETWEEN_REQUESTS, --time-sleep-between-requests TIME_SLEEP_BETWEEN_REQUESTS
                         زمان مکث بین هر درخواست
   -r, --range           اسکن تمام آی پی ها در رنج
   -s, --sub-domains     پیدا کردن و اسکن کردن ساب دامین ها
-  -t THREAD_NUMBER, --thread-connection THREAD_NUMBER
+  -t THREAD_PER_HOST, --thread-per-host THREAD_PER_HOST
                         تعداد ریسه ها برای ارتباطات با یک هاست
-  -M THREAD_NUMBER_HOST, --thread-hostscan THREAD_NUMBER_HOST
-                        تعداد ریسه ها برای اسکن هاست ها
+  -M PARALLEL_MODULE_SCAN, --parallel-module-scan PARALLEL_MODULE_SCAN
+                        parallel module scan for hosts
+  --set-hardware-usage SET_HARDWARE_USAGE
+                        Set hardware usage while scanning. (low, normal, high, maximum)
   -R SOCKS_PROXY, --socks-proxy SOCKS_PROXY
-                        پراکسی ارتباطات خروجی (socks) مثال: 127.0.0.1:9050،
-                        socks://127.0.0.1:9050، socks5:127.0.0.1:9050 یا
-                        socks4: socks4://127.0.0.1:9050, احراز هویت:
-                        socks://username:password@127.0.0.1,
-                        socks4://username:password@127.0.0.1,
+                        پراکسی ارتباطات خروجی (socks) مثال: 127.0.0.1:9050، socks://127.0.0.1:9050،
+                        socks5:127.0.0.1:9050 یا socks4: socks4://127.0.0.1:9050, احراز هویت:
+                        socks://username:password@127.0.0.1, socks4://username:password@127.0.0.1,
                         socks5://username:password@127.0.0.1
   --retries RETRIES     سعی مجدد وقتی که ارتباط قطع شد (پیشفرض 3)
   --ping-before-scan    پینگ کردن هست قبل از اسکن
-  --method-args METHODS_ARGS
-                        ورودی های متود ها را وارد کنید، مثال: "ftp_brute_users
-                        =test,admin&ftp_brute_passwds=read_from_file:/tmp/pass
-                        .txt&ftp_brute_port=21"
-  --method-args-list    لیست کردن کل args مربوط به متود ها
 
 API:
   API گزینه های
 
   --start-api           شروع سرویس API
-  --api-host API_HOST   آدرس هاست API
+  --api-host API_HOSTNAME
+                        آدرس هاست API
   --api-port API_PORT   شماره درگاه API
   --api-debug-mode      حالت اشکال زدایی API
   --api-access-key API_ACCESS_KEY
                         کلید دسترسی API
-  --api-client-white-list
-                        اجازه دادن فقط به لیست سفید هاست ها برای ارتباط با API
-  --api-client-white-list-ips API_CLIENT_WHITE_LIST_IPS
-                        تعریف کردن لیست سفید، با "," جدا کنید (مثال:
-                        127.0.0.1, 192.168.1.1/24, 10.0.0.1-10.0.0.255)
-  --api-access-log      تولید لیست دسترسی به API
-  --api-access-log-filename API_ACCESS_LOG_FILENAME
+  --api-client-whitelisted-ips API_CLIENT_WHITELISTED_IPS
+                        تعریف کردن لیست سفید، با "," جدا کنید (مثال: 127.0.0.1, 192.168.1.1/24,
+                        10.0.0.1-10.0.0.255)
+  --api-access-log API_ACCESS_LOG
                         اسم فایل لیست دسترسی به API
   --api-cert API_CERT   API CERTIFICATE
   --api-cert-key API_CERT_KEY
                         API CERTIFICATE Key
 
 
-لطفا مجوز و موافقت نامه را مطالعه فرمایید https://github.com/zdresearch/OWASP-Nettacker
+لطفا مجوز و موافقت نامه را مطالعه فرمایید https://github.com/OWASP/Nettacker
 ```
 
 ***
@@ -495,34 +346,6 @@ python nettacker.py -i nettackerwebsiteblabla.com,owasp.org,192.168.1.1 -s -r -m
 ```
 python nettacker.py -i 192.168.1.1/24 -m all -t 10 -M 35 -g 20-100 -o file.txt -u root,user -P passwords.txt -v 1
 ```
-### Using Shodan:
-The shodan scan module searches for domain Name, IP, CIDR.
-The shodan scan modules includes the following extraction: [ip+port,Data upto 200 bytes,Country name,Organisation name,cpe values,hostname, if any,CVEs and their cvss score].
-
-Explanation of the working of shodan_scan module:
-This module will run by adding extra switch --method-args.
-```
-python nettacker.py -i pintasuper.com -m shodan_scan --method-args "shodan_api_key=XXX&shodan_query_override=country:in port:6443"
-```
-In the above example the nettacker will find all the open kubernetes services in india.
-
-If no shodan_query_override is given in the --method-args option then shodan will run on -i switch's target.
-For ex:
-```
-python nettacker.py -i pintasuper.com -m shodan_scan --method-args "shodan_api_key=XXX"
-```
-In case of CIDR, Ex:
-```
-python nettacker.py -i 10.0.0.0/8 -m shodan_scan --method-args "shodan_api_key=XXX&shodan_query_override=country:in port:8080"
-```
-The above command will search for all tomacat servers running in india in the CIDR range of 10.0.0.0/8
-In the above commands you can change the **shodan_query_override** value to the query you want to search in the Shodan Database. Ex:
-`shodan_query_override=access-control-allow-origin`
-`shodan_query_override=Server:Apache`
-The results in nettacker will vary according to the given API(Different shodan API plans will differ the results in nettacker).
-
-
-
 * Use `*` pattern for selecting modules
 
 ```
@@ -538,41 +361,6 @@ python nettacker.py -i 192.168.1.1/24 --profile information_gathering,vulnerabil
 python nettacker.py -i 192.168.1.1/24 --profile all
 ```
 
-* Use `-W`,`--wizard` to use the framework in an easy way! (Press `enter` to choose default answer`)
-```
-$ python nettacker.py -W
-   ______          __      _____ _____  
-  / __ \ \        / /\    / ____|  __ \ 
- | |  | \ \  /\  / /  \  | (___ | |__) |
- | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
- | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1  
-  \____/   \/  \/_/    \_\_____/|_|     SAME
-                          _   _      _   _             _            
-                         | \ | |    | | | |           | |            
-  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
-  owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
-  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
-                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
-                                               
-    
-
-[+] please enter the targets | Default[None] > 
-[+] please enter the thread number | Default[100] > 
-[+] please enter thread numbers for scan hosts | Default[5] > 
-[+] please enter the output filename | Default[/home/am4n/owasp-nettacker/.data/results/results_2020_08_13_14_58_52_sdfvhlxvin.html] > 
-[+] please enter the scan methods | choices[content_type_options_vuln, Bftpd_remote_dos_vuln, ProFTPd_bypass_sqli_protection_vuln, content_security_policy_vuln, CCS_injection_vuln, clickjacking_vuln, server_version_vuln, ProFTPd_memory_leak_vuln, vbulletin_cve_2019_16759_vuln, xdebug_rce_vuln, ProFTPd_directory_traversal_vuln, heartbleed_vuln, x_powered_by_vuln, apache_struts_vuln, http_cors_vuln, Bftpd_parsecmd_overflow_vuln, self_signed_certificate_vuln, citrix_cve_2019_19781_vuln, Bftpd_double_free_vuln, weak_signature_algorithm_vuln, ssl_certificate_expired_vuln, wordpress_dos_cve_2018_6389_vuln, ProFTPd_restriction_bypass_vuln, wp_xmlrpc_bruteforce_vuln, ProFTPd_heap_overflow_vuln, ProFTPd_integer_overflow_vuln, ProFTPd_exec_arbitary_vuln, XSS_protection_vuln, f5_cve_2020_5902_vuln, Bftpd_memory_leak_vuln, options_method_enabled_vuln, wp_xmlrpc_pingback_vuln, ProFTPd_cpu_consumption_vuln, wp_xmlrpc_brute, ftp_brute, http_basic_auth_brute, smtp_brute, telnet_brute, http_ntlm_brute, ssh_brute, http_form_brute, joomla_template_scan, wp_theme_scan, whatcms_scan, wp_timthumbs_scan, pma_scan, shodan_scan, joomla_user_enum_scan, drupal_theme_scan, viewdns_reverse_ip_lookup_scan, joomla_version_scan, wordpress_version_scan, drupal_version_scan, wp_plugin_scan, icmp_scan, dir_scan, port_scan, wappalyzer_scan, subdomain_scan, wp_user_enum_scan, cms_detection_scan, admin_scan, drupal_modules_scan, sender_policy_scan, all] | Default[None] > 
-[+] please enter the scan methods to exclude | choices[content_type_options_vuln, Bftpd_remote_dos_vuln, ProFTPd_bypass_sqli_protection_vuln, content_security_policy_vuln, CCS_injection_vuln, clickjacking_vuln, server_version_vuln, ProFTPd_memory_leak_vuln, vbulletin_cve_2019_16759_vuln, xdebug_rce_vuln, ProFTPd_directory_traversal_vuln, heartbleed_vuln, x_powered_by_vuln, apache_struts_vuln, http_cors_vuln, Bftpd_parsecmd_overflow_vuln, self_signed_certificate_vuln, citrix_cve_2019_19781_vuln, Bftpd_double_free_vuln, weak_signature_algorithm_vuln, ssl_certificate_expired_vuln, wordpress_dos_cve_2018_6389_vuln, ProFTPd_restriction_bypass_vuln, wp_xmlrpc_bruteforce_vuln, ProFTPd_heap_overflow_vuln, ProFTPd_integer_overflow_vuln, ProFTPd_exec_arbitary_vuln, XSS_protection_vuln, f5_cve_2020_5902_vuln, Bftpd_memory_leak_vuln, options_method_enabled_vuln, wp_xmlrpc_pingback_vuln, ProFTPd_cpu_consumption_vuln, wp_xmlrpc_brute, ftp_brute, http_basic_auth_brute, smtp_brute, telnet_brute, http_ntlm_brute, ssh_brute, http_form_brute, joomla_template_scan, wp_theme_scan, whatcms_scan, wp_timthumbs_scan, pma_scan, shodan_scan, joomla_user_enum_scan, drupal_theme_scan, viewdns_reverse_ip_lookup_scan, joomla_version_scan, wordpress_version_scan, drupal_version_scan, wp_plugin_scan, icmp_scan, dir_scan, port_scan, wappalyzer_scan, subdomain_scan, wp_user_enum_scan, cms_detection_scan, admin_scan, drupal_modules_scan, sender_policy_scan] | Default[None] > 
-[+] please enter the usernames | Default[None] > 
-[+] please enter the passwords | Default[None] > 
-[+] please enter the timeout seconds | Default[3.0] > 
-[+] please enter the port numbers | Default[None] > 
-[+] please enter the verbose level | Default[0] > 
-[+] please enter the socks proxy | Default[None] > 
-[+] please enter the retries number | Default[3] > 
-[+] please enter a graph | choices[jit_circle_v1_graph, d3_tree_v1_graph, d3_tree_v2_graph] | Default[d3_tree_v2_graph] > 
-...
-```
-
 ![](https://user-images.githubusercontent.com/24669027/39022564-bf96bde2-4453-11e8-9814-c30db364aa4d.gif)
 
 
@@ -586,154 +374,140 @@ python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan -T 5 --socks-proxy s
 python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan -T 5 --socks-proxy socks5://username:password@127.0.0.1:9050
 ```
 
-* Separate inputs for every module by using `--method-args`
-* Get the list with `--method-args-list`
+* Get the list of all modules with details about it using `--show-all-modules`
 ```
-python nettacker.py --method-args-list
-
-
-   ______          __      _____ _____  
-  / __ \ \        / /\    / ____|  __ \ 
+python nettacker.py --show-all-modules
+   ______          __      _____ _____
+  / __ \ \        / /\    / ____|  __ \
  | |  | \ \  /\  / /  \  | (___ | |__) |
- | |  | |\ \/  \/ / /\ \  \___ \|  ___/ 
- | |__| | \  /\  / ____ \ ____) | |     Version 0.0.1  
-  \____/   \/  \/_/    \_\_____/|_|     SAME
-                          _   _      _   _             _            
-                         | \ | |    | | | |           | |            
-  github.com/zdresearch  |  \| | ___| |_| |_ __ _  ___| | _____ _ __ 
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.0.2
+  \____/   \/  \/_/    \_\_____/|_|     BIST
+                          _   _      _   _             _
+                         | \ | |    | | | |           | |
+  github.com/OWASP       |  \| | ___| |_| |_ __ _  ___| | _____ _ __
   owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
-  zdresearch.com         | |\  |  __/ |_| || (_| | (__|   <  __/ |   
-                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|   
-                                               
-    
+  z3r0d4y.com            | |\  |  __/ |_| || (_| | (__|   <  __/ |
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|
 
-[+] Bftpd_remote_dos_vuln --> bftpd_vuln_ports
-[+] drupal_theme_scan --> drupal_theme_ports
-[+] content_security_policy_vuln --> csp_vuln_ports
-[+] port_scan --> port_scan_ports, port_scan_stealth, udp_scan
-[+] icmp_scan --> 
-[+] CCS_injection_vuln --> CCS_injection_vuln_ports
-[+] smtp_brute --> smtp_brute_ports, smtp_brute_split_user_set_pass, smtp_brute_users, smtp_brute_split_user_set_pass_prefix, smtp_brute_passwds
-[+] f5_cve_2020_5902_vuln --> f5_cve_2020_5902_vuln_ports
-[+] ProFTPd_restriction_bypass_vuln --> Proftpd_vuln_ports
-[+] wp_xmlrpc_brute --> wp_users, wp_xmlrpc_brute_ports, wp_passwds
-[+] x_powered_by_vuln --> xpb_vuln_ports
-[+] heartbleed_vuln --> heartbleed_vuln_ports
-[+] ProFTPd_integer_overflow_vuln --> Proftpd_vuln_ports
-[+] cms_detection_scan --> cms_detection_ports
-[+] admin_scan --> admin_scan_http_method, admin_scan_list, admin_scan_random_agent
-[+] drupal_modules_scan --> drupal_modules_ports
-[+] vbulletin_cve_2019_16759_vuln --> vbulletin_cve_2019_16759_vuln_ports
-[+] sender_policy_scan --> joomla_version_ports
-[+] joomla_version_scan --> joomla_version_ports
-[+] subdomain_scan --> subdomain_scan_use_ptrarchive, subdomain_scan_use_google_dig, subdomain_scan_use_cert_spotter, subdomain_scan_use_comodo_crt, subdomain_scan_use_dnsdumpster, subdomain_scan_use_virustotal, subdomain_scan_time_limit_seconds, subdomain_scan_use_netcraft, subdomain_scan_use_threatcrowd
-[+] ProFTPd_heap_overflow_vuln --> Proftpd_vuln_ports
-[+] joomla_template_scan --> joomla_template_ports
-[+] ftp_brute --> ftp_brute_users, ftp_brute_passwds, ftp_brute_ports
-[+] http_cors_vuln --> http_cors_vuln_ports
-[+] whatcms_scan --> whatcms_ports, whatcms_api_key
-[+] server_version_vuln --> svd_vuln_ports
-[+] wp_plugin_scan --> wp_plugin_scan_http_method, wp_plugin_scan_random_agent
-[+] http_basic_auth_brute --> http_basic_auth_brute_ports, http_basic_auth_brute_users, http_basic_auth_brute_passwds
-[+] ssl_certificate_expired_vuln --> SSL_certificate_vuln_ports
-[+] telnet_brute --> telnet_brute_passwds, telnet_brute_ports, telnet_brute_users
-[+] ProFTPd_directory_traversal_vuln --> Proftpd_vuln_ports
-[+] ProFTPd_exec_arbitary_vuln --> Proftpd_vuln_ports
-[+] drupal_version_scan --> drupal_version_ports
-[+] wp_user_enum_scan --> wp_user_enum_ports
-[+] shodan_scan --> shodan_api_key, shodan_results, shodan_query_override
-[+] Bftpd_parsecmd_overflow_vuln --> bftpd_vuln_ports
-[+] XSS_protection_vuln --> xss_vuln_ports
-[+] http_ntlm_brute --> http_ntlm_brute_users, http_ntlm_brute_passwds, http_ntlm_brute_ports
-[+] wordpress_dos_cve_2018_6389_vuln --> wordpress_dos_cve_2018_6389_vuln_random_agent, wordpress_dos_cve_2018_6389_vuln_no_limit
-[+] content_type_options_vuln --> cto_vuln_ports
-[+] ssh_brute --> ssh_brute_users, ssh_brute_passwds, ssh_brute_ports
-[+] self_signed_certificate_vuln --> self_signed_vuln_ports
-[+] xdebug_rce_vuln --> xdebug_vuln_ports
-[+] http_form_brute --> http_form_brute_ports, http_form_brute_users, http_form_brute_passwds
-[+] ProFTPd_memory_leak_vuln --> Proftpd_vuln_ports
-[+] clickjacking_vuln --> clickjacking_vuln_ports
-[+] citrix_cve_2019_19781_vuln --> citrix_cve_2019_19781_vuln_ports
-[+] ProFTPd_bypass_sqli_protection_vuln --> Proftpd_vuln_ports
-[+] weak_signature_algorithm_vuln --> weak_encryption_vuln_ports
-[+] Bftpd_memory_leak_vuln --> bftpd_vuln_ports
-[+] wappalyzer_scan --> 
-[+] wp_xmlrpc_bruteforce_vuln --> xmlrpc_bruteforce_vuln_ports
-[+] wp_xmlrpc_pingback_vuln --> xmlrpc_pingback_vuln_ports
-[+] options_method_enabled_vuln --> ome_vuln_ports
-[+] pma_scan --> pma_scan_random_agent, pma_scan_http_method, pma_scan_list
-[+] joomla_user_enum_scan --> joomla_user_enum_ports
-[+] Bftpd_double_free_vuln --> bftpd_vuln_ports
-[+] wp_theme_scan --> wp_theme_scan_http_method, wp_theme_scan_random_agent
-[+] apache_struts_vuln --> struts_vuln_ports
-[+] wp_timthumbs_scan --> wp_timthumb_scan_random_agent, wp_timthumb_scan_http_method
-[+] dir_scan --> dir_scan_random_agent, dir_scan_http_method, dir_scan_list
-[+] wordpress_version_scan --> wordpress_version_ports
-[+] viewdns_reverse_ip_lookup_scan --> 
-[+] ProFTPd_cpu_consumption_vuln --> Proftpd_vuln_ports
-```
-* and then use them.
-* Note: Don't use `-g` command in the command line if you want change ports.
 
-```
-python nettacker.py -i 127.0.0.1 -m tcp_connect_port_scan,dir_scan --method-args "dir_scan_ports=443"
-python nettacker.py -i 127.0.0.1 -m tcp_connect_port_scan,dir_scan --method-args "dir_scan_list=read_from_file:/tmp/list.txt"
-python nettacker.py -i 127.0.0.1 -m subdomain_scan,dir_scan --method-args "subdomain_scan_use_ptrarchive=False&subdomain_scan_use_netcraft=False&dir_scan_http_method=HEAD"
-```
-* Some more command line examples:
 
-```
-python nettacker.py -i 192.168.1.1 -m tcp_connect_port_scan --profile vulnerabilities
-python nettacker.py -W --profile information_gathering
+
+[2021-08-31 17:42:06][+] http_options_enabled_vuln: name: http_options_enabled_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity']
+[2021-08-31 17:42:06][+] clickjacking_vuln: name: clickjacking_vuln, author: OWASP Nettacker Team, severity: 5, description: Clickjacking, also known as a "UI redress attack", is when an attacker uses multiple transparent or opaque layers to trick a user into clicking on a button, reference: https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html, profiles: ['vuln', 'vulnerability', 'http', 'medium_severity']
+[2021-08-31 17:42:06][+] wp_xmlrpc_bruteforce_vuln: name: wp_xmlrpc_bruteforce_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity', 'wordpress', 'wp']
+[2021-08-31 17:42:06][+] graphql_vuln: name: graphql_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'information_gathering', 'http', 'low_severity', 'graphql']
+[2021-08-31 17:42:06][+] content_security_policy_vuln: name: content_security_policy_vuln, author: OWASP Nettacker Team, severity: 3, description: Content-Security-Policy is the name of a HTTP response header that modern browsers use to enhance the security of the document (or web page). The Content-Security-Policy header allows you to restrict how resources such as JavaScript, CSS, or pretty much anything that the browser loads., reference: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html, profiles: ['vuln', 'vulnerability', 'http', 'low_severity', 'csp']
+[2021-08-31 17:42:06][+] xdebug_rce_vuln: name: xdebug_rce_vuln, author: OWASP Nettacker Team, severity: 10, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'critical_severity']
+[2021-08-31 17:42:06][+] x_powered_by_vuln: name: x_powered_by_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity']
+[2021-08-31 17:42:06][+] wp_xmlrpc_pingback_vuln: name: wp_xmlrpc_pingback_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'wordpress', 'wp']
+[2021-08-31 17:42:06][+] http_cors_vuln: name: http_cors_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity']
+[2021-08-31 17:42:06][+] f5_cve_2020_5902_vuln: name: f5_cve_2020_5902_vuln, author: OWASP Nettacker Team, severity: 9, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'critical_severity', 'cve', 'f5']
+[2021-08-31 17:42:06][+] subdomain_takeover_vuln: name: subdomain_takeover_vuln, author: OWASP Nettacker Team, severity: 5, description: let us assume that example.com is the target and that the team running example.com have a bug bounty programme. While enumerating all of the subdomains belonging to example.com — a process that we will explore later — a hacker stumbles across subdomain.example.com, a subdomain pointing to GitHub pages. We can determine this by reviewing the subdomain's DNS records; in this example, subdomain.example.com has multiple A records pointing to GitHub's dedicated IP addresses for custom pages., reference: https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover, profiles: ['vuln', 'vulnerability', 'http', 'medium_severity', 'takeover']
+[2021-08-31 17:42:06][+] http_trace_enabled_vuln: name: http_trace_enabled_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity']
+[2021-08-31 17:42:06][+] http_cookie_vuln: name: http_cookie_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity']
+[2021-08-31 17:42:06][+] wp_xmlrpc_dos_vuln: name: wp_xmlrpc_dos_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'wordpress', 'wp']
+[2021-08-31 17:42:06][+] server_version_vuln: name: server_version_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity']
+[2021-08-31 17:42:06][+] x_xss_protection_vuln: name: x_xss_protection_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity']
+[2021-08-31 17:42:06][+] citrix_cve_2019_19781_vuln: name: citrix_cve_2019_19781_vuln, author: OWASP Nettacker Team, severity: 8, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'high_severity', 'cve', 'citrix']
+[2021-08-31 17:42:06][+] content_type_options_vuln: name: content_type_options_vuln, author: OWASP Nettacker Team, severity: 2, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity']
+[2021-08-31 17:42:06][+] apache_struts_vuln: name: apache_struts_vuln, author: OWASP Nettacker Team, severity: 3, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'low_severity', 'apache_struts']
+[2021-08-31 17:42:06][+] vbulletin_cve_2019_16759_vuln: name: vbulletin_cve_2019_16759_vuln, author: OWASP Nettacker Team, severity: 9, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'critical_severity', 'vbulletin', 'cve']
+[2021-08-31 17:42:06][+] msexchange_cve_2021_26855_vuln: name: msexchange_cve_2021_26855_vuln, author: OWASP Nettacker Team, severity: 9, description: None, reference: None, profiles: ['vuln', 'vulnerability', 'http', 'critical_severity', 'msexchange', 'cve']
+[2021-08-31 17:42:06][+] telnet_brute: name: telnet_brute, author: OWASP Nettacker Team, severity: 3, description: Telnet Bruteforcer, reference: None, profiles: ['brute', 'brute_force', 'telnet']
+[2021-08-31 17:42:06][+] ssh_brute: name: ssh_brute, author: OWASP Nettacker Team, severity: 3, description: SSH Bruteforcer, reference: None, profiles: ['brute', 'brute_force', 'ssh']
+[2021-08-31 17:42:06][+] smtp_brute: name: smtp_brute, author: OWASP Nettacker Team, severity: 3, description: SMTP Bruteforcer, reference: None, profiles: ['brute', 'brute_force', 'smtp']
+[2021-08-31 17:42:06][+] ftps_brute: name: ftps_brute, author: OWASP Nettacker Team, severity: 3, description: FTPS Bruteforcer, reference: None, profiles: ['brute', 'brute_force', 'ftp']
+[2021-08-31 17:42:06][+] smtps_brute: name: smtps_brute, author: OWASP Nettacker Team, severity: 3, description: SMTPS Bruteforcer, reference: None, profiles: ['brute', 'brute_force', 'smtp']
+[2021-08-31 17:42:06][+] ftp_brute: name: ftp_brute, author: OWASP Nettacker Team, severity: 3, description: FTP Bruteforcer, reference: None, profiles: ['brute', 'brute_force', 'ftp']
+[2021-08-31 17:42:06][+] whatcms_scan: name: dir_scan, author: OWASP Nettacker Team, severity: 3, description: Directory, Backup finder, reference: https://www.zaproxy.org/docs/alerts/10095/, profiles: ['scan', 'http', 'backup', 'low_severity']
+[2021-08-31 17:42:06][+] icmp_scan: name: icmp_scan, author: OWASP Nettacker Team, severity: 0, description: check if host is alive through ICMP, reference: None, profiles: ['scan', 'information_gathering', 'infortmation', 'info', 'low_severity']
+[2021-08-31 17:42:06][+] subdomain_scan: name: subdomain_scan, author: OWASP Nettacker Team, severity: 0, description: Find subdomains using different sources on internet, reference: None, profiles: ['scan', 'information_gathering', 'infortmation', 'info', 'low_severity']
+[2021-08-31 17:42:06][+] port_scan: id: port_scan, author: OWASP Nettacker Team, severity: 0, description: Find open ports and services, reference: None, profiles: ['scan', 'http', 'information_gathering', 'infortmation', 'info', 'low_severity']
+[2021-08-31 17:42:06][+] admin_scan: name: admin_scan, author: OWASP Nettacker Team, severity: 3, description: Admin Directory Finder, reference: None, profiles: ['scan', 'http', 'backup', 'low_severity']
+[2021-08-31 17:42:06][+] dir_scan: name: dir_scan, author: OWASP Nettacker Team, severity: 3, description: Directory, Backup finder, reference: https://www.zaproxy.org/docs/alerts/10095/, profiles: ['scan', 'http', 'backup', 'low_severity']
+[2021-08-31 17:42:06][+] viewdns_reverse_iplookup_scan: name: viewdns_reverse_iplookup_scan, author: OWASP Nettacker Team, severity: 3, description: reverse lookup for target ip, reference: None, profiles: ['scan', 'http', 'backup', 'low_severity', 'reverse_lookup']
+[2021-08-31 17:42:06][+] drupal_version_scan: name: drupal_version_scan, author: OWASP Nettacker Team, severity: 3, description: fetch drupal version from target, reference: None, profiles: ['scan', 'http', 'backup', 'low_severity', 'drupal']
+[2021-08-31 17:42:06][+] joomla_version_scan: name: drupal_version_scan, author: OWASP Nettacker Team, severity: 3, description: fetch drupal version from target, reference: None, profiles: ['scan', 'http', 'backup', 'low_severity', 'drupal']
+[2021-08-31 17:42:06][+] wordpress_version_scan: name: wordpress_version_scan, author: OWASP Nettacker Team, severity: 3, description: Directory, Backup finder, reference: None, profiles: ['scan', 'http', 'backup', 'low_severity', 'wp', 'wordpress']
+[2021-08-31 17:42:06][+] pma_scan: name: pma_scan, author: OWASP Nettacker Team, severity: 3, description: php my admin finder, reference: None, profiles: ['scan', 'http', 'backup', 'low_severity']
+[2021-08-31 17:42:06][+] all:
 ```
 
-* You may want to create a new profile. To do that, edit the `core/config.py` in the main directory and add your profiles to the `get_profiles` function in JSON style.
+
+- you can quick run the tool by using profiles
+```
+python nettacker.py -i example.com --profile vulnerabilities
+python nettacker.py -i example.com --profile high_severity
+```
+
+* You may want to create a new profile. To do that, you need to edit the particular modules by adding profiles name to it inside modules directory. for e.g i want add profile as `asset_discovery` to subdomain_scan,port_scan module, then i can just edit profile field in `modules/scan/subdomain.yaml` and `port_scan.yaml` 
+
+```
+info:
+  name: subdomain_scan
+  author: OWASP Nettacker Team
+  severity: 0
+  description: Find subdomains using different sources on internet
+  reference:
+  profiles:
+    - scan
+    - information_gathering
+    - infortmation
+    - info
+    - low_severity
+    - asset_discovery(new added profile)
+
+```
+
+* You may want to change the default values (`timeout`, `socks proxy`, `target`, `ports`) or anything that could be set with the command line.To do that, you will have to edit them in the config.py `nettacker_user_application_config()` function in the main directory in JSON style.
 
 ```python
-def get_profiles():
-    return {
-        "information_gathering": ["tcp_connect_port_scan"],
-        "vulnerabilities": ["heartbleed_vuln"],
-		"mycustomprofile": ["subdomain_scan", "dir_scan"]
-    }
+def nettacker_user_application_config():
+    """
+    core framework default config (could be modify by user)
 
-```
-
-* You may want to change the default values (`timeout`, `socks proxy`, `target`, `ports`) or anything that could be set with the command line.To do that, you will have to edit them in the config.py `get_config` function in the main directory in JSON style.
-
-```python
-def get_config():
+    Returns:
+        a JSON with all user default configurations
+    """
+    from core.compatible import version_info
     return {  # OWASP Nettacker Default Configuration
-        "language": "fa",
-        "verbose_level": 0,
+        "language": "en",
+        "verbose_mode": False,
         "show_version": False,
-        "check_update": False,
-        "log_in_file": "results.json",
-        "graph_flag": None,
-        "help_menu_flag": False,
-        "targets": "127.0.0.1,192.168.1.1",
+        "report_path_filename": "{results_path}/results_{date_time}_{random_chars}.html".format(
+            results_path=nettacker_paths()["results_path"],
+            date_time=now(model="%Y_%m_%d_%H_%M_%S"),
+            random_chars=generate_random_token(10)
+        ),
+        "graph_name": "d3_tree_v2_graph",
+        "show_help_menu": False,
+        "targets": None,
         "targets_list": None,
-        "scan_method": None,
-        "exclude_method": None,
-        "users": "user1,user2",
-        "users_list": None,
-        "passwds": "pass1,pass2",
-        "passwds_list": None,
-        "ports": "1-65535",
-        "timeout_sec": 3.0,
-        "time_sleep": 0.0,
-        "check_ranges": True,
-        "check_subdomains": True,
-        "thread_number": 1000,
-        "thread_number_host": 30,
-        "socks_proxy": "socks://127.0.0.1:9050",
-        "retries": 3,
-        "ping_flag": True,
-        "methods_args": None,
-        "method_args_list": False,
-        "startup_check_for_update": True,
-        "wizard_mode": False,
-        "profile": "information_gathering"
+        "selected_modules": None,
+        "excluded_modules": None,
+        "usernames": None,
+        "usernames_list": None,
+        "passwords": None,
+        "passwords_list": None,
+        "ports": None,
+        "timeout": 3.0,
+        "time_sleep_between_requests": 0.0,
+        "scan_ip_range": False,
+        "scan_subdomains": False,
+        "thread_per_host": 250,
+        "parallel_module_scan": 20,
+        "socks_proxy": None,
+        "retries": 1,
+        "ping_before_scan": False,
+        "profiles": None,
+        "set_hardware_usage": "maximum",  # low, normal, high, maximum
+        "user_agent": "Nettacker {version_number} {version_code} - https://github.com/OWASP/Nettacker".format(
+            version_number=version_info()[0], version_code=version_info()[1]
+        ),
+        "show_all_modules": False,
+        "show_all_profiles": False,
+        "modules_extra_args": None
     }
 ```
 
@@ -770,29 +544,29 @@ You can also add your own SSL certificate and the key to run the API on an https
 
 ```python nettacker.py --start-api --api-cert ~/cert.crt --api-cert-key ~/key.pem```
 
-You can modify the default API config by editing the `core.config.py`.
+You can modify the default API config by editing the `config.py`.
 
 ```python
-def _api_config():
+def nettacker_api_config():
     """
-    API Config (could be modified by the user)
+    API Config (could be modify by user)
 
     Returns:
         a JSON with API configuration
     """
     return {  # OWASP Nettacker API Default Configuration
-        "api_host": "127.0.0.1",
+        "start_api_server": False,
+        "api_hostname": "0.0.0.0" if os.environ.get("docker_env") == "true" else "nettacker-api.z3r0d4y.com",
         "api_port": 5000,
         "api_debug_mode": False,
-        "api_access_key": "".join(random.choice("0123456789abcdef") for x in range(32)),
-        "api_client_white_list": {
-            "enabled": False,
-            "ips": ["127.0.0.1", "10.0.0.0/24", "192.168.1.1-192.168.1.255"]
-        },
-        "api_access_log": {
-            "enabled": False,
-            "filename": "nettacker_api_access.log"
-        },
+        "api_access_key": generate_random_token(32),
+        "api_client_whitelisted_ips": [],  # disabled - to enable please put an array with list of ips/cidr/ranges
+        # [
+        #     "127.0.0.1",
+        #     "10.0.0.0/24",
+        #     "192.168.1.1-192.168.1.255"
+        # ],
+        "api_access_log": os.path.join(sys.path[0], '.data/nettacker.log'),
     }
 ```
 
@@ -890,34 +664,6 @@ return {
 `
 After this configuration please comment out the following line in database/db.py   `connect_args={'check_same_thread': False}` 
 
-
-# Maltego transforms
-Nettacker currently supports local Maltego transforms. It has support for all the scanning, vulnerability scans and brute force transforms that are currently available in the Nettacker module. The usage is pretty easy and the transforms are pretty intuitive. Maltego is an awesome tool gathers information and displays it in a format, which is conducive to the human eyes pattern spotting. Maltego is based around entities (email address, domain name, person, phone number, etc) and transforms (queries) to pull information and match up the connections.
-- To use Nettacker local transforms, we need the Maltego software. You can download it from the official [website](https://www.paterva.com/web7/downloads.php). 
-- In the `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms.conf` file please specify your directory for `OWASP-Nettacker` as `home-directory`. Here is an example:
-> home-directory = /home/wizard/OWASP-Nettacker/
-- After this you need to import the entities into your Maltego software.  Click here ![image](https://user-images.githubusercontent.com/21990986/41500155-6b084d2a-71aa-11e8-8a54-8a55ef900500.png).
-- After this in the menu select the `entities.mtz` file located in `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/nettacker_transforms/resources/maltego`
-![image](https://user-images.githubusercontent.com/21990986/41500173-b7200202-71aa-11e8-894a-7d0fb817d23a.png)
-- Once the entities are imported, you need to create all the entities. From the `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/` folder run the following command `canari create-profile nettacker_transforms -w {ABSOLUTE PATH OF DIRECTORY}/OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src`. This will create a `nettacker_transforms.mtz` file inside `OWASP-Nettacker/lib/transactions/maltego/nettacker_transforms/src/`. 
-* After this import this file into the maltego software. 
-    * Click here:  
-![image](https://user-images.githubusercontent.com/21990986/41500221-68d1920e-71ab-11e8-957e-0c8314855453.png) 
-    * Select the file:  
-![image](https://user-images.githubusercontent.com/21990986/41500229-803f76e0-71ab-11e8-80fc-e181ebd7f1d7.png) 
-    * Select all the options or less if you want to exclude some modules  
-![image](https://user-images.githubusercontent.com/21990986/41500241-c755674c-71ab-11e8-9f39-1e1624589ef7.png) 
-    * Click finish to finish import.
-- After this drag and drop the Nettacker scan or brute entity to an empty graph (can be opened by CTRL+T).
-- Double click the entity to open this menu:  
-![image](https://user-images.githubusercontent.com/21990986/41481249-dce1f9a8-70ee-11e8-9e18-56bf0292e454.png)  
-Enter the corresponding inputs into the menu.
-- Right click the graph to see this menu:
-
-![image](https://user-images.githubusercontent.com/21990986/41481077-49069720-70ee-11e8-8da2-ee50ed17af08.png)
-- Select whatever operation you want to perform and it will perform the operation for you.
-- Here is an example of subdomain scan:
-![image](https://user-images.githubusercontent.com/21990986/41480909-ae8627c4-70ed-11e8-9cda-ea35cc048de3.png)
 
 
 Let me know if you have any more questions.
