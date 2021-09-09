@@ -7,10 +7,6 @@
 
 * [[Installation]]
   - [Requirements](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#requirements)
-  - [GitHub](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#github)
-  - [Zip](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#zip)
-  - [Docker](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#docker)
-  - [PyPI](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#pypi)
 
 * [[Usage]]
   - [Target inputs Option](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#target-inputs-option)
