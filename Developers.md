@@ -32,9 +32,8 @@ For any doubts regarding the guidelines please contact the project leaders.
 
 Developers always could be aware of the OWASP Nettacker project roadmap by checking
 
-* 1- Project Management Page https://github.com/zdresearch/OWASP-Nettacker/projects
-* 2- Issues Page https://github.com/zdresearch/OWASP-Nettacker/issues
-* 3- Codacy CodeReview https://app.codacy.com/app/zdresearch/OWASP-Nettacker/dashboard
+* 1- Project Management Page https://github.com/OWASP/Nettacker/projects
+* 2- Issues Page https://github.com/OWASP/OWASP-Nettacker/issues
 
 To contribute OWASP Nettacker. Existing Issues, Tasks, Code Style Issues are great opportunity to start developing the OWASP Nettacker.
 
