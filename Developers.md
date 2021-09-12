@@ -45,8 +45,6 @@ We appreciated all kind of media to demonstrate the OWASP Nettacker in any langu
 
 OWASP Nettacker is using multi-language libraries (default English) to create a better user experience. Currently we are supporting `Greek/el`, `French/fr`, `English/en`, `Dutch/nl`, `Pashto/ps`, `Turkish/tr`, `German/de`, `Korean/ko`, `Italian/it`, `Japanese/ja`, `Persian/fa`, `Armenian/hy`, `Arabic/ar`, `Chinese(Simplified)/zh-cn`, `Vietnamese/vi`, `Russian/ru`, `Hindi/hi`, `Urdu/ur`, `Indonesian/id`, `Spanish/es`, `Hebrew/iw`) languages. If you are an expert in one these languages, It would be a great favor to contribute to one of these. If any language you want to contribute is not listed, feel free to follow the below steps to add it.
 
-The first thing you should know is language libraries located in [lib/language](https://github.com/zdresearch/OWASP-Nettacker/tree/master/lib/language). When the user tries to select a language, the framework will look into that lib directory to list the existing languages, and selecting message from those libraries, if the framework could not find the messages in the specified language, English will automatically select by the framework. The naming structure for the messaging libraries is `messages + "_" + language short name + ".py"` e.g. `messages_en.py`.
-
 ## Add a New Language Library
 
 In some cases language library does not exist, you can create a new file and add it to the framework.
