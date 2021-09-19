@@ -9,7 +9,7 @@
 
 OWASP Nettacker runs on Linux operating system (we recommend using the docker image to be able to run it on any OS). If you would like to run this on your machine you must install all dependencies and Python 3.8.
 
-PLEASE NOTE:S tarting from Nettacker version 0.0.3 the support for Python2 and Python <3.8 has been dropped. If you have a requirement to use Nettacker on Python 2.x or 3.0-3.7 you can use the legacy version of Nettacker [v0.0.2](https://github.com/OWASP/Nettacker/releases/tag/0.0.2) 
+PLEASE NOTE:Starting from Nettacker version 0.0.3 the support for Python2 and Python <3.8 has been dropped. If you have a requirement to use Nettacker on Python 2.x or 3.0-3.7 you can use the legacy version of Nettacker [v0.0.2](https://github.com/OWASP/Nettacker/releases/tag/0.0.2) 
 
 ### Dependencies
 
