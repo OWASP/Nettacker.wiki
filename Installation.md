@@ -20,7 +20,7 @@ OWASP Nettacker v0.0.3 has dependencies on the following libraries and tools:
 * librtmp-dev
 * libssl-dev
 * python3-dev
-* libpq-dev (required if you wish to use PostgreSQL database)```
+* libpq-dev (required if you wish to use PostgreSQL database)
 * libffi-dev 
 * musl-dev 
 * make
