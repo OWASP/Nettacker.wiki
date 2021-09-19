@@ -13,10 +13,26 @@ PLEASE NOTE: Starting from Nettacker version 0.0.3 the support for Python2 and P
 
 ### Dependencies
 
-Before using this software, please install the requirements following the below command lines.
+OWASP Nettacker v0.0.3 has dependencies on the following libraries and tools:
+
+* libcurl4-openssl-dev
+* libcurl4-gnutls-dev
+* librtmp-dev
+* libssl-dev
+* python3-dev
+* libpq-dev (required if you wish to use PostgreSQL database)```
+* libffi-dev 
+* musl-dev 
+* make
+* gcc 
+* git
+
+A `requirements-apt-get.txt` file is included with Nettacker to assist the installation of the above libraries on Debian-based OS using `apt-get`. If you are using Windows, Mac or non-Debian-based Linux distro you need to install the corresponding dependencies for your operating system first.
+
+Before using this software, please install the requirements following the commands below:
 
 
-Install Python 3
+Install Python 3 first:
 ```
 apt-get update
 apt-get install -y python3 python3-dev python3-pip
@@ -38,7 +54,8 @@ PLEASE NOTE: Python version 3.8.12 or higher is required to run Nettacker v.0.0.
 python3 -V
 ```
 
-Now you should be able to run nettacker via command `python3 nettacker.py`
+If you have Python v3.8.12 or higher you should be able to run OWASP Nettacker via command `python3 nettacker.py`
+
 
 ### Make your life easier using docker
 To run the API server, just run `docker-compose up`. if you need to run via command line use the commands below.
