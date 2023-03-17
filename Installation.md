@@ -48,13 +48,13 @@ pip3 install -r requirements.txt
 pip3 install -r requirements-dev.txt
 ```
 
-PLEASE NOTE: Python version 3.8.12 or higher is required to run Nettacker v.0.0.3. You can check the version of Python3 installed by running:
+PLEASE NOTE: Python version 3.9.2 or higher is required to run Nettacker v.0.0.3. You can check the version of Python3 installed by running:
 
 ```
 python3 -V
 ```
 
-If you have Python v3.8.12 or higher you should be able to run OWASP Nettacker via command `python3 nettacker.py`
+If you have Python v3.9.2 or higher you should be able to run OWASP Nettacker via command `python3 nettacker.py`
 
 
 ### Make your life easier using docker
