@@ -27,3 +27,4 @@ OWASP Nettacker is open-source software written in Python language using **YAML-
 * OpenHub: https://www.openhub.net/p/OWASP-Nettacker
 * CI: https://github.com/OWASP/Nettacker/actions
 * **Donate**: https://www.owasp.org/index.php/OWASP_Nettacker
+* Maintainer: https://www.secologist.com/
