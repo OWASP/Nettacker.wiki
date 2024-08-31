@@ -3,16 +3,15 @@
 ## Manuals
 
 * [[Home]]
-  - [Introduction](https://github.com/zdresearch/OWASP-Nettacker/wiki/Home#introduction)
+  - [Introduction](https://nettacker.readthedocs.io/en/latest/Home/)
 
 * [[Installation]]
-  - [Requirements](https://github.com/zdresearch/OWASP-Nettacker/wiki/Installation#requirements)
+  - [Requirements](https://nettacker.readthedocs.io/en/latest/Installation/)
 
 * [[Usage]]
   - [Target inputs Option](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#target-inputs-option)
-  - [API and WebUI](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#api-and-webui)
-  - [Database](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#database)
-  - [Maltego Transforms](https://github.com/zdresearch/OWASP-Nettacker/wiki/Usage#maltego-transforms)
+  - [API and WebUI](https://nettacker.readthedocs.io/en/latest/Usage/#api-and-webui)
+  - [Database](https://nettacker.readthedocs.io/en/latest/Usage/#database)
 
 * [[Modules]]
    - [[Scan Modules|Modules#scan-modules]]
